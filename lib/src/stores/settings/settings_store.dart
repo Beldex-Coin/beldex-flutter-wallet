@@ -8,6 +8,7 @@ import 'package:beldex_wallet/src/domain/common/balance_display_mode.dart';
 import 'package:beldex_wallet/src/domain/common/default_settings_migration.dart';
 import 'package:beldex_wallet/src/domain/common/fiat_currency.dart';
 import 'package:beldex_wallet/src/node/node.dart';
+import 'package:beldex_wallet/src/node/node_list.dart';
 import 'package:beldex_wallet/src/wallet/crypto_amount_format.dart';
 import 'package:beldex_wallet/src/wallet/beldex/transaction/transaction_priority.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -237,7 +238,27 @@ abstract class SettingsStoreBase with Store {
 
   Future<Node> _fetchCurrentNode() async {
     final id = _sharedPreferences.getInt(currentNodeIdKey);
-    return _nodes.get(id)!;
+    final savedNode = id == null ? null : _nodes.get(id);
+    if (savedNode != null) {
+      return savedNode;
+    }
+
+    if (_nodes.isEmpty) {
+      await resetToDefault(_nodes, false);
+    }
+
+    if (_nodes.isEmpty) {
+      throw StateError('No nodes are available to select.');
+    }
+
+    final fallbackNode = _nodes.values.first;
+    final fallbackNodeKey = fallbackNode.key;
+    if (fallbackNodeKey is! int) {
+      throw StateError('The selected node does not have a valid Hive key.');
+    }
+
+    await _sharedPreferences.setInt(currentNodeIdKey, fallbackNodeKey);
+    return fallbackNode;
   }
 
   Future setCurrentNodeToDefault() async {
