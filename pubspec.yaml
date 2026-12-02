@@ -17,8 +17,8 @@ version: 2.4.0+45
 # keytool -genkey -v -keystore c:\Users\konst\key.jks -storetype JKS -keyalg RSA -keysize 2048 -validity 10000 -alias key
 
 environment:
-  sdk: ">=3.0.0 <4.0.0"
-  flutter: ">=3.32.0"
+  sdk: ">=3.12.0 <4.0.0"
+  flutter: ">=3.44.0"
 
 dependencies:
   flutter:
@@ -30,7 +30,7 @@ dependencies:
   qr: ^3.0.2
   uuid: ^4.6.0
   shared_preferences: ^2.0.13
-  flutter_secure_storage: ^9.2.4
+  flutter_secure_storage: ^10.3.1
   provider: ^6.0.2
   rxdart: ^0.28.0
   yaml: ^3.1.0
@@ -43,11 +43,11 @@ dependencies:
   mobx: ^2.0.6
   flutter_mobx: ^2.0.4
   flutter_slidable: #^2.0.0
-  share_plus: ^10.0.2
+  share_plus: ^13.3.1
   # share: ^0.6.2+1
   #lottie:
   wakelock_plus: ^1.1.4
-  fluttertoast: ^9.0.0
+  fluttertoast: ^10.0.3
   #esys_flutter_share: ^1.0.2
   #date_range_picker: ^1.0.7
   dio: ^5.4.0
@@ -60,7 +60,7 @@ dependencies:
   local_auth: ^2.1.0
   local_auth_android: ^1.0.56
   local_auth_darwin: ^1.6.1
-  package_info_plus: ^8.0.2
+  package_info_plus: ^10.2.2
   devicelocale: ^0.8.1
   auto_size_text: ^3.0.0
   synchronized: ^3.1.0+1
@@ -83,7 +83,7 @@ dependencies:
   keyboard_detection: ^0.7.3
   csv: ^6.0.0
   permission_handler: ^11.3.1
-  device_info_plus: ^10.1.2
+  device_info_plus: ^13.3.0
   cached_network_image: ^3.4.1
   flutter_windowmanager_plus: ^1.1.1
   font_awesome_flutter:
@@ -125,7 +125,7 @@ flutter:
   assets:
     - assets/images/new-images/
     - assets/images/
-    - assets/images/new-images/ 
+    - assets/images/new-images/
     - assets/node_list.yml
     - assets/testnet_node_list.yml
     - assets/changelog.yml

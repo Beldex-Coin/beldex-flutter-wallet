@@ -41,7 +41,7 @@ class ReceivePage extends BasePage {
 
   @override
   Widget? leading(BuildContext context) {
-     return leadingIcon(context);
+    return leadingIcon(context);
   }
 
   @override
@@ -72,7 +72,7 @@ class ReceiveBodyState extends State<ReceiveBody> {
     _addressLoaded = true;
 
     final receivePageChangeNotifier =
-        Provider.of<ReceivePageChangeNotifier>(context, listen: false);
+    Provider.of<ReceivePageChangeNotifier>(context, listen: false);
     final walletStore = Provider.of<WalletStore>(context, listen: false);
     final initialAddress = walletStore.subaddress.address.isNotEmpty
         ? walletStore.subaddress.address
@@ -116,7 +116,7 @@ class ReceiveBodyState extends State<ReceiveBody> {
       }
     } else {
       final receivePageChangeNotifier =
-          Provider.of<ReceivePageChangeNotifier>(context, listen: false);
+      Provider.of<ReceivePageChangeNotifier>(context, listen: false);
       if (_formKey.currentState?.validate() ?? false) {
         onChangedAmountValue(amountController.text, receivePageChangeNotifier);
       } else {
@@ -137,7 +137,7 @@ class ReceiveBodyState extends State<ReceiveBody> {
   Future<Uint8List?> _capturePng() async {
     try {
       final boundary =
-          _globalKey.currentContext?.findRenderObject() as RenderRepaintBoundary;
+      _globalKey.currentContext?.findRenderObject() as RenderRepaintBoundary;
       final image = await boundary.toImage(
         pixelRatio: 3.0,
       );
@@ -159,10 +159,12 @@ class ReceiveBodyState extends State<ReceiveBody> {
 
       await File(filePath).writeAsBytes(imageUint8List!);
 
-      await Share.shareXFiles(
-          [XFile(filePath,mimeType: 'image/jpeg',name: address)],
+      await SharePlus.instance.share(
+        ShareParams(
+          files: [XFile(filePath, mimeType: 'image/jpeg', name: address)],
           text: address,
-          subject: 'Share'
+          subject: 'Share',
+        ),
       );
       /*await WcFlutterShare.share(
           text: address,
@@ -180,7 +182,7 @@ class ReceiveBodyState extends State<ReceiveBody> {
   Widget build(BuildContext context) {
     final syncStore = Provider.of<SyncStore>(context);
     return syncStore.status is SyncedSyncStatus ||
-            syncStore.status.blocksLeft == 0
+        syncStore.status.blocksLeft == 0
         ? bodyContainerWithWallet()
         : bodyContainerWithoutWallet();
   }
@@ -196,291 +198,291 @@ class ReceiveBodyState extends State<ReceiveBody> {
       child: SafeArea(
           child: SingleChildScrollView(
               child: Column(
-        children: <Widget>[
-          Container(
-            color: settingsStore.isDarkTheme
-                ? Color(0xff171720)
-                : Color(0xffffffff),
-            child: Column(
-              children: [
-                Container(
-                  padding: EdgeInsetsDirectional.only(start: 35.0, end: 35.0),
-                  child: Column(
-                    children: <Widget>[
-                      Observer(builder: (_) {
-                        if (amountController.text.isEmpty) {
-                          walletStore.onChangedAmountValue('');
-                        }
-                        return Row(
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: <Widget>[
-                            Container(
-                              margin: EdgeInsetsDirectional.only(bottom: 10),
-                              height:
-                                  MediaQuery.sizeOf(context).height * 0.60 / 3,
-                              width:
-                                  MediaQuery.sizeOf(context).height * 0.60 / 3,
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(10),
-                                color: settingsStore.isDarkTheme
-                                    ? Color(0xff1F1F28)
-                                    : Color(0xffEDEDED),
-                              ),
-                              padding: EdgeInsetsDirectional.all(18),
-                              child: RepaintBoundary(
-                                key: _globalKey,
-                                child: Container(
-                                  decoration: BoxDecoration(
-                                      color: Colors.white,
-                                      borderRadius: BorderRadius.circular(10)),
-                                  padding: EdgeInsetsDirectional.all(10),
-                                  child: QrImage(
-                                    data: walletStore.subaddress.address +
-                                        walletStore.amountValue,
-                                    backgroundColor: Colors.white,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ],
-                        );
-                      }),
-                      Observer(builder: (_) {
-                        return Column(
-                          children: [
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Padding(
-                                  padding: const EdgeInsetsDirectional.only(end: 8.0),
-                                  child: Text(
-                                    tr(context).walletAddress,
-                                    style: TextStyle(
-                                        backgroundColor: Colors.transparent,
-                                        fontWeight: FontWeight.w800,
-                                        fontSize: 17,
-                                        color: Color(0xff1BB51E)),
-                                  ),
-                                ),
-                                GestureDetector(
-                                  onTap: () async {
-                                    await ClipboardHelper.copyWithAutoClear(walletStore.subaddress.address);
-                                    await Fluttertoast.showToast(
-                                      msg: tr(context).copied,
-                                      toastLength: Toast.LENGTH_SHORT,
-                                      // Toast duration (short or long)
-                                      gravity: ToastGravity.BOTTOM,
-                                      // Toast gravity (top, center, or bottom)
-                                      textColor: settingsStore.isDarkTheme ? Colors.black : Colors.white,
-                                      backgroundColor: settingsStore.isDarkTheme
-                                          ? Colors.grey.shade50
-                                          : Colors.grey.shade900,
-                                    );
-                                  },
-                                  child: Container(
-                                      height: 20,
-                                      width: 20,
-                                      child: SvgPicture.asset(
-                                        'assets/images/new-images/copy.svg',
-                                        colorFilter: ColorFilter.mode(settingsStore.isDarkTheme
-                                            ? Color(0xffFFFFFF)
-                                            : Color(0xff16161D), BlendMode.srcIn),
-                                      )),
-                                )
-                              ],
-                            ),
-                            Row(
-                              children: <Widget>[
-                                Expanded(
-                                    child: Container(
-                                        padding: EdgeInsetsDirectional.only(top: 20.0),
-                                        child: Center(
-                                            child: GestureDetector(
-                                                child: Text(
-                                                    walletStore
-                                                        .subaddress.address,
-                                                    textAlign: TextAlign.center,
-                                                    style: TextStyle(
-                                                      backgroundColor: Colors.transparent,
-                                                      fontSize: 11.0,
-                                                      height: 1.5,
-                                                      fontWeight:
-                                                          FontWeight.w600,
-                                                      color: Color(
-                                                          0xff82828D), //Theme.of(context).primaryTextTheme.headline6.color
-                                                    ))))))
-                              ],
-                            ),
-                          ],
-                        );
-                      }),
-                    ],
-                  ),
-                ),
-                Container(
-                  margin: EdgeInsetsDirectional.only(top: 20, start: 20, bottom: 15),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    children: [
-                      Text(
-                        tr(context).enterBdxToReceive,
-                        style: TextStyle(backgroundColor: Colors.transparent,fontSize: 16),
-                      ),
-                    ],
-                  ),
-                ),
-                Container(
-                  padding: EdgeInsetsDirectional.only(start: 15.0, end: 15.0),
-                  child: Form(
-                      key: _formKey,
-                      child: NewBeldexTextField(
-                        keyboardType:
-                            TextInputType.numberWithOptions(decimal: true),
-                        inputFormatters: [
-                          TextInputFormatter.withFunction((oldValue, newValue) {
-                            final regEx = RegExp(r'^\d*\.?\d*');
-                            final newString =
-                                regEx.stringMatch(newValue.text) ?? '';
-                            return newString == newValue.text
-                                ? newValue
-                                : oldValue;
-                          }),
-                          FilteringTextInputFormatter.deny(RegExp('[-, ]'))
-                        ],
-                        hintText: tr(context).enterAmount,
-                        validator: (value) {
-                          walletStore.validateAmount(value ?? '',tr(context));
-                          if (walletStore.errorMessage?.isNotEmpty ?? false) {
-                            return walletStore.errorMessage!;
-                          } else {
-                            return null;
-                          }
-                        },
-                        controller: amountController,
-                        onChanged: (val) {
-                          print('amount value called automatically');
-                          _globalKey.currentContext!.findRenderObject()!.reassemble();
-                          if (amountController.text.isEmpty) {
-                            walletStore.onChangedAmountValue('');
-                          }
-                        },
-                      )),
-                ),
-                Container(
-                  child: Stack(
-                    children: [
-                      Container(
-                        margin: EdgeInsetsDirectional.only(
-                            top: 10, start: 15.0, end: 15.0, bottom: 10),
-                        decoration: BoxDecoration(
-                            border: Border.all(
-                              color: settingsStore.isDarkTheme
-                                  ? Color(0xff464657)
-                                  : Color(0xffDADADA),
-                            ),
-                            borderRadius: BorderRadius.circular(10.0)),
-                        child: Column(
-                          children: [
-                            //SubAddressDropDownList(settingsStore: settingsStore,),
-                            Padding(
-                              padding: const EdgeInsetsDirectional.all(8.0),
-                              child: GestureDetector(
-                                  onTap: () async {
-                                    await showDialog<void>(
-                                        context: context,
-                                        builder: (_) {
-                                          return SubAddressDropDownList(
-                                            settingsStore: settingsStore,
-                                            walletStore: walletStore,
-                                            subAddressListStore:
-                                                subAddressListStore,
-                                            globalKey: _globalKey,
-                                          );
-                                        });
-                                  },
-                                  child: displayContainerWithWallet(context)),
-                            ),
-                            SizedBox(height: 15),
-                            Container(
-                              margin: EdgeInsetsDirectional.only(
-                                  start: 10, end: 10, bottom: 20),
-                              child: GestureDetector(
-                                onTap: () {
-                                  showDialog<void>(
-                                      context: context,
-                                      builder: (context) {
-                                        return SubAddressAlert(
-                                            subAddressListStore:
-                                                subAddressListStore);
-                                      });
-                                },
-                                child: Row(
+                children: <Widget>[
+                  Container(
+                    color: settingsStore.isDarkTheme
+                        ? Color(0xff171720)
+                        : Color(0xffffffff),
+                    child: Column(
+                      children: [
+                        Container(
+                          padding: EdgeInsetsDirectional.only(start: 35.0, end: 35.0),
+                          child: Column(
+                            children: <Widget>[
+                              Observer(builder: (_) {
+                                if (amountController.text.isEmpty) {
+                                  walletStore.onChangedAmountValue('');
+                                }
+                                return Row(
+                                  crossAxisAlignment: CrossAxisAlignment.center,
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: <Widget>[
                                     Container(
-                                      margin: EdgeInsetsDirectional.only(end: 10),
-                                      width: 25.0,
-                                      height: 25.0,
-                                      child: SvgPicture.asset(
-                                          'assets/images/new-images/plus_fill.svg',
-                                          colorFilter: ColorFilter.mode(Color(0xff2979FB), BlendMode.srcIn)),
+                                      margin: EdgeInsetsDirectional.only(bottom: 10),
+                                      height:
+                                      MediaQuery.sizeOf(context).height * 0.60 / 3,
+                                      width:
+                                      MediaQuery.sizeOf(context).height * 0.60 / 3,
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(10),
+                                        color: settingsStore.isDarkTheme
+                                            ? Color(0xff1F1F28)
+                                            : Color(0xffEDEDED),
+                                      ),
+                                      padding: EdgeInsetsDirectional.all(18),
+                                      child: RepaintBoundary(
+                                        key: _globalKey,
+                                        child: Container(
+                                          decoration: BoxDecoration(
+                                              color: Colors.white,
+                                              borderRadius: BorderRadius.circular(10)),
+                                          padding: EdgeInsetsDirectional.all(10),
+                                          child: QrImage(
+                                            data: walletStore.subaddress.address +
+                                                walletStore.amountValue,
+                                            backgroundColor: Colors.white,
+                                          ),
+                                        ),
+                                      ),
                                     ),
-                                    Text(
-                                      tr(context).addSubAddress,
-                                      style: TextStyle(
-                                          backgroundColor: Colors.transparent,
-                                          decoration: TextDecoration.underline,
-                                          fontSize: 16.0,
-                                          fontWeight: FontWeight.w700,
-                                          color: Color(0xff2979FB)),
+                                  ],
+                                );
+                              }),
+                              Observer(builder: (_) {
+                                return Column(
+                                  children: [
+                                    Row(
+                                      mainAxisAlignment: MainAxisAlignment.center,
+                                      children: [
+                                        Padding(
+                                          padding: const EdgeInsetsDirectional.only(end: 8.0),
+                                          child: Text(
+                                            tr(context).walletAddress,
+                                            style: TextStyle(
+                                                backgroundColor: Colors.transparent,
+                                                fontWeight: FontWeight.w800,
+                                                fontSize: 17,
+                                                color: Color(0xff1BB51E)),
+                                          ),
+                                        ),
+                                        GestureDetector(
+                                          onTap: () async {
+                                            await ClipboardHelper.copyWithAutoClear(walletStore.subaddress.address);
+                                            await Fluttertoast.showToast(
+                                              msg: tr(context).copied,
+                                              toastLength: Toast.LENGTH_SHORT,
+                                              // Toast duration (short or long)
+                                              gravity: ToastGravity.BOTTOM,
+                                              // Toast gravity (top, center, or bottom)
+                                              textColor: settingsStore.isDarkTheme ? Colors.black : Colors.white,
+                                              backgroundColor: settingsStore.isDarkTheme
+                                                  ? Colors.grey.shade50
+                                                  : Colors.grey.shade900,
+                                            );
+                                          },
+                                          child: Container(
+                                              height: 20,
+                                              width: 20,
+                                              child: SvgPicture.asset(
+                                                'assets/images/new-images/copy.svg',
+                                                colorFilter: ColorFilter.mode(settingsStore.isDarkTheme
+                                                    ? Color(0xffFFFFFF)
+                                                    : Color(0xff16161D), BlendMode.srcIn),
+                                              )),
+                                        )
+                                      ],
                                     ),
+                                    Row(
+                                      children: <Widget>[
+                                        Expanded(
+                                            child: Container(
+                                                padding: EdgeInsetsDirectional.only(top: 20.0),
+                                                child: Center(
+                                                    child: GestureDetector(
+                                                        child: Text(
+                                                            walletStore
+                                                                .subaddress.address,
+                                                            textAlign: TextAlign.center,
+                                                            style: TextStyle(
+                                                              backgroundColor: Colors.transparent,
+                                                              fontSize: 11.0,
+                                                              height: 1.5,
+                                                              fontWeight:
+                                                              FontWeight.w600,
+                                                              color: Color(
+                                                                  0xff82828D), //Theme.of(context).primaryTextTheme.headline6.color
+                                                            ))))))
+                                      ],
+                                    ),
+                                  ],
+                                );
+                              }),
+                            ],
+                          ),
+                        ),
+                        Container(
+                          margin: EdgeInsetsDirectional.only(top: 20, start: 20, bottom: 15),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            children: [
+                              Text(
+                                tr(context).enterBdxToReceive,
+                                style: TextStyle(backgroundColor: Colors.transparent,fontSize: 16),
+                              ),
+                            ],
+                          ),
+                        ),
+                        Container(
+                          padding: EdgeInsetsDirectional.only(start: 15.0, end: 15.0),
+                          child: Form(
+                              key: _formKey,
+                              child: NewBeldexTextField(
+                                keyboardType:
+                                TextInputType.numberWithOptions(decimal: true),
+                                inputFormatters: [
+                                  TextInputFormatter.withFunction((oldValue, newValue) {
+                                    final regEx = RegExp(r'^\d*\.?\d*');
+                                    final newString =
+                                        regEx.stringMatch(newValue.text) ?? '';
+                                    return newString == newValue.text
+                                        ? newValue
+                                        : oldValue;
+                                  }),
+                                  FilteringTextInputFormatter.deny(RegExp('[-, ]'))
+                                ],
+                                hintText: tr(context).enterAmount,
+                                validator: (value) {
+                                  walletStore.validateAmount(value ?? '',tr(context));
+                                  if (walletStore.errorMessage?.isNotEmpty ?? false) {
+                                    return walletStore.errorMessage!;
+                                  } else {
+                                    return null;
+                                  }
+                                },
+                                controller: amountController,
+                                onChanged: (val) {
+                                  print('amount value called automatically');
+                                  _globalKey.currentContext!.findRenderObject()!.reassemble();
+                                  if (amountController.text.isEmpty) {
+                                    walletStore.onChangedAmountValue('');
+                                  }
+                                },
+                              )),
+                        ),
+                        Container(
+                          child: Stack(
+                            children: [
+                              Container(
+                                margin: EdgeInsetsDirectional.only(
+                                    top: 10, start: 15.0, end: 15.0, bottom: 10),
+                                decoration: BoxDecoration(
+                                    border: Border.all(
+                                      color: settingsStore.isDarkTheme
+                                          ? Color(0xff464657)
+                                          : Color(0xffDADADA),
+                                    ),
+                                    borderRadius: BorderRadius.circular(10.0)),
+                                child: Column(
+                                  children: [
+                                    //SubAddressDropDownList(settingsStore: settingsStore,),
+                                    Padding(
+                                      padding: const EdgeInsetsDirectional.all(8.0),
+                                      child: GestureDetector(
+                                          onTap: () async {
+                                            await showDialog<void>(
+                                                context: context,
+                                                builder: (_) {
+                                                  return SubAddressDropDownList(
+                                                    settingsStore: settingsStore,
+                                                    walletStore: walletStore,
+                                                    subAddressListStore:
+                                                    subAddressListStore,
+                                                    globalKey: _globalKey,
+                                                  );
+                                                });
+                                          },
+                                          child: displayContainerWithWallet(context)),
+                                    ),
+                                    SizedBox(height: 15),
+                                    Container(
+                                      margin: EdgeInsetsDirectional.only(
+                                          start: 10, end: 10, bottom: 20),
+                                      child: GestureDetector(
+                                        onTap: () {
+                                          showDialog<void>(
+                                              context: context,
+                                              builder: (context) {
+                                                return SubAddressAlert(
+                                                    subAddressListStore:
+                                                    subAddressListStore);
+                                              });
+                                        },
+                                        child: Row(
+                                          mainAxisAlignment: MainAxisAlignment.center,
+                                          children: <Widget>[
+                                            Container(
+                                              margin: EdgeInsetsDirectional.only(end: 10),
+                                              width: 25.0,
+                                              height: 25.0,
+                                              child: SvgPicture.asset(
+                                                  'assets/images/new-images/plus_fill.svg',
+                                                  colorFilter: ColorFilter.mode(Color(0xff2979FB), BlendMode.srcIn)),
+                                            ),
+                                            Text(
+                                              tr(context).addSubAddress,
+                                              style: TextStyle(
+                                                  backgroundColor: Colors.transparent,
+                                                  decoration: TextDecoration.underline,
+                                                  fontSize: 16.0,
+                                                  fontWeight: FontWeight.w700,
+                                                  color: Color(0xff2979FB)),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    )
                                   ],
                                 ),
                               ),
-                            )
-                          ],
+                            ],
+                          ),
                         ),
-                      ),
-                    ],
-                  ),
-                ),
-                SizedBox(height: MediaQuery.sizeOf(context).height * 0.20 / 3),
-                Container(
-                  margin: EdgeInsetsDirectional.all(15),
-                  child: InkWell(
-                    onTap: () => _incrementCounter(
-                        walletStore.subaddress.address, amountController.text),
-                    child: Container(
-                      padding: EdgeInsetsDirectional.all(15),
-                      decoration: BoxDecoration(
-                          color: Color(0xff0BA70F),
-                          borderRadius: BorderRadius.circular(10)),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Icon(Icons.share, color: Colors.white),
-                          Padding(
-                            padding: const EdgeInsetsDirectional.only(start: 8.0),
-                            child: Text(
-                              tr(context).shareQr,
-                              style: TextStyle(
-                                  backgroundColor: Colors.transparent,
-                                  fontSize: 16,
-                                  color: Color(0xffffffff),
-                                  fontWeight: FontWeight.bold),
+                        SizedBox(height: MediaQuery.sizeOf(context).height * 0.20 / 3),
+                        Container(
+                          margin: EdgeInsetsDirectional.all(15),
+                          child: InkWell(
+                            onTap: () => _incrementCounter(
+                                walletStore.subaddress.address, amountController.text),
+                            child: Container(
+                              padding: EdgeInsetsDirectional.all(15),
+                              decoration: BoxDecoration(
+                                  color: Color(0xff0BA70F),
+                                  borderRadius: BorderRadius.circular(10)),
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Icon(Icons.share, color: Colors.white),
+                                  Padding(
+                                    padding: const EdgeInsetsDirectional.only(start: 8.0),
+                                    child: Text(
+                                      tr(context).shareQr,
+                                      style: TextStyle(
+                                          backgroundColor: Colors.transparent,
+                                          fontSize: 16,
+                                          color: Color(0xffffffff),
+                                          fontWeight: FontWeight.bold),
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
                           ),
-                        ],
-                      ),
+                        )
+                      ],
                     ),
                   ),
-                )
-              ],
-            ),
-          ),
-        ],
-      ))),
+                ],
+              ))),
     );
   }
 
@@ -501,264 +503,264 @@ class ReceiveBodyState extends State<ReceiveBody> {
       child: SafeArea(
           child: SingleChildScrollView(
               child: Column(
-        children: <Widget>[
-          Container(
-            color: settingsStore.isDarkTheme
-                ? Color(0xff171720)
-                : Color(0xffffffff),
-            child: Column(
-              children: [
-                Container(
-                  padding: EdgeInsetsDirectional.only(start: 35.0, end: 35.0),
-                  child: Column(
-                    children: <Widget>[
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: <Widget>[
-                          Container(
-                            margin: EdgeInsetsDirectional.only(bottom: 10),
-                            height:
-                                MediaQuery.sizeOf(context).height * 0.60 / 3,
-                            width:
-                                MediaQuery.sizeOf(context).height * 0.60 / 3,
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(10),
-                              color: settingsStore.isDarkTheme
-                                  ? Color(0xff1F1F28)
-                                  : Color(0xffEDEDED),
-                            ),
-                            padding: EdgeInsetsDirectional.all(18),
-                            child: RepaintBoundary(
-                              key: _globalKey,
-                              child: Container(
-                                decoration: BoxDecoration(
-                                    color: Colors.white,
-                                    borderRadius: BorderRadius.circular(10)),
-                                padding: EdgeInsetsDirectional.all(10),
-                                child: QrImage(
-                                  data: currentAddress +
-                                      receivePageChangeNotifier.amountValue,
-                                  backgroundColor: Colors.white,
-                                ),
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                      Column(
-                        children: [
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Padding(
-                                padding: const EdgeInsetsDirectional.only(end: 8.0),
-                                child: Text(
-                                  tr(context).walletAddress,
-                                  style: TextStyle(
-                                      backgroundColor: Colors.transparent,
-                                      fontWeight: FontWeight.w800,
-                                      fontSize: 17,
-                                      color: Color(0xff1BB51E)),
-                                ),
-                              ),
-                              GestureDetector(
-                                onTap: () async {
-                                  await ClipboardHelper.copyWithAutoClear(currentAddress);
-                                  await Fluttertoast.showToast(
-                                    msg: tr(context).copied,
-                                    toastLength: Toast.LENGTH_SHORT,
-                                    // Toast duration (short or long)
-                                    gravity: ToastGravity.BOTTOM,
-                                    // Toast gravity (top, center, or bottom)
-                                    textColor: settingsStore.isDarkTheme
-                                        ? Colors.black
-                                        : Colors.white,
-                                    backgroundColor: settingsStore.isDarkTheme
-                                        ? Colors.grey.shade50
-                                        : Colors.grey.shade900,
-                                  );
-                                },
-                                child: Container(
-                                    height: 20,
-                                    width: 20,
-                                    child: SvgPicture.asset(
-                                      'assets/images/new-images/copy.svg',
-                                      colorFilter: ColorFilter.mode(settingsStore.isDarkTheme
-                                          ? Color(0xffFFFFFF)
-                                          : Color(0xff16161D), BlendMode.srcIn),
-                                    )),
-                              )
-                            ],
-                          ),
-                          Row(
+                children: <Widget>[
+                  Container(
+                    color: settingsStore.isDarkTheme
+                        ? Color(0xff171720)
+                        : Color(0xffffffff),
+                    child: Column(
+                      children: [
+                        Container(
+                          padding: EdgeInsetsDirectional.only(start: 35.0, end: 35.0),
+                          child: Column(
                             children: <Widget>[
-                              Expanded(
-                                  child: Container(
-                                      padding: EdgeInsetsDirectional.only(top: 20.0),
-                                      child: Center(
-                                          child: GestureDetector(
-                                              child: Text(
-                                                  currentAddress,
-                                                  textAlign: TextAlign.center,
-                                                  style: TextStyle(
-                                                    backgroundColor: Colors.transparent,
-                                                    fontSize: 11.0,
-                                                    height: 1.5,
-                                                    fontWeight:
-                                                    FontWeight.w600,
-                                                    color: Color(
-                                                        0xff82828D), //Theme.of(context).primaryTextTheme.headline6.color
-                                                  ))))))
+                              Row(
+                                crossAxisAlignment: CrossAxisAlignment.center,
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: <Widget>[
+                                  Container(
+                                    margin: EdgeInsetsDirectional.only(bottom: 10),
+                                    height:
+                                    MediaQuery.sizeOf(context).height * 0.60 / 3,
+                                    width:
+                                    MediaQuery.sizeOf(context).height * 0.60 / 3,
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(10),
+                                      color: settingsStore.isDarkTheme
+                                          ? Color(0xff1F1F28)
+                                          : Color(0xffEDEDED),
+                                    ),
+                                    padding: EdgeInsetsDirectional.all(18),
+                                    child: RepaintBoundary(
+                                      key: _globalKey,
+                                      child: Container(
+                                        decoration: BoxDecoration(
+                                            color: Colors.white,
+                                            borderRadius: BorderRadius.circular(10)),
+                                        padding: EdgeInsetsDirectional.all(10),
+                                        child: QrImage(
+                                          data: currentAddress +
+                                              receivePageChangeNotifier.amountValue,
+                                          backgroundColor: Colors.white,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              Column(
+                                children: [
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Padding(
+                                        padding: const EdgeInsetsDirectional.only(end: 8.0),
+                                        child: Text(
+                                          tr(context).walletAddress,
+                                          style: TextStyle(
+                                              backgroundColor: Colors.transparent,
+                                              fontWeight: FontWeight.w800,
+                                              fontSize: 17,
+                                              color: Color(0xff1BB51E)),
+                                        ),
+                                      ),
+                                      GestureDetector(
+                                        onTap: () async {
+                                          await ClipboardHelper.copyWithAutoClear(currentAddress);
+                                          await Fluttertoast.showToast(
+                                            msg: tr(context).copied,
+                                            toastLength: Toast.LENGTH_SHORT,
+                                            // Toast duration (short or long)
+                                            gravity: ToastGravity.BOTTOM,
+                                            // Toast gravity (top, center, or bottom)
+                                            textColor: settingsStore.isDarkTheme
+                                                ? Colors.black
+                                                : Colors.white,
+                                            backgroundColor: settingsStore.isDarkTheme
+                                                ? Colors.grey.shade50
+                                                : Colors.grey.shade900,
+                                          );
+                                        },
+                                        child: Container(
+                                            height: 20,
+                                            width: 20,
+                                            child: SvgPicture.asset(
+                                              'assets/images/new-images/copy.svg',
+                                              colorFilter: ColorFilter.mode(settingsStore.isDarkTheme
+                                                  ? Color(0xffFFFFFF)
+                                                  : Color(0xff16161D), BlendMode.srcIn),
+                                            )),
+                                      )
+                                    ],
+                                  ),
+                                  Row(
+                                    children: <Widget>[
+                                      Expanded(
+                                          child: Container(
+                                              padding: EdgeInsetsDirectional.only(top: 20.0),
+                                              child: Center(
+                                                  child: GestureDetector(
+                                                      child: Text(
+                                                          currentAddress,
+                                                          textAlign: TextAlign.center,
+                                                          style: TextStyle(
+                                                            backgroundColor: Colors.transparent,
+                                                            fontSize: 11.0,
+                                                            height: 1.5,
+                                                            fontWeight:
+                                                            FontWeight.w600,
+                                                            color: Color(
+                                                                0xff82828D), //Theme.of(context).primaryTextTheme.headline6.color
+                                                          ))))))
+                                    ],
+                                  ),
+                                ],
+                              ),
                             ],
                           ),
-                        ],
-                      ),
-                    ],
-                  ),
-                ),
-                Container(
-                  margin: EdgeInsetsDirectional.only(top: 20, start: 20, bottom: 15),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    children: [
-                      Text(
-                        tr(context).enterBdxToReceive,
-                        style: TextStyle( backgroundColor: Colors.transparent,fontSize: 16),
-                      ),
-                    ],
-                  ),
-                ),
-                Container(
-                  padding: EdgeInsetsDirectional.only(start: 15.0, end: 15.0),
-                  child: Form(
-                      key: _formKey,
-                      child: NewBeldexTextField(
-                        keyboardType:
-                            TextInputType.numberWithOptions(decimal: true),
-                        inputFormatters: [
-                          TextInputFormatter.withFunction((oldValue, newValue) {
-                            final regEx = RegExp(r'^\d*\.?\d*');
-                            final newString =
-                                regEx.stringMatch(newValue.text) ?? '';
-                            return newString == newValue.text
-                                ? newValue
-                                : oldValue;
-                          }),
-                          FilteringTextInputFormatter.deny(RegExp('[-, ]'))
-                        ],
-                        hintText: tr(context).enterAmount,
-                        validator: (value) {
-                          validateAmount(value ?? '',receivePageChangeNotifier);
-                          if (receivePageChangeNotifier.errorMessage?.isNotEmpty ?? false) {
-                            return receivePageChangeNotifier.errorMessage!;
-                          } else {
-                            return null;
-                          }
-                        },
-                        controller: amountController,
-                        onChanged: (val) {
-                          print('amount value called automatically');
-                          _globalKey.currentContext!.findRenderObject()!.reassemble();
-                          if (amountController.text.isEmpty) {
-                            onChangedAmountValue('',receivePageChangeNotifier);
-                          }
-                        },
-                      )),
-                ),
-                Container(
-                  child: Stack(
-                    children: [
-                      Container(
-                        margin: EdgeInsetsDirectional.only(
-                            top: 10, start: 15.0, end: 15.0, bottom: 10),
-                        decoration: BoxDecoration(
-                            border: Border.all(
-                              color: settingsStore.isDarkTheme
-                                  ? Color(0xff464657)
-                                  : Color(0xffDADADA),
-                            ),
-                            borderRadius: BorderRadius.circular(10.0)),
-                        child: Column(
-                          children: [
-                            Padding(
-                              padding: const EdgeInsetsDirectional.all(8.0),
-                              child: GestureDetector(
-                                  onTap: () async {},
-                                  child: displayContainerWithoutWallet(context, selectedLabel)),
-                            ),
-                            SizedBox(height: 15),
-                            Container(
-                              margin: EdgeInsetsDirectional.only(
-                                  start: 10, end: 10, bottom: 20),
-                              child: GestureDetector(
-                                onTap: () {},
-                                child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: <Widget>[
+                        ),
+                        Container(
+                          margin: EdgeInsetsDirectional.only(top: 20, start: 20, bottom: 15),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            children: [
+                              Text(
+                                tr(context).enterBdxToReceive,
+                                style: TextStyle( backgroundColor: Colors.transparent,fontSize: 16),
+                              ),
+                            ],
+                          ),
+                        ),
+                        Container(
+                          padding: EdgeInsetsDirectional.only(start: 15.0, end: 15.0),
+                          child: Form(
+                              key: _formKey,
+                              child: NewBeldexTextField(
+                                keyboardType:
+                                TextInputType.numberWithOptions(decimal: true),
+                                inputFormatters: [
+                                  TextInputFormatter.withFunction((oldValue, newValue) {
+                                    final regEx = RegExp(r'^\d*\.?\d*');
+                                    final newString =
+                                        regEx.stringMatch(newValue.text) ?? '';
+                                    return newString == newValue.text
+                                        ? newValue
+                                        : oldValue;
+                                  }),
+                                  FilteringTextInputFormatter.deny(RegExp('[-, ]'))
+                                ],
+                                hintText: tr(context).enterAmount,
+                                validator: (value) {
+                                  validateAmount(value ?? '',receivePageChangeNotifier);
+                                  if (receivePageChangeNotifier.errorMessage?.isNotEmpty ?? false) {
+                                    return receivePageChangeNotifier.errorMessage!;
+                                  } else {
+                                    return null;
+                                  }
+                                },
+                                controller: amountController,
+                                onChanged: (val) {
+                                  print('amount value called automatically');
+                                  _globalKey.currentContext!.findRenderObject()!.reassemble();
+                                  if (amountController.text.isEmpty) {
+                                    onChangedAmountValue('',receivePageChangeNotifier);
+                                  }
+                                },
+                              )),
+                        ),
+                        Container(
+                          child: Stack(
+                            children: [
+                              Container(
+                                margin: EdgeInsetsDirectional.only(
+                                    top: 10, start: 15.0, end: 15.0, bottom: 10),
+                                decoration: BoxDecoration(
+                                    border: Border.all(
+                                      color: settingsStore.isDarkTheme
+                                          ? Color(0xff464657)
+                                          : Color(0xffDADADA),
+                                    ),
+                                    borderRadius: BorderRadius.circular(10.0)),
+                                child: Column(
+                                  children: [
+                                    Padding(
+                                      padding: const EdgeInsetsDirectional.all(8.0),
+                                      child: GestureDetector(
+                                          onTap: () async {},
+                                          child: displayContainerWithoutWallet(context, selectedLabel)),
+                                    ),
+                                    SizedBox(height: 15),
                                     Container(
-                                      margin: EdgeInsetsDirectional.only(end: 10),
-                                      width: 25.0,
-                                      height: 25.0,
-                                      child: SvgPicture.asset(
-                                          'assets/images/new-images/plus_fill.svg',
-                                          colorFilter: ColorFilter.mode(Color(0xff2979FB), BlendMode.srcIn)),
-                                    ),
-                                    Text(
-                                      tr(context).addSubAddress,
-                                      style: TextStyle(
-                                          backgroundColor: Colors.transparent,
-                                          decoration: TextDecoration.underline,
-                                          fontSize: 16.0,
-                                          fontWeight: FontWeight.w700,
-                                          color: Color(0xff2979FB)),
-                                    ),
+                                      margin: EdgeInsetsDirectional.only(
+                                          start: 10, end: 10, bottom: 20),
+                                      child: GestureDetector(
+                                        onTap: () {},
+                                        child: Row(
+                                          mainAxisAlignment: MainAxisAlignment.center,
+                                          children: <Widget>[
+                                            Container(
+                                              margin: EdgeInsetsDirectional.only(end: 10),
+                                              width: 25.0,
+                                              height: 25.0,
+                                              child: SvgPicture.asset(
+                                                  'assets/images/new-images/plus_fill.svg',
+                                                  colorFilter: ColorFilter.mode(Color(0xff2979FB), BlendMode.srcIn)),
+                                            ),
+                                            Text(
+                                              tr(context).addSubAddress,
+                                              style: TextStyle(
+                                                  backgroundColor: Colors.transparent,
+                                                  decoration: TextDecoration.underline,
+                                                  fontSize: 16.0,
+                                                  fontWeight: FontWeight.w700,
+                                                  color: Color(0xff2979FB)),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    )
                                   ],
                                 ),
                               ),
-                            )
-                          ],
+                            ],
+                          ),
                         ),
-                      ),
-                    ],
-                  ),
-                ),
-                SizedBox(height: MediaQuery.sizeOf(context).height * 0.20 / 3),
-                Container(
-                  margin: EdgeInsetsDirectional.all(15),
-                  child: InkWell(
-                    onTap: () => _incrementCounter(
-                        currentAddress, amountController.text),
-                    child: Container(
-                      padding: EdgeInsetsDirectional.all(15),
-                      decoration: BoxDecoration(
-                          color: Color(0xff0BA70F),
-                          borderRadius: BorderRadius.circular(10)),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Icon(Icons.share, color: Colors.white),
-                          Padding(
-                            padding: const EdgeInsetsDirectional.only(start: 8.0),
-                            child: Text(
-                              tr(context).shareQr,
-                              style: TextStyle(
-                                  backgroundColor: Colors.transparent,
-                                  fontSize: 16,
-                                  color: Color(0xffffffff),
-                                  fontWeight: FontWeight.bold),
+                        SizedBox(height: MediaQuery.sizeOf(context).height * 0.20 / 3),
+                        Container(
+                          margin: EdgeInsetsDirectional.all(15),
+                          child: InkWell(
+                            onTap: () => _incrementCounter(
+                                currentAddress, amountController.text),
+                            child: Container(
+                              padding: EdgeInsetsDirectional.all(15),
+                              decoration: BoxDecoration(
+                                  color: Color(0xff0BA70F),
+                                  borderRadius: BorderRadius.circular(10)),
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Icon(Icons.share, color: Colors.white),
+                                  Padding(
+                                    padding: const EdgeInsetsDirectional.only(start: 8.0),
+                                    child: Text(
+                                      tr(context).shareQr,
+                                      style: TextStyle(
+                                          backgroundColor: Colors.transparent,
+                                          fontSize: 16,
+                                          color: Color(0xffffffff),
+                                          fontWeight: FontWeight.bold),
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
                           ),
-                        ],
-                      ),
+                        )
+                      ],
                     ),
                   ),
-                )
-              ],
-            ),
-          ),
-        ],
-      ))),
+                ],
+              ))),
     );
   }
 
@@ -788,25 +790,25 @@ class ReceiveBodyState extends State<ReceiveBody> {
                         margin: EdgeInsetsDirectional.all(8),
                         width: 20,
                         child:
-                            Icon(Icons.more_horiz, color: Colors.transparent)),
+                        Icon(Icons.more_horiz, color: Colors.transparent)),
                     Expanded(
                         child: Center(
-                      child: Text(selectedLabel,
-                          overflow: TextOverflow.ellipsis,
-                          maxLines: 1,
-                          style: TextStyle(
-                              backgroundColor: Colors.transparent,
-                              fontSize: 16.0,
-                              fontWeight: FontWeight.w700,
-                              color: settingsStore.isDarkTheme
-                                  ? Color(0xff00DC00)
-                                  : Color(0xff0BA70F))),
-                    )),
+                          child: Text(selectedLabel,
+                              overflow: TextOverflow.ellipsis,
+                              maxLines: 1,
+                              style: TextStyle(
+                                  backgroundColor: Colors.transparent,
+                                  fontSize: 16.0,
+                                  fontWeight: FontWeight.w700,
+                                  color: settingsStore.isDarkTheme
+                                      ? Color(0xff00DC00)
+                                      : Color(0xff0BA70F))),
+                        )),
                     Container(
                         child: Icon(
-                      Icons.arrow_drop_down,
-                      color: Colors.grey,
-                    ))
+                          Icons.arrow_drop_down,
+                          color: Colors.grey,
+                        ))
                   ],
                 ))),
       ],
@@ -905,15 +907,15 @@ class ReceiveBodyState extends State<ReceiveBody> {
 class NewBeldexTextField extends StatelessWidget {
   NewBeldexTextField(
       {this.enabled = true,
-      this.hintText,
-      this.keyboardType,
-      this.controller,
-      this.validator,
-      this.inputFormatters,
-      this.prefixIcon,
-      this.suffixIcon,
-      this.focusNode,
-      this.onChanged});
+        this.hintText,
+        this.keyboardType,
+        this.controller,
+        this.validator,
+        this.inputFormatters,
+        this.prefixIcon,
+        this.suffixIcon,
+        this.focusNode,
+        this.onChanged});
 
   final bool enabled;
   final String? hintText;
@@ -975,10 +977,10 @@ class NewBeldexTextField extends StatelessWidget {
 class SubAddressDropDownList extends StatefulWidget {
   const SubAddressDropDownList(
       {super.key,
-      this.settingsStore,
-      required this.walletStore,
-      required this.subAddressListStore,
-      required this.globalKey});
+        this.settingsStore,
+        required this.walletStore,
+        required this.subAddressListStore,
+        required this.globalKey});
 
   final SettingsStore? settingsStore;
   final WalletStore walletStore;
@@ -1003,20 +1005,20 @@ class _SubAddressDropDownListState extends State<SubAddressDropDownList> {
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
       title: Center(
           child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Icon(
-            Icons.class_outlined,
-            color: Colors.transparent,
-          ),
-          Text(tr(context).subAddresses,
-              style: TextStyle(backgroundColor: Colors.transparent,color:widget.settingsStore?.isDarkTheme ?? false
-                  ? Color(0xffFFFFFF)
-                  : Color(0xff222222),fontWeight: FontWeight.w800)),
-          GestureDetector(
-              onTap: () => Navigator.pop(context), child: Icon(Icons.close))
-        ],
-      )),
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Icon(
+                Icons.class_outlined,
+                color: Colors.transparent,
+              ),
+              Text(tr(context).subAddresses,
+                  style: TextStyle(backgroundColor: Colors.transparent,color:widget.settingsStore?.isDarkTheme ?? false
+                      ? Color(0xffFFFFFF)
+                      : Color(0xff222222),fontWeight: FontWeight.w800)),
+              GestureDetector(
+                  onTap: () => Navigator.pop(context), child: Icon(Icons.close))
+            ],
+          )),
       content: Container(
           width: double.maxFinite,
           height: MediaQuery.sizeOf(context).height * 0.80 / 3,
@@ -1037,11 +1039,11 @@ class _SubAddressDropDownListState extends State<SubAddressDropDownList> {
                         controller: _controller,
                         shrinkWrap: true,
                         itemCount:
-                            widget.subAddressListStore.subaddresses.length,
+                        widget.subAddressListStore.subaddresses.length,
                         itemBuilder: (context, i) {
                           return Observer(builder: (_) {
                             final subaddress =
-                                widget.subAddressListStore.subaddresses[i];
+                            widget.subAddressListStore.subaddresses[i];
                             final isCurrent =
                                 widget.walletStore.subaddress.address ==
                                     subaddress.address;
@@ -1052,55 +1054,55 @@ class _SubAddressDropDownListState extends State<SubAddressDropDownList> {
                               onTap: isCurrent
                                   ? null
                                   : () async {
-                                      final prefs =
-                                          await SharedPreferences.getInstance();
-                                      widget.walletStore
-                                          .setSubaddress(subaddress);
-                                      widget.globalKey.currentContext!.findRenderObject()!.reassemble();
-                                      Navigator.pop(context);
-                                      await prefs.setString('currentSubAddress',
-                                          label.toString());
-                                      await prefs.setString(
-                                          'currentAddress', subaddress.address);
-                                    },
+                                final prefs =
+                                await SharedPreferences.getInstance();
+                                widget.walletStore
+                                    .setSubaddress(subaddress);
+                                widget.globalKey.currentContext!.findRenderObject()!.reassemble();
+                                Navigator.pop(context);
+                                await prefs.setString('currentSubAddress',
+                                    label.toString());
+                                await prefs.setString(
+                                    'currentAddress', subaddress.address);
+                              },
                               child: isCurrent
                                   ? Card(
-                                      elevation: 0,
-                                      color: Color(0xff2979FB),
-                                      shape: RoundedRectangleBorder(
-                                          borderRadius:
-                                              BorderRadius.circular(15)),
-                                      child: Container(
-                                        margin: EdgeInsetsDirectional.only(start: 10),
-                                        padding: EdgeInsetsDirectional.all(15),
-                                        child: Center(
-                                          child: Text(
-                                            label,
-                                            style: TextStyle(
-                                              backgroundColor: Colors.transparent,
-                                              fontSize: 16.0,
-                                              fontWeight: FontWeight.w800,
-                                              color: Colors
-                                                  .white, //Colors.white,//Theme.of(context).primaryTextTheme.headline5.color
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                    )
-                                  : Container(
-                                      margin: EdgeInsetsDirectional.only(start: 10),
-                                      padding: EdgeInsetsDirectional.all(15),
-                                      child: Center(
-                                        child: Text(
-                                          label,
-                                          style: TextStyle(
-                                            backgroundColor: Colors.transparent,
-                                            fontSize: 16.0,
-                                            color: Theme.of(context).primaryTextTheme.bodySmall?.color, //Colors.white,//Theme.of(context).primaryTextTheme.headline5.color
-                                          ),
-                                        ),
+                                elevation: 0,
+                                color: Color(0xff2979FB),
+                                shape: RoundedRectangleBorder(
+                                    borderRadius:
+                                    BorderRadius.circular(15)),
+                                child: Container(
+                                  margin: EdgeInsetsDirectional.only(start: 10),
+                                  padding: EdgeInsetsDirectional.all(15),
+                                  child: Center(
+                                    child: Text(
+                                      label,
+                                      style: TextStyle(
+                                        backgroundColor: Colors.transparent,
+                                        fontSize: 16.0,
+                                        fontWeight: FontWeight.w800,
+                                        color: Colors
+                                            .white, //Colors.white,//Theme.of(context).primaryTextTheme.headline5.color
                                       ),
                                     ),
+                                  ),
+                                ),
+                              )
+                                  : Container(
+                                margin: EdgeInsetsDirectional.only(start: 10),
+                                padding: EdgeInsetsDirectional.all(15),
+                                child: Center(
+                                  child: Text(
+                                    label,
+                                    style: TextStyle(
+                                      backgroundColor: Colors.transparent,
+                                      fontSize: 16.0,
+                                      color: Theme.of(context).primaryTextTheme.bodySmall?.color, //Colors.white,//Theme.of(context).primaryTextTheme.headline5.color
+                                    ),
+                                  ),
+                                ),
+                              ),
                             );
                           });
                         }),

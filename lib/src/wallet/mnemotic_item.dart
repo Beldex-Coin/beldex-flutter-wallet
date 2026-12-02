@@ -1,5 +1,5 @@
 class MnemoticItem {
-  MnemoticItem({required String text, required this.dic}) : _text = text;
+  MnemoticItem({required this._text, required this.dic});
 
   String get text => _text;
   final List<String> dic;

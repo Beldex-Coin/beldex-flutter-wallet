@@ -102,8 +102,9 @@ class _SwapPaymentHomeState extends State<SwapPaymentHome> {
   @override
   void initState() {
     secureStorage = FlutterSecureStorage(aOptions: AndroidOptions(
-      encryptedSharedPreferences: true,
-    ));
+      migrateOnAlgorithmChange: true,
+      resetOnError: false,
+    ),);
     _exchangeDataWithRecipientAddress = widget.exchangeDataWithRecipientAddress;
     sendAmount = _exchangeDataWithRecipientAddress.amountFrom ?? '';
     from = _exchangeDataWithRecipientAddress.from ?? '';

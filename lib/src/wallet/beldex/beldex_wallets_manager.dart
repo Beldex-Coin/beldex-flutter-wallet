@@ -140,7 +140,7 @@ class BeldexWalletsManager extends WalletsManager {
   Future<bool> isWalletExit(String name) async {
     try {
       final path = await pathForWallet(name: name);
-      return beldex_wallet_manager.isWalletExist(path: path);
+      return await beldex_wallet_manager.isWalletExist(path: path);
     } catch (e) {
       print('BeldexWalletsManager Error: $e');
       rethrow;

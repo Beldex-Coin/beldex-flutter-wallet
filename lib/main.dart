@@ -54,7 +54,8 @@ void main() async {
 
     final secureStorage = FlutterSecureStorage(
       aOptions: AndroidOptions(
-        encryptedSharedPreferences: true,
+        migrateOnAlgorithmChange: true,
+        resetOnError: false,
       ),
     );
     final transactionDescriptionsBoxKey = await getEncryptionKey(

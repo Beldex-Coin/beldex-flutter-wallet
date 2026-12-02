@@ -15,9 +15,7 @@ part 'wallet_store.g.dart';
 class WalletStore = WalletStoreBase with _$WalletStore;
 
 abstract class WalletStoreBase with Store {
-  WalletStoreBase({required WalletService walletService, required SettingsStore settingsStore}):
-        _walletService = walletService,
-        _settingsStore = settingsStore,
+  WalletStoreBase({required this._walletService, required this._settingsStore}):
         name = '',
         type = CryptoCurrency.bdx,
         amountValue = ''{

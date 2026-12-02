@@ -133,7 +133,8 @@ class Router {
               create: (_) => UserStore(
               accountService: UserService(
                   secureStorage: FlutterSecureStorage(aOptions: AndroidOptions(
-                    encryptedSharedPreferences: true,
+                    migrateOnAlgorithmChange: true,
+                    resetOnError: false,
                   ),),
                   sharedPreferences: sharedPreferences,
                   walletInfoSource: walletInfoSource)),),
@@ -181,7 +182,8 @@ class Router {
                 create: (_) => UserStore(
                     accountService: UserService(
                         secureStorage: FlutterSecureStorage(aOptions: AndroidOptions(
-                          encryptedSharedPreferences: true,
+                          migrateOnAlgorithmChange: true,
+                          resetOnError: false,
                         ),),
                         sharedPreferences: sharedPreferences,
                         walletInfoSource: walletInfoSource)),
@@ -214,7 +216,8 @@ class Router {
               create: (_) => UserStore(
               accountService: UserService(
                   secureStorage: FlutterSecureStorage(aOptions: AndroidOptions(
-                    encryptedSharedPreferences: true,
+                    migrateOnAlgorithmChange: true,
+                    resetOnError: false,
                   ),),
                   sharedPreferences: sharedPreferences,
                   walletInfoSource: walletInfoSource)),),

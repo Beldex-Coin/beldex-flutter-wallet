@@ -10,9 +10,8 @@ class WalletListStore = WalletListStoreBase with _$WalletListStore;
 abstract class WalletListStoreBase with Store {
   WalletListStoreBase(
   {required WalletListService walletListService,
-  required WalletService walletService}):
-_walletListService = walletListService,
-_walletService = walletService
+  required this._walletService}):
+_walletListService = walletListService
   {
     walletListService.getAll().then((walletList) => wallets = walletList);
   }

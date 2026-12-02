@@ -8,8 +8,7 @@ class RescanWalletStore = RescanWalletStoreBase with _$RescanWalletStore;
 enum RescanWalletState { rescaning, none }
 
 abstract class RescanWalletStoreBase with Store {
-  RescanWalletStoreBase({required WalletService walletService}):
-    _walletService = walletService,
+  RescanWalletStoreBase({required this._walletService}):
     state = RescanWalletState.none;
 
   @observable

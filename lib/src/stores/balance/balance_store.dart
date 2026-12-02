@@ -17,12 +17,9 @@ class BalanceStore = BalanceStoreBase with _$BalanceStore;
 abstract class BalanceStoreBase with Store {
   BalanceStoreBase(
       {
-        required WalletService walletService,
-        required SettingsStore settingsStore,
-        required PriceStore priceStore}):
-        _walletService = walletService,
-        _settingsStore = settingsStore,
-        _priceStore = priceStore {
+        required this._walletService,
+        required this._settingsStore,
+        required this._priceStore}) {
 
     if (_walletService.currentWallet != null) {
       _onWalletChanged(_walletService.currentWallet!);

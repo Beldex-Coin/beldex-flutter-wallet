@@ -12,7 +12,7 @@
 # IntelliJ related
 *.iml
 *.ipr
-*.iws
+*.iws/kotlin-profile
 .idea/
 
 # The .vscode folder contains launch configuration and tasks you configure in
@@ -100,6 +100,7 @@ android/app/.externalNativeBuild/
 **/android/gradle/jdks/
 **/android/gradle/native/
 **/android/gradle/wrapper/dists/
+**/android/gradle/kotlin-profile
 
 # Flutter generated files
 **/ios/Flutter/ephemeral/

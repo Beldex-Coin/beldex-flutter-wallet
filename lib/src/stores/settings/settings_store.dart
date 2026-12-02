@@ -19,8 +19,8 @@ class SettingsStore = SettingsStoreBase with _$SettingsStore;
 
 abstract class SettingsStoreBase with Store {
   SettingsStoreBase(
-      {required SharedPreferences sharedPreferences,
-        required Box<Node> nodes,
+      {required this._sharedPreferences,
+        required this._nodes,
         required FiatCurrency initialFiatCurrency,
         required BeldexTransactionPriority initialTransactionPriority,
         required BalanceDisplayMode initialBalanceDisplayMode,
@@ -36,8 +36,6 @@ abstract class SettingsStoreBase with Store {
         balanceDisplayMode = initialBalanceDisplayMode,
         balanceDetail = initialBalanceDetail,
         shouldSaveRecipientAddress = initialSaveRecipientAddress,
-        _sharedPreferences = sharedPreferences,
-        _nodes = nodes,
         allowBiometricAuthentication = allowBiometricAuthenticationKey,
         enableFiatCurrency = enableFiatCurrencyKey,
         isDarkTheme = initialDarkTheme,
