@@ -137,6 +137,8 @@ class SyncListener {
   void Function() onNewTransaction;
 
   Timer? _updateSyncInfoTimer;
+  bool _isStopped = true;
+  bool _isTickRunning = false;
   int _cachedBlockchainHeight = 0;
   int _lastKnownBlockHeight = 0;
 
@@ -151,12 +153,31 @@ class SyncListener {
   void start() {
     _cachedBlockchainHeight = 0;
     _lastKnownBlockHeight = 0;
+    _isStopped = false;
     _updateSyncInfoTimer ??=
         Timer.periodic(Duration(milliseconds: 1200), (_) async {
+      // Skip if stopped, or if the previous tick is still waiting on native
+      // calls, so ticks never pile up behind a slow wallet.
+      if (_isStopped || _isTickRunning) {
+        return;
+      }
+      _isTickRunning = true;
+      try {
+        await _tick();
+      } finally {
+        _isTickRunning = false;
+      }
+    });
+  }
 
+  // The wallet can be closed while any await below is pending, so check
+  // _isStopped after each one before calling native code again.
+  Future<void> _tick() async {
       final syncHeight = await getCurrentHeightAsync();
+      if (_isStopped) return;
 
       final bchHeight = await getNodeHeightOrUpdate(syncHeight);
+      if (_isStopped) return;
 
       if (_lastKnownBlockHeight == syncHeight) {
         return;
@@ -170,9 +191,12 @@ class SyncListener {
       }
 
       final refreshing = await isRefreshingAsync();
+      if (_isStopped) return;
       print('refreshing --> $refreshing');
       if (!refreshing) {
-        if (await isNewTransactionExistAsync()) {
+        final hasNewTransaction = await isNewTransactionExistAsync();
+        if (_isStopped) return;
+        if (hasNewTransaction) {
           onNewTransaction.call();
         }
       }
@@ -185,10 +209,15 @@ class SyncListener {
         onNewBlock?.call(syncHeight, left, ptc, refreshing);
       }*/
       onNewBlock.call(syncHeight, bchHeight, left, refreshing);
-    });
   }
 
-  void stop() => _updateSyncInfoTimer?.cancel();
+  void stop() {
+    _isStopped = true;
+    _updateSyncInfoTimer?.cancel();
+    // Cleared so a later start() creates a new timer instead of reusing
+    // the cancelled one.
+    _updateSyncInfoTimer = null;
+  }
 }
 
 SyncListener setListeners(void Function(int, int, int, bool) onNewBlock,

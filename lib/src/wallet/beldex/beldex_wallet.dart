@@ -121,6 +121,10 @@ class BelDexWallet extends Wallet {
   WalletInfo walletInfo;
 
   beldex_wallet.SyncListener? _listener;
+
+  // Set once close() starts. Async methods check it after each await so they
+  // stop calling into native code for a wallet that is being closed.
+  bool _isClosed = false;
   final BehaviorSubject<Account> _account;
   final BehaviorSubject<BelDexBalance> _onBalanceChange;
   final BehaviorSubject<SyncStatus> _syncStatus;
@@ -237,7 +241,12 @@ class BelDexWallet extends Wallet {
 
   @override
   Future close() async {
+    if (_isClosed) {
+      return;
+    }
+    _isClosed = true;
     _listener?.stop();
+    _listener = null;
     // Native close acquires the wallet mutex and can block while the wallet is
     // busy; run it off the UI isolate to avoid freezing the main thread.
     await beldex_wallet.closeCurrentWalletAsync();
@@ -249,6 +258,9 @@ class BelDexWallet extends Wallet {
   @override
   Future<void> connectToNode(
       {required Node node, bool useSSL = false, bool isLightWallet = false}) async {
+    if (_isClosed) {
+      return;
+    }
     try {
       _node = node;
       _syncStatus.value =
@@ -256,6 +268,9 @@ class BelDexWallet extends Wallet {
 
       // Check if node is online to avoid crash
       final nodeIsOnline = await node.isOnline();
+      if (_isClosed) {
+        return;
+      }
       if (!nodeIsOnline) {
         _syncStatus.value =
             FailedSyncStatus(await beldex_wallet.getCurrentHeightAsync());
@@ -268,9 +283,15 @@ class BelDexWallet extends Wallet {
           password: node.password,*/
           useSSL: useSSL,
           isLightWallet: isLightWallet);
+      if (_isClosed) {
+        return;
+      }
       _syncStatus.value =
           ConnectedSyncStatus(await beldex_wallet.getCurrentHeightAsync());
     } catch (e) {
+      if (_isClosed) {
+        return;
+      }
       _syncStatus.value =
           FailedSyncStatus(await beldex_wallet.getCurrentHeightAsync());
       print(e);
@@ -283,10 +304,16 @@ class BelDexWallet extends Wallet {
       _setInitialHeight();
     } catch (_) {}*/
 
+    if (_isClosed) {
+      return;
+    }
     final currentHeight = await beldex_wallet.getCurrentHeightAsync();
     print('Starting from height: $currentHeight');
     final prefs = await SharedPreferences.getInstance();
     await prefs.setInt('currentHeight', currentHeight);
+    if (_isClosed) {
+      return;
+    }
     try {
       print('Starting from height try');
 
@@ -294,6 +321,9 @@ class BelDexWallet extends Wallet {
       final node = _node;
       if (node != null) {
         final nodeIsOnline = await node.isOnline();
+        if (_isClosed) {
+          return;
+        }
         if (!nodeIsOnline) {
           _syncStatus.value =
               FailedSyncStatus(await beldex_wallet.getCurrentHeightAsync());

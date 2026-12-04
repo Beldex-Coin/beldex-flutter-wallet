@@ -6,6 +6,8 @@
 #include <iostream>
 #include <unistd.h>
 #include <thread>
+#include <mutex>
+#include <memory>
 // #include "BeldexWalletListener.h"
 #ifdef ANDROID
 #include "../External/android/beldex/include/wallet2_api.h"
@@ -262,54 +264,77 @@ extern "C"
       }
     };
 
-    Beldex::Wallet *m_wallet;
-    Beldex::TransactionHistory *m_transaction_history;
-    BeldexWalletListener *m_listener;
-    Beldex::Subaddress *m_subaddress;
-    Beldex::SubaddressAccount *m_account;
-    uint64_t m_last_known_wallet_height;
+    BeldexWalletListener *m_listener = nullptr;
+    uint64_t m_last_known_wallet_height = 0;
     uint64_t m_cached_syncing_blockchain_height = 0;
     std::mutex store_mutex;
 
+    // Dart calls these exports from several isolates (threads) at once, e.g.
+    // get_current_height from a compute() isolate while the UI isolate closes
+    // the wallet. Each call takes its own reference to the current wallet, so
+    // a wallet that is closed or swapped stays alive until every call still
+    // using it has returned; the last reference then closes it. Swapping and
+    // closing never wait for running calls, and when no wallet is open the
+    // exports return a safe fallback instead of dereferencing null.
+    std::mutex wallet_ptr_mutex; // held only briefly; guards the globals above too
+    std::shared_ptr<Beldex::Wallet> m_wallet_ref;
+    static const char *const NO_WALLET_ERROR = "Wallet is not open";
 
+    extern "C++" std::shared_ptr<Beldex::Wallet> acquire_wallet()
+    {
+        std::lock_guard<std::mutex> lock{wallet_ptr_mutex};
+        return m_wallet_ref;
+    }
+
+#define REQUIRE_WALLET(on_missing) \
+    const std::shared_ptr<Beldex::Wallet> _wallet_ref = acquire_wallet(); \
+    if (!_wallet_ref) { on_missing; } \
+    Beldex::Wallet *const m_wallet = _wallet_ref.get();
+
+    extern "C++" template <typename T>
+    T *alloc_empty()
+    {
+        // Non-null so Dart never builds a list view over address 0.
+        return static_cast<T *>(malloc(sizeof(T)));
+    }
+
+
+    extern "C++" std::shared_ptr<Beldex::Wallet> make_wallet_ref(Beldex::Wallet *wallet)
+    {
+        if (wallet == nullptr)
+            return nullptr;
+
+        return std::shared_ptr<Beldex::Wallet>(wallet, [](Beldex::Wallet *w) {
+            // Joins the refresh thread and stores the wallet, so it can be
+            // slow; it runs on whichever thread drops the last reference.
+            Beldex::WalletManagerFactory::getWalletManager()->closeWallet(w);
+        });
+    }
+
+    // Makes `wallet` current. The previous wallet is closed once no running
+    // call is using it any more.
     void change_current_wallet(Beldex::Wallet *wallet)
     {
-        m_wallet = wallet;
-        m_listener = nullptr;
-
-
-        if (wallet != nullptr)
+        std::shared_ptr<Beldex::Wallet> next = make_wallet_ref(wallet);
+        std::shared_ptr<Beldex::Wallet> previous;
         {
-            m_transaction_history = wallet->history();
+            std::lock_guard<std::mutex> lock{wallet_ptr_mutex};
+            previous = std::move(m_wallet_ref);
+            m_wallet_ref = std::move(next);
+            // The old listener stays registered with the old wallet, whose
+            // refresh thread may still call it, so it is not freed here.
+            m_listener = nullptr;
+            m_last_known_wallet_height = 0;
+            m_cached_syncing_blockchain_height = 0;
         }
-        else
-        {
-            m_transaction_history = nullptr;
-        }
-
-        if (wallet != nullptr)
-        {
-            m_account = wallet->subaddressAccount();
-        }
-        else
-        {
-            m_account = nullptr;
-        }
-
-        if (wallet != nullptr)
-        {
-            m_subaddress = wallet->subaddress();
-        }
-        else
-        {
-            m_subaddress = nullptr;
-        }
+        // `previous` is released here, outside the mutex; if nothing else
+        // holds it, the old wallet is closed now.
     }
 
     EXPORT
     Beldex::Wallet *get_current_wallet()
     {
-        return m_wallet;
+        return acquire_wallet().get();
     }
 
     EXPORT
@@ -399,147 +424,103 @@ extern "C"
     EXPORT
     void close_current_wallet()
     {
-        Beldex::Wallet *wallet = m_wallet;
-        if (wallet == nullptr)
-            return;
-
-        Beldex::WalletManagerFactory::getWalletManager()->closeWallet(wallet);
         change_current_wallet(nullptr);
     }
 
     EXPORT
     char *get_filename()
     {
-        Beldex::Wallet *wallet = get_current_wallet();
-        if (wallet == nullptr)
-            return strdup("");
-
-        return strdup(wallet->filename().c_str());
+        REQUIRE_WALLET(return strdup(""));
+        return strdup(m_wallet->filename().c_str());
     }
 
     EXPORT
     char *secret_view_key()
     {
-        Beldex::Wallet *wallet = get_current_wallet();
-        if (wallet == nullptr)
-            return strdup("");
-
-        return strdup(wallet->secretViewKey().c_str());
+        REQUIRE_WALLET(return strdup(""));
+        return strdup(m_wallet->secretViewKey().c_str());
     }
 
     EXPORT
     char *public_view_key()
     {
-        Beldex::Wallet *wallet = get_current_wallet();
-        if (wallet == nullptr)
-            return strdup("");
-
-        return strdup(wallet->publicViewKey().c_str());
+        REQUIRE_WALLET(return strdup(""));
+        return strdup(m_wallet->publicViewKey().c_str());
     }
 
     EXPORT
     char *secret_spend_key()
     {
-        Beldex::Wallet *wallet = get_current_wallet();
-        if (wallet == nullptr)
-            return strdup("");
-
-        return strdup(wallet->secretSpendKey().c_str());
+        REQUIRE_WALLET(return strdup(""));
+        return strdup(m_wallet->secretSpendKey().c_str());
     }
 
     EXPORT
     char *public_spend_key()
     {
-        Beldex::Wallet *wallet = get_current_wallet();
-        if (wallet == nullptr)
-            return strdup("");
-
-        return strdup(wallet->publicSpendKey().c_str());
+        REQUIRE_WALLET(return strdup(""));
+        return strdup(m_wallet->publicSpendKey().c_str());
     }
 
     EXPORT
     char *get_address(uint32_t account_index, uint32_t address_index)
     {
-        Beldex::Wallet *wallet = get_current_wallet();
-        if (wallet == nullptr)
-            return strdup("");
-
-        return strdup(wallet->address(account_index, address_index).c_str());
+        REQUIRE_WALLET(return strdup(""));
+        return strdup(m_wallet->address(account_index, address_index).c_str());
     }
 
     EXPORT
     const char *seed()
     {
-        Beldex::Wallet *wallet = get_current_wallet();
-        if (wallet == nullptr)
-            return strdup("");
-
-        return strdup(wallet->seed().c_str());
+        REQUIRE_WALLET(return strdup(""));
+        return strdup(m_wallet->seed().c_str());
     }
 
     EXPORT
     uint64_t get_full_balance(uint32_t account_index)
     {
-        Beldex::Wallet *wallet = get_current_wallet();
-        if (wallet == nullptr)
-            return 0;
-
-        return wallet->balance(account_index);
+        REQUIRE_WALLET(return 0);
+        return m_wallet->balance(account_index);
     }
 
     EXPORT
     uint64_t get_unlocked_balance(uint32_t account_index)
     {
-        Beldex::Wallet *wallet = get_current_wallet();
-        if (wallet == nullptr)
-            return 0;
-
-        return wallet->unlockedBalance(account_index);
+        REQUIRE_WALLET(return 0);
+        return m_wallet->unlockedBalance(account_index);
     }
 
     EXPORT
     uint64_t get_current_height()
     {
-        Beldex::Wallet *wallet = get_current_wallet();
-        if (wallet == nullptr)
-            return 0;
-
-        return wallet->blockChainHeight();
+        REQUIRE_WALLET(return 0);
+        return m_wallet->blockChainHeight();
     }
 
     EXPORT
     uint64_t get_node_height()
     {
-        Beldex::Wallet *wallet = get_current_wallet();
-        if (wallet == nullptr)
-            return 0;
-
-        return wallet->daemonBlockChainHeight();
+        REQUIRE_WALLET(return 0);
+        return m_wallet->daemonBlockChainHeight();
     }
 
     EXPORT
     bool is_refreshing()
     {
-        Beldex::Wallet *wallet = get_current_wallet();
-        if (wallet == nullptr)
-            return false;
-
-        return wallet->isRefreshing();
+        REQUIRE_WALLET(return 0);
+        return m_wallet->isRefreshing();
     }
 
     EXPORT
     status_and_error connect_to_node()
     {
+        REQUIRE_WALLET(return make_fail_status(NO_WALLET_ERROR));
         nice(19);
-        Beldex::Wallet *wallet = get_current_wallet();
-        if (wallet == nullptr)
-            return make_fail_status("Wallet is not initialized.");
-
-        bool is_connected = wallet->connectToDaemon();
+        bool is_connected = m_wallet->connectToDaemon();
 
         if (!is_connected)
         {
-            return make_fail_status(wallet->status().second);
+            return make_fail_status(m_wallet->status().second);
         }
 
         return make_good_status();
@@ -548,10 +529,9 @@ extern "C"
     EXPORT
     status_and_error setup_node(char *address, char *login, char *password, bool use_ssl)
     {
+        REQUIRE_WALLET(return make_fail_status(NO_WALLET_ERROR));
         nice(19);
-        Beldex::Wallet *wallet = get_current_wallet();
-        if (wallet == nullptr)
-            return make_fail_status("Wallet is not initialized.");
+        Beldex::Wallet *wallet = m_wallet;
 
         std::string _login = "";
         std::string _password = "";
@@ -573,50 +553,43 @@ extern "C"
     EXPORT
     bool is_connected()
     {
-        Beldex::Wallet *wallet = get_current_wallet();
-        if (wallet == nullptr)
-            return false;
-
-        return wallet->connected();
+        REQUIRE_WALLET(return 0);
+        return m_wallet->connected();
     }
 
     EXPORT
     void start_refresh()
     {
-        Beldex::Wallet *wallet = get_current_wallet();
-        if (wallet == nullptr)
-            return;
-
-        wallet->refreshAsync();
-        wallet->startRefresh();
+        REQUIRE_WALLET(return);
+        m_wallet->refreshAsync();
+        m_wallet->startRefresh();
     }
 
     EXPORT
     void set_refresh_from_block_height(uint64_t height)
     {
-        get_current_wallet()->setRefreshFromBlockHeight(height);
+        REQUIRE_WALLET(return);
+        m_wallet->setRefreshFromBlockHeight(height);
     }
 
     EXPORT
     void set_recovering_from_seed(bool is_recovery)
     {
-        get_current_wallet()->setRecoveringFromSeed(is_recovery);
+        REQUIRE_WALLET(return);
+        m_wallet->setRecoveringFromSeed(is_recovery);
     }
 
     EXPORT
     void store(const char *path = "")
     {
-        Beldex::Wallet *wallet = get_current_wallet();
-        if (wallet == nullptr)
-            return;
-
-        store_mutex.lock();
-        wallet->store(std::string(path));
-        store_mutex.unlock();
+        REQUIRE_WALLET(return);
+        std::lock_guard<std::mutex> store_lock{store_mutex};
+        m_wallet->store(std::string(path));
     }
 
     EXPORT
     int32_t stake_count() {
+        REQUIRE_WALLET(return 0);
        std::unique_ptr<std::vector<Wallet::stakeInfo>> stakes{m_wallet->listCurrentStakes()};
         int32_t count = static_cast<int32_t>(stakes->size());
         return count;
@@ -624,6 +597,7 @@ extern "C"
 
     EXPORT
     intptr_t* stake_get_all() {
+        REQUIRE_WALLET(return alloc_empty<intptr_t>());
         std::unique_ptr<std::vector<Wallet::stakeInfo>> stakes{m_wallet->listCurrentStakes()};
         size_t size = stakes->size();
         intptr_t* stakes_out = reinterpret_cast<intptr_t *>(malloc(size * sizeof(intptr_t)));
@@ -637,6 +611,7 @@ extern "C"
     // For get the total number of BNS 
     EXPORT
     int32_t bns_count() {
+        REQUIRE_WALLET(return 0);
        std::unique_ptr<std::vector<Wallet::bnsInfo>> bnsInfos{m_wallet->MyBns()};
         int32_t count = static_cast<int32_t>(bnsInfos->size());
         return count;
@@ -645,6 +620,7 @@ extern "C"
     // For get the BNS details from the library(.a)
     EXPORT
     intptr_t* bns_get_all() {
+        REQUIRE_WALLET(return alloc_empty<intptr_t>());
         std::unique_ptr<std::vector<Wallet::bnsInfo>> bnsInfos{m_wallet->MyBns()};
         size_t size = bnsInfos->size();
         intptr_t* bnsInfos_out = reinterpret_cast<intptr_t *>(malloc(size * sizeof(intptr_t)));
@@ -658,13 +634,14 @@ extern "C"
     EXPORT
     status_and_error stake_create(char *service_node_key, char *amount, PendingTransactionRaw &pendingTransaction)
     {
+        REQUIRE_WALLET(return make_fail_status(NO_WALLET_ERROR));
         nice(19);
 
         Beldex::PendingTransaction *transaction;
 
         uint64_t _amount = amount != nullptr
                            ? Beldex::Wallet::amountFromString(amount)
-                           :get_unlocked_balance(0);
+                           : m_wallet->unlockedBalance(0);
         transaction = m_wallet->stakePending(service_node_key, _amount);
 
         int status = transaction->status().first;
@@ -681,6 +658,7 @@ extern "C"
     EXPORT
     bool can_request_stake_unlock(char *service_node_key)
     {
+        REQUIRE_WALLET(return 0);
         std::unique_ptr<Beldex::StakeUnlockResult> stakeUnlockResult{m_wallet->canRequestStakeUnlock(service_node_key)};
         return stakeUnlockResult->success();
     }
@@ -688,6 +666,7 @@ extern "C"
     EXPORT
     status_and_error submit_stake_unlock(char *service_node_key, PendingTransactionRaw &pendingTransaction)
     {
+        REQUIRE_WALLET(return make_fail_status(NO_WALLET_ERROR));
         std::unique_ptr<Beldex::StakeUnlockResult> stakeUnlockResult{m_wallet->requestStakeUnlock(service_node_key)};
 
         if (stakeUnlockResult->success())
@@ -700,12 +679,14 @@ extern "C"
     EXPORT
     uint64_t transaction_estimate_fee(uint32_t priority, uint32_t recipients)
     {
+        REQUIRE_WALLET(return 0);
         return m_wallet->estimateTransactionFee(priority, recipients);
     }
 
     EXPORT
     status_and_error transaction_create(char *address, char *amount, uint8_t priority, uint32_t subaddr_account, PendingTransactionRaw &pendingTransaction)
     {
+        REQUIRE_WALLET(return make_fail_status(NO_WALLET_ERROR));
         nice(19);
 
         Beldex::PendingTransaction *transaction;
@@ -735,6 +716,7 @@ extern "C"
     status_and_error bns_buy(char *owner, char *backup_owner, char *mapping_years, char *value_bchat, char *value_wallet, char *value_belnet, char *value_eth_addr, char *name, uint8_t priority, uint32_t subaddr_account,
         PendingTransactionRaw &pendingTransaction)
     {
+        REQUIRE_WALLET(return make_fail_status(NO_WALLET_ERROR));
         nice(19);
 
         Beldex::PendingTransaction *transaction;
@@ -763,6 +745,7 @@ extern "C"
     status_and_error create_sweep_all_transaction(uint8_t priority, uint32_t subaddr_account,
         PendingTransactionRaw &pendingTransaction)
     {
+        REQUIRE_WALLET(return make_fail_status(NO_WALLET_ERROR));
         nice(19);
 
         Beldex::PendingTransaction *transaction;
@@ -783,6 +766,7 @@ extern "C"
     status_and_error bns_update(char *owner, char *backup_owner, char *value_bchat, char *value_wallet, char *value_belnet, char *value_eth_addr, char *name, uint8_t priority, uint32_t subaddr_account,
         PendingTransactionRaw &pendingTransaction)
     {
+        REQUIRE_WALLET(return make_fail_status(NO_WALLET_ERROR));
         nice(19);
 
         Beldex::PendingTransaction *transaction;
@@ -809,6 +793,7 @@ extern "C"
     EXPORT
     status_and_error bns_renew(char *name, char *mapping_years, uint8_t priority, uint32_t subaddr_account, PendingTransactionRaw &pendingTransaction )
     {
+        REQUIRE_WALLET(return make_fail_status(NO_WALLET_ERROR));
         nice(19);
 
         Beldex::PendingTransaction *transaction;
@@ -831,12 +816,14 @@ extern "C"
     EXPORT
     bool bns_set_record(char *name)
     {
+        REQUIRE_WALLET(return 0);
         return m_wallet->setBnsRecord(std::string(name));
     }
 
     EXPORT
     char *get_names_to_namehash(char *name)
     {
+        REQUIRE_WALLET(return strdup(""));
         return strdup(m_wallet->nameToNamehash(std::string(name)).c_str());
     }
 
@@ -866,6 +853,7 @@ extern "C"
     EXPORT
     uint64_t get_syncing_height()
     {
+        std::lock_guard<std::mutex> lock{wallet_ptr_mutex};
         if (m_listener == nullptr) {
             return 0;
         }
@@ -887,6 +875,7 @@ extern "C"
     EXPORT
     uint64_t is_needed_to_refresh()
     {
+        std::lock_guard<std::mutex> lock{wallet_ptr_mutex};
         if (m_listener == nullptr) {
             return false;
         }
@@ -903,6 +892,7 @@ extern "C"
     EXPORT
     uint8_t is_new_transaction_exist()
     {
+        std::lock_guard<std::mutex> lock{wallet_ptr_mutex};
         if (m_listener == nullptr) {
             return false;
         }
@@ -920,21 +910,33 @@ extern "C"
     EXPORT
     void set_listener()
     {
+        REQUIRE_WALLET(return);
+
+        std::lock_guard<std::mutex> lock{wallet_ptr_mutex};
+        if (m_wallet_ref.get() != m_wallet)
+            return; // wallet was swapped while this call started
+
         m_last_known_wallet_height = 0;
 
         if (m_listener != nullptr)
         {
-             free(m_listener);
+            // Already registered with this wallet; just clear its state.
+            // (free() on a new'd object was undefined behaviour.)
+            m_listener->m_height = 0;
+            m_listener->m_need_to_refresh = false;
+            m_listener->m_new_transaction = false;
+            return;
         }
 
         m_listener = new BeldexWalletListener();
-        get_current_wallet()->setListener(m_listener);
+        m_wallet->setListener(m_listener);
     }
 
     EXPORT
     int64_t *subaddress_get_all()
     {
-        std::vector<Beldex::SubaddressRow *> _subaddresses = m_subaddress->getAll();
+        REQUIRE_WALLET(return alloc_empty<int64_t>());
+        std::vector<Beldex::SubaddressRow *> _subaddresses = m_wallet->subaddress()->getAll();
         size_t size = _subaddresses.size();
         int64_t *subaddresses = (int64_t *)malloc(size * sizeof(int64_t));
 
@@ -951,7 +953,8 @@ extern "C"
     EXPORT
     int64_t *subaddress_get_all_with_size(int32_t *size)
     {
-        std::vector<Beldex::SubaddressRow *> _subaddresses = m_subaddress->getAll();
+        REQUIRE_WALLET(*size = 0; return alloc_empty<int64_t>());
+        std::vector<Beldex::SubaddressRow *> _subaddresses = m_wallet->subaddress()->getAll();
         *size = static_cast<int32_t>(_subaddresses.size());
         int64_t *subaddresses = (int64_t *)malloc(*size * sizeof(int64_t));
 
@@ -986,38 +989,44 @@ extern "C"
     EXPORT
     int32_t subaddress_size()
     {
-        std::vector<Beldex::SubaddressRow *> _subaddresses = m_subaddress->getAll();
+        REQUIRE_WALLET(return 0);
+        std::vector<Beldex::SubaddressRow *> _subaddresses = m_wallet->subaddress()->getAll();
         return static_cast<int32_t>(_subaddresses.size());
     }
 
     EXPORT
     void subaddress_add_row(uint32_t accountIndex, char *label)
     {
-        m_subaddress->addRow(accountIndex, std::string(label));
+        REQUIRE_WALLET(return);
+        m_wallet->subaddress()->addRow(accountIndex, std::string(label));
     }
 
     EXPORT
     void subaddress_set_label(uint32_t accountIndex, uint32_t addressIndex, char *label)
     {
-        m_subaddress->setLabel(accountIndex, addressIndex, std::string(label));
+        REQUIRE_WALLET(return);
+        m_wallet->subaddress()->setLabel(accountIndex, addressIndex, std::string(label));
     }
 
     EXPORT
     void subaddress_refresh(uint32_t accountIndex)
     {
-        m_subaddress->refresh(accountIndex);
+        REQUIRE_WALLET(return);
+        m_wallet->subaddress()->refresh(accountIndex);
     }
 
     EXPORT
     int32_t account_size()
     {
-        return static_cast<int32_t>(m_account->getAll().size());
+        REQUIRE_WALLET(return 0);
+        return static_cast<int32_t>(m_wallet->subaddressAccount()->getAll().size());
     }
 
     EXPORT
     int64_t *account_get_all()
     {
-        std::vector<Beldex::SubaddressAccountRow *> _accounts = m_account->getAll();
+        REQUIRE_WALLET(return alloc_empty<int64_t>());
+        std::vector<Beldex::SubaddressAccountRow *> _accounts = m_wallet->subaddressAccount()->getAll();
         size_t size = _accounts.size();
         int64_t *accounts = (int64_t *)malloc(size * sizeof(int64_t));
 
@@ -1034,7 +1043,8 @@ extern "C"
     EXPORT
     int64_t *account_get_all_with_size(int32_t *size)
     {
-        std::vector<Beldex::SubaddressAccountRow *> _accounts = m_account->getAll();
+        REQUIRE_WALLET(*size = 0; return alloc_empty<int64_t>());
+        std::vector<Beldex::SubaddressAccountRow *> _accounts = m_wallet->subaddressAccount()->getAll();
         *size = static_cast<int32_t>(_accounts.size());
         int64_t *accounts = (int64_t *)malloc(*size * sizeof(int64_t));
 
@@ -1068,25 +1078,29 @@ extern "C"
     EXPORT
     void account_add_row(char *label)
     {
-        m_account->addRow(std::string(label));
+        REQUIRE_WALLET(return);
+        m_wallet->subaddressAccount()->addRow(std::string(label));
     }
 
     EXPORT
     void account_set_label_row(uint32_t account_index, char *label)
     {
-        m_account->setLabel(account_index, label);
+        REQUIRE_WALLET(return);
+        m_wallet->subaddressAccount()->setLabel(account_index, label);
     }
 
     EXPORT
     void account_refresh()
     {
-        m_account->refresh();
+        REQUIRE_WALLET(return);
+        m_wallet->subaddressAccount()->refresh();
     }
 
     EXPORT
     int64_t *transactions_get_all()
     {
-        std::vector<Beldex::TransactionInfo *> transactions = m_transaction_history->getAll();
+        REQUIRE_WALLET(return alloc_empty<int64_t>());
+        std::vector<Beldex::TransactionInfo *> transactions = m_wallet->history()->getAll();
         size_t size = transactions.size();
         int64_t *transactionAddresses = (int64_t *)malloc(size * sizeof(int64_t));
 
@@ -1103,13 +1117,15 @@ extern "C"
     EXPORT
     void transactions_refresh()
     {
-        m_transaction_history->refresh();
+        REQUIRE_WALLET(return);
+        m_wallet->history()->refresh();
     }
 
     EXPORT
     int64_t transactions_count()
     {
-        return m_transaction_history->count();
+        REQUIRE_WALLET(return 0);
+        return m_wallet->history()->count();
     }
 
     EXPORT
@@ -1122,12 +1138,14 @@ extern "C"
     EXPORT
     void rescan_blockchain()
     {
+        REQUIRE_WALLET(return);
         m_wallet->rescanBlockchainAsync();
     }
 
     EXPORT
     char * get_tx_key(char * txId)
     {
+        REQUIRE_WALLET(return strdup(""));
         return strdup(m_wallet->getTxKey(std::string(txId)).c_str());
     }
 
