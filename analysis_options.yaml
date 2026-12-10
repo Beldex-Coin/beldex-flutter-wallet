@@ -8,6 +8,8 @@ analyzer:
     - "build/**"
     - "lib/generated/**.dart"
     - "**.g.dart"
+    - android/**
+    - ios/**
 
 linter:
   rules:

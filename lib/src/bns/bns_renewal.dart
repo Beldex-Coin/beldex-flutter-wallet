@@ -25,7 +25,7 @@ import 'package:provider/provider.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
 
 import '../../routes.dart';
-import '../swap/util/utils.dart';
+import '../util/utils.dart';
 import 'bns_commit_transaction_loader.dart';
 import 'bns_price_item.dart';
 

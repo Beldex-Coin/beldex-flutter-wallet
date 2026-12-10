@@ -9,9 +9,6 @@ class AppLocalizationsJa extends AppLocalizations {
   AppLocalizationsJa([String locale = 'ja']) : super(locale);
 
   @override
-  String get unsupportedExchangePair => 'サポートされていない交換ペア';
-
-  @override
   String get account => 'アカウント';
 
   @override
@@ -432,12 +429,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get error_text_node_port => 'ノードポートには0から65535までの数字のみ入力できます';
 
   @override
-  String get exchange => '交換';
-
-  @override
-  String get exchangeRate => '為替レート';
-
-  @override
   String get expandDetails => '詳細を展開';
 
   @override
@@ -459,12 +450,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get flashTransaction => 'フラッシュトランザクション';
-
-  @override
-  String get floatingExchangeRate => '変動為替レート';
-
-  @override
-  String get floatingRateDescription => '変動レートは市場状況によりいつでも変動する可能性があり、予想より多くまたは少ない暗号資産を受け取る場合があります。';
 
   @override
   String get fromDate => '開始';
@@ -583,9 +568,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get note => '注意：';
-
-  @override
-  String get noTransactionsMessage => '表示する取引や交換はありません。';
 
   @override
   String get noTransactionsYet => 'まだ取引はありません！';
@@ -812,113 +794,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get subaddressAlreadyExist => 'サブアドレスは既に存在します';
 
   @override
-  String get swap => 'スワップ';
-
-  @override
-  String get swap_amount_from => '送金額';
-
-  @override
-  String get swap_amount_sent => '送金額';
-
-  @override
-  String get swap_amount_to => '受取額';
-
-  @override
-  String get swap_and => 'と';
-
-  @override
-  String get swap_checkout => 'チェックアウト';
-
-  @override
-  String get swap_completed => '完了';
-
-  @override
-  String get swap_confirm_and_make_payment => '確認して支払い';
-
-  @override
-  String swap_correct_chain_address(Object blockchain) {
-    return '選択したチェーン（$blockchain）の正しいアドレスを入力してください。正しく入力しないと、資金を失う可能性があります。';
-  }
-
-  @override
-  String swap_enter_recipient_address(Object currency) {
-    return '$currencyの受取人アドレスを入力してください';
-  }
-
-  @override
-  String get swap_exchange_rate => '為替レート';
-
-  @override
-  String get swap_failed => '失敗';
-
-  @override
-  String get swap_funds_not_received => '資金が3時間以内に受信されませんでした。レートを確認し、新しい取引を作成してください';
-
-  @override
-  String get swap_i_agree_with => '同意します';
-
-  @override
-  String get swap_input_hash => '入力ハッシュ';
-
-  @override
-  String get swap_input_output_hash => '入出力ハッシュ';
-
-  @override
-  String get swap_network_fee => 'ネットワーク手数料';
-
-  @override
-  String get swap_network_label => 'ネットワーク：';
-
-  @override
-  String get swap_new_transaction => '新しい取引';
-
-  @override
-  String get swap_open_history => '履歴を開く';
-
-  @override
-  String get swap_output_hash => '出力ハッシュ';
-
-  @override
-  String get swap_privacy_policy => 'プライバシーポリシー';
-
-  @override
-  String get swap_received_time => '受信時間';
-
-  @override
-  String get swap_send_funds_notice => '資金を送金するまで3時間あります。\nそれ以降は取引が自動的にキャンセルされます。\n資金が受信されると交換が開始されます。';
-
-  @override
-  String get swap_send_funds_to_address_below => '以下のアドレスに資金を送金してください';
-
-  @override
-  String get swap_service_fee => 'サービス手数料 0.25%';
-
-  @override
-  String get swap_start_over => 'やり直す';
-
-  @override
-  String get swap_terms_of_use => '利用規約';
-
-  @override
-  String swap_time_left_to_send(Object amount, Object currency) {
-    return '$amount $currencyを送信するまでの残り時間';
-  }
-
-  @override
-  String swap_time_remaining(Object value) {
-    return '残り時間：$value';
-  }
-
-  @override
-  String get swap_transaction_preview => '取引プレビュー';
-
-  @override
-  String get swap_you_get => '受取額';
-
-  @override
-  String get swapNotAvailable => '現在、スワップは利用できません';
-
-  @override
   String get sync_status_connecting => '接続中';
 
   @override
@@ -1104,9 +979,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get invalidDestinationAddress => '無効な宛先アドレス';
 
   @override
-  String get exchangePair => '取引ペア';
-
-  @override
   String get payment => '支払い';
 
   @override
@@ -1190,9 +1062,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get error_text_service_node => 'マスターノードキーには64文字の16進数のみ使用できます';
-
-  @override
-  String get exchangeAmount => '交換金額';
 
   @override
   String get failedToGetOutputDistribution => '出力分配を取得できませんでした';
@@ -1286,131 +1155,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get success => '成功';
-
-  @override
-  String get swap_confirmations => '承認数';
-
-  @override
-  String get swap_confirmed => '確認済み';
-
-  @override
-  String swap_confirmed_in_blockchain(Object currencyFrom, Object currencyTo) {
-    return '$currencyFromがブロックチェーンで確認されると、$currencyToへの交換を開始します';
-  }
-
-  @override
-  String get swap_confirming_in_progress => '承認処理中';
-
-  @override
-  String swap_done_exchanging(Object currencyFrom, Object currencyTo) {
-    return '$currencyFromから$currencyToへの交換が完了しました';
-  }
-
-  @override
-  String swap_enter_extra_id(Object extraIdName) {
-    return '$extraIdNameを入力してください';
-  }
-
-  @override
-  String swap_enter_refund_address(Object currency) {
-    return '$currency の返金用アドレスを入力してください';
-  }
-
-  @override
-  String get swap_estimated_time => '推定時間';
-
-  @override
-  String get swap_estimated_time_value => '5～30分';
-
-  @override
-  String swap_exchange_address(Object currency, Object exchangeName) {
-    return '$exchangeNameアドレス（$currency';
-  }
-
-  @override
-  String get swap_exchanging => '交換中';
-
-  @override
-  String swap_exchanging_currency(Object currencyFrom, Object currencyTo) {
-    return '$currencyFromを$currencyToに交換中';
-  }
-
-  @override
-  String get swap_expired => '期限切れ';
-
-  @override
-  String swap_extra_id_info(Object currency, Object extraIdName) {
-    return 'ウォレットで提供されている場合は、$currencyの受取アドレスの$extraIdNameを入力してください。入力しないと取引は完了しません。ウォレットで$extraIdNameが必要ない場合は、チェックを外してください。';
-  }
-
-  @override
-  String get swap_funds_sent_to_wallet => 'ウォレットに資金が送信されました';
-
-  @override
-  String get swap_history => '履歴';
-
-  @override
-  String get swap_maximum_amount_changed => '最大金額が変更されました。新しい値は';
-
-  @override
-  String get swap_minimum_amount_changed => '最小金額が変更されました。新しい値は';
-
-  @override
-  String swap_my_wallet_requires_extra_id(Object extraIdName) {
-    return '私のウォレットには$extraIdNameが必要です';
-  }
-
-  @override
-  String get swap_overdue => '期限超過';
-
-  @override
-  String swap_please_enter_extra_id(Object extraIdName) {
-    return '$extraIdNameを入力してください';
-  }
-
-  @override
-  String get swap_process_wait => '処理には数分かかります。しばらくお待ちください。';
-
-  @override
-  String swap_recipient_address_with_currency(Object currency) {
-    return '受取人アドレス（$currency）';
-  }
-
-  @override
-  String get swap_refund_address => '返金アドレス';
-
-  @override
-  String get swap_refund_wallet_address => '返金先ウォレットアドレス';
-
-  @override
-  String get swap_see_input_hash_in_explorer => 'エクスプローラーで入力ハッシュを確認する';
-
-  @override
-  String get swap_sending_funds_to_wallet => 'ウォレットに資金を送信しています';
-
-  @override
-  String get swap_status_new => '新規';
-
-  @override
-  String get swap_status_waiting => '待機中';
-
-  @override
-  String get swap_status_confirming => '確認中';
-
-  @override
-  String get swap_status_refunded => '返金済み';
-
-  @override
-  String get swap_you_can_initiate_new_transaction => '新しい取引を開始できます。この取引のステータスはいつでも取引履歴で確認できます ';
-
-  @override
-  String get swap_you_dont_have_to_wait_here => 'ここで待つ必要はありません';
-
-  @override
-  String get swap_you_sent => '送信済み';
-
-  @override
-  String get swapTransactionReport => 'Beldex_wallet_swap_transaction_report';
 
   @override
   String get sync_status_connected => '接続済み';

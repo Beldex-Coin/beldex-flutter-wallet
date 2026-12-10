@@ -115,12 +115,6 @@ abstract class AppLocalizations {
     Locale('zh')
   ];
 
-  /// No description provided for @unsupportedExchangePair.
-  ///
-  /// In en, this message translates to:
-  /// **'Unsupported exchange pair'**
-  String get unsupportedExchangePair;
-
   /// No description provided for @account.
   ///
   /// In en, this message translates to:
@@ -925,18 +919,6 @@ abstract class AppLocalizations {
   /// **'Node port can only contain numbers between 0 and 65535'**
   String get error_text_node_port;
 
-  /// No description provided for @exchange.
-  ///
-  /// In en, this message translates to:
-  /// **'Exchange'**
-  String get exchange;
-
-  /// No description provided for @exchangeRate.
-  ///
-  /// In en, this message translates to:
-  /// **'Exchange Rate'**
-  String get exchangeRate;
-
   /// No description provided for @expandDetails.
   ///
   /// In en, this message translates to:
@@ -978,18 +960,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Flash Transaction'**
   String get flashTransaction;
-
-  /// No description provided for @floatingExchangeRate.
-  ///
-  /// In en, this message translates to:
-  /// **'Floating Exchange Rate'**
-  String get floatingExchangeRate;
-
-  /// No description provided for @floatingRateDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'The floating rate can change at any point due to market conditions, so you might receive more or less crypto than expected.'**
-  String get floatingRateDescription;
 
   /// No description provided for @fromDate.
   ///
@@ -1218,12 +1188,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Note :'**
   String get note;
-
-  /// No description provided for @noTransactionsMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'There are no Transactions or\nexchanges made to show..'**
-  String get noTransactionsMessage;
 
   /// No description provided for @noTransactionsYet.
   ///
@@ -1669,204 +1633,6 @@ abstract class AppLocalizations {
   /// **'Subaddress already exist'**
   String get subaddressAlreadyExist;
 
-  /// No description provided for @swap.
-  ///
-  /// In en, this message translates to:
-  /// **'Swap'**
-  String get swap;
-
-  /// No description provided for @swap_amount_from.
-  ///
-  /// In en, this message translates to:
-  /// **'Amount from'**
-  String get swap_amount_from;
-
-  /// No description provided for @swap_amount_sent.
-  ///
-  /// In en, this message translates to:
-  /// **'Amount Sent'**
-  String get swap_amount_sent;
-
-  /// No description provided for @swap_amount_to.
-  ///
-  /// In en, this message translates to:
-  /// **'Amount to'**
-  String get swap_amount_to;
-
-  /// No description provided for @swap_and.
-  ///
-  /// In en, this message translates to:
-  /// **' and '**
-  String get swap_and;
-
-  /// No description provided for @swap_checkout.
-  ///
-  /// In en, this message translates to:
-  /// **'Checkout'**
-  String get swap_checkout;
-
-  /// No description provided for @swap_completed.
-  ///
-  /// In en, this message translates to:
-  /// **'Completed'**
-  String get swap_completed;
-
-  /// No description provided for @swap_confirm_and_make_payment.
-  ///
-  /// In en, this message translates to:
-  /// **'Confirm & Make Payment'**
-  String get swap_confirm_and_make_payment;
-
-  /// No description provided for @swap_correct_chain_address.
-  ///
-  /// In en, this message translates to:
-  /// **'Please make sure to enter the correct address for the selected chain - {blockchain}. Otherwise you will lose your funds.'**
-  String swap_correct_chain_address(Object blockchain);
-
-  /// No description provided for @swap_enter_recipient_address.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter your {currency} recipient address'**
-  String swap_enter_recipient_address(Object currency);
-
-  /// No description provided for @swap_exchange_rate.
-  ///
-  /// In en, this message translates to:
-  /// **'Exchange rate'**
-  String get swap_exchange_rate;
-
-  /// No description provided for @swap_failed.
-  ///
-  /// In en, this message translates to:
-  /// **'Failed'**
-  String get swap_failed;
-
-  /// No description provided for @swap_funds_not_received.
-  ///
-  /// In en, this message translates to:
-  /// **'The funds were not received within 3 hours. Please check the rates and create a new transaction'**
-  String get swap_funds_not_received;
-
-  /// No description provided for @swap_i_agree_with.
-  ///
-  /// In en, this message translates to:
-  /// **'I agree with '**
-  String get swap_i_agree_with;
-
-  /// No description provided for @swap_input_hash.
-  ///
-  /// In en, this message translates to:
-  /// **'Input Hash'**
-  String get swap_input_hash;
-
-  /// No description provided for @swap_input_output_hash.
-  ///
-  /// In en, this message translates to:
-  /// **'Input/Output Hash'**
-  String get swap_input_output_hash;
-
-  /// No description provided for @swap_network_fee.
-  ///
-  /// In en, this message translates to:
-  /// **'Network fee'**
-  String get swap_network_fee;
-
-  /// No description provided for @swap_network_label.
-  ///
-  /// In en, this message translates to:
-  /// **'NETWORK: '**
-  String get swap_network_label;
-
-  /// No description provided for @swap_new_transaction.
-  ///
-  /// In en, this message translates to:
-  /// **'New Transaction'**
-  String get swap_new_transaction;
-
-  /// No description provided for @swap_open_history.
-  ///
-  /// In en, this message translates to:
-  /// **'Open History'**
-  String get swap_open_history;
-
-  /// No description provided for @swap_output_hash.
-  ///
-  /// In en, this message translates to:
-  /// **'Output Hash'**
-  String get swap_output_hash;
-
-  /// No description provided for @swap_privacy_policy.
-  ///
-  /// In en, this message translates to:
-  /// **'Privacy Policy'**
-  String get swap_privacy_policy;
-
-  /// No description provided for @swap_received_time.
-  ///
-  /// In en, this message translates to:
-  /// **'Received Time'**
-  String get swap_received_time;
-
-  /// No description provided for @swap_send_funds_notice.
-  ///
-  /// In en, this message translates to:
-  /// **'You Have 3 Hours to send funds otherwise the transaction will be cancelled automatically.\n\nThe exchange will be initiated once the funds are received.'**
-  String get swap_send_funds_notice;
-
-  /// No description provided for @swap_send_funds_to_address_below.
-  ///
-  /// In en, this message translates to:
-  /// **'Send funds to the address below'**
-  String get swap_send_funds_to_address_below;
-
-  /// No description provided for @swap_service_fee.
-  ///
-  /// In en, this message translates to:
-  /// **'Service fee 0.25%'**
-  String get swap_service_fee;
-
-  /// No description provided for @swap_start_over.
-  ///
-  /// In en, this message translates to:
-  /// **'Start Over'**
-  String get swap_start_over;
-
-  /// No description provided for @swap_terms_of_use.
-  ///
-  /// In en, this message translates to:
-  /// **'Terms of Use'**
-  String get swap_terms_of_use;
-
-  /// No description provided for @swap_time_left_to_send.
-  ///
-  /// In en, this message translates to:
-  /// **'Time left to send {amount} {currency}'**
-  String swap_time_left_to_send(Object amount, Object currency);
-
-  /// No description provided for @swap_time_remaining.
-  ///
-  /// In en, this message translates to:
-  /// **'Time Remaining : {value}'**
-  String swap_time_remaining(Object value);
-
-  /// No description provided for @swap_transaction_preview.
-  ///
-  /// In en, this message translates to:
-  /// **'Transaction Preview'**
-  String get swap_transaction_preview;
-
-  /// No description provided for @swap_you_get.
-  ///
-  /// In en, this message translates to:
-  /// **'You Get'**
-  String get swap_you_get;
-
-  /// No description provided for @swapNotAvailable.
-  ///
-  /// In en, this message translates to:
-  /// **' Swap is not available\nat the moment'**
-  String get swapNotAvailable;
-
   /// No description provided for @sync_status_connecting.
   ///
   /// In en, this message translates to:
@@ -2209,12 +1975,6 @@ abstract class AppLocalizations {
   /// **'Invalid Destination address'**
   String get invalidDestinationAddress;
 
-  /// No description provided for @exchangePair.
-  ///
-  /// In en, this message translates to:
-  /// **'Exchange Pair'**
-  String get exchangePair;
-
   /// No description provided for @payment.
   ///
   /// In en, this message translates to:
@@ -2376,12 +2136,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A Master Node key can only contain 64 chars in hex'**
   String get error_text_service_node;
-
-  /// No description provided for @exchangeAmount.
-  ///
-  /// In en, this message translates to:
-  /// **'Exchange Amount'**
-  String get exchangeAmount;
 
   /// No description provided for @failedToGetOutputDistribution.
   ///
@@ -2556,216 +2310,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Success'**
   String get success;
-
-  /// No description provided for @swap_confirmations.
-  ///
-  /// In en, this message translates to:
-  /// **'Confirmations'**
-  String get swap_confirmations;
-
-  /// No description provided for @swap_confirmed.
-  ///
-  /// In en, this message translates to:
-  /// **'Confirmed'**
-  String get swap_confirmed;
-
-  /// No description provided for @swap_confirmed_in_blockchain.
-  ///
-  /// In en, this message translates to:
-  /// **'Once {currencyFrom} is confirmed in the blockchain, we\'ll start exchanging it to {currencyTo}'**
-  String swap_confirmed_in_blockchain(Object currencyFrom, Object currencyTo);
-
-  /// No description provided for @swap_confirming_in_progress.
-  ///
-  /// In en, this message translates to:
-  /// **'Confirming in progress'**
-  String get swap_confirming_in_progress;
-
-  /// No description provided for @swap_done_exchanging.
-  ///
-  /// In en, this message translates to:
-  /// **'Done Exchanging {currencyFrom} to {currencyTo}'**
-  String swap_done_exchanging(Object currencyFrom, Object currencyTo);
-
-  /// No description provided for @swap_enter_extra_id.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter {extraIdName}'**
-  String swap_enter_extra_id(Object extraIdName);
-
-  /// No description provided for @swap_enter_refund_address.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter your {currency} refund address'**
-  String swap_enter_refund_address(Object currency);
-
-  /// No description provided for @swap_estimated_time.
-  ///
-  /// In en, this message translates to:
-  /// **'Estimated Time'**
-  String get swap_estimated_time;
-
-  /// No description provided for @swap_estimated_time_value.
-  ///
-  /// In en, this message translates to:
-  /// **'5-30 mins'**
-  String get swap_estimated_time_value;
-
-  /// No description provided for @swap_exchange_address.
-  ///
-  /// In en, this message translates to:
-  /// **'{exchangeName} address ({currency})'**
-  String swap_exchange_address(Object currency, Object exchangeName);
-
-  /// No description provided for @swap_exchanging.
-  ///
-  /// In en, this message translates to:
-  /// **'Exchanging'**
-  String get swap_exchanging;
-
-  /// No description provided for @swap_exchanging_currency.
-  ///
-  /// In en, this message translates to:
-  /// **'Exchanging {currencyFrom} to {currencyTo}'**
-  String swap_exchanging_currency(Object currencyFrom, Object currencyTo);
-
-  /// No description provided for @swap_expired.
-  ///
-  /// In en, this message translates to:
-  /// **'Expired'**
-  String get swap_expired;
-
-  /// No description provided for @swap_extra_id_info.
-  ///
-  /// In en, this message translates to:
-  /// **'Please specify the {extraIdName} for your {currency} receiving address if your wallet provides it. Your transaction will not go through if you omit it. If your wallet doesn’t require a {extraIdName}, remove the tick.'**
-  String swap_extra_id_info(Object currency, Object extraIdName);
-
-  /// No description provided for @swap_funds_sent_to_wallet.
-  ///
-  /// In en, this message translates to:
-  /// **'Funds send to your wallet'**
-  String get swap_funds_sent_to_wallet;
-
-  /// No description provided for @swap_history.
-  ///
-  /// In en, this message translates to:
-  /// **'history'**
-  String get swap_history;
-
-  /// No description provided for @swap_maximum_amount_changed.
-  ///
-  /// In en, this message translates to:
-  /// **'The maximum amount value has changed, The new value is '**
-  String get swap_maximum_amount_changed;
-
-  /// No description provided for @swap_minimum_amount_changed.
-  ///
-  /// In en, this message translates to:
-  /// **'The minimum amount value has changed, The new value is '**
-  String get swap_minimum_amount_changed;
-
-  /// No description provided for @swap_my_wallet_requires_extra_id.
-  ///
-  /// In en, this message translates to:
-  /// **'My wallet requires {extraIdName}'**
-  String swap_my_wallet_requires_extra_id(Object extraIdName);
-
-  /// No description provided for @swap_overdue.
-  ///
-  /// In en, this message translates to:
-  /// **'Overdue'**
-  String get swap_overdue;
-
-  /// No description provided for @swap_please_enter_extra_id.
-  ///
-  /// In en, this message translates to:
-  /// **'Please enter {extraIdName}'**
-  String swap_please_enter_extra_id(Object extraIdName);
-
-  /// No description provided for @swap_process_wait.
-  ///
-  /// In en, this message translates to:
-  /// **'The process will take a few minutes. please wait.'**
-  String get swap_process_wait;
-
-  /// No description provided for @swap_recipient_address_with_currency.
-  ///
-  /// In en, this message translates to:
-  /// **'Recipient address ({currency})'**
-  String swap_recipient_address_with_currency(Object currency);
-
-  /// No description provided for @swap_refund_address.
-  ///
-  /// In en, this message translates to:
-  /// **'Refund Address'**
-  String get swap_refund_address;
-
-  /// No description provided for @swap_refund_wallet_address.
-  ///
-  /// In en, this message translates to:
-  /// **'Refund wallet Address'**
-  String get swap_refund_wallet_address;
-
-  /// No description provided for @swap_see_input_hash_in_explorer.
-  ///
-  /// In en, this message translates to:
-  /// **'See input hash in explorer'**
-  String get swap_see_input_hash_in_explorer;
-
-  /// No description provided for @swap_sending_funds_to_wallet.
-  ///
-  /// In en, this message translates to:
-  /// **'Sending funds to your wallet'**
-  String get swap_sending_funds_to_wallet;
-
-  /// No description provided for @swap_status_new.
-  ///
-  /// In en, this message translates to:
-  /// **'New'**
-  String get swap_status_new;
-
-  /// No description provided for @swap_status_waiting.
-  ///
-  /// In en, this message translates to:
-  /// **'Waiting'**
-  String get swap_status_waiting;
-
-  /// No description provided for @swap_status_confirming.
-  ///
-  /// In en, this message translates to:
-  /// **'Confirming'**
-  String get swap_status_confirming;
-
-  /// No description provided for @swap_status_refunded.
-  ///
-  /// In en, this message translates to:
-  /// **'Refunded'**
-  String get swap_status_refunded;
-
-  /// No description provided for @swap_you_can_initiate_new_transaction.
-  ///
-  /// In en, this message translates to:
-  /// **'You can initiate a new transaction. You can always check the status of this transaction in transaction '**
-  String get swap_you_can_initiate_new_transaction;
-
-  /// No description provided for @swap_you_dont_have_to_wait_here.
-  ///
-  /// In en, this message translates to:
-  /// **'You don’t have to wait here'**
-  String get swap_you_dont_have_to_wait_here;
-
-  /// No description provided for @swap_you_sent.
-  ///
-  /// In en, this message translates to:
-  /// **'You sent'**
-  String get swap_you_sent;
-
-  /// No description provided for @swapTransactionReport.
-  ///
-  /// In en, this message translates to:
-  /// **'Beldex_wallet_swap_transaction_report'**
-  String get swapTransactionReport;
 
   /// No description provided for @sync_status_connected.
   ///

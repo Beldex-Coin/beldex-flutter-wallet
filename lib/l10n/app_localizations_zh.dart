@@ -9,9 +9,6 @@ class AppLocalizationsZh extends AppLocalizations {
   AppLocalizationsZh([String locale = 'zh']) : super(locale);
 
   @override
-  String get unsupportedExchangePair => '不支持的兑换对';
-
-  @override
   String get account => '账户';
 
   @override
@@ -432,12 +429,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get error_text_node_port => '节点端口只能包含 0 到 65535 之间的数字';
 
   @override
-  String get exchange => '兑换';
-
-  @override
-  String get exchangeRate => '汇率';
-
-  @override
   String get expandDetails => '展开详情';
 
   @override
@@ -459,12 +450,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get flashTransaction => '闪电交易';
-
-  @override
-  String get floatingExchangeRate => '浮动汇率';
-
-  @override
-  String get floatingRateDescription => '由于市场情况，浮动汇率可能随时发生变化，因此您实际收到的加密货币可能多于或少于预期。';
 
   @override
   String get fromDate => '开始';
@@ -583,9 +568,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get note => '注意：';
-
-  @override
-  String get noTransactionsMessage => '当前没有可显示的交易或兑换记录..';
 
   @override
   String get noTransactionsYet => '暂无交易！';
@@ -812,113 +794,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get subaddressAlreadyExist => '子地址已存在';
 
   @override
-  String get swap => '兑换';
-
-  @override
-  String get swap_amount_from => '发送金额';
-
-  @override
-  String get swap_amount_sent => '发送金额';
-
-  @override
-  String get swap_amount_to => '接收金额';
-
-  @override
-  String get swap_and => '和';
-
-  @override
-  String get swap_checkout => '结账';
-
-  @override
-  String get swap_completed => '已完成';
-
-  @override
-  String get swap_confirm_and_make_payment => '确认并支付';
-
-  @override
-  String swap_correct_chain_address(Object blockchain) {
-    return '请确保输入所选链（$blockchain）的正确地址。否则，您可能会损失资金。';
-  }
-
-  @override
-  String swap_enter_recipient_address(Object currency) {
-    return '输入您的 $currency 收款地址';
-  }
-
-  @override
-  String get swap_exchange_rate => '汇率';
-
-  @override
-  String get swap_failed => '失败';
-
-  @override
-  String get swap_funds_not_received => '在 3 小时内未收到资金。请检查汇率并创建新交易';
-
-  @override
-  String get swap_i_agree_with => '我同意';
-
-  @override
-  String get swap_input_hash => '输入哈希';
-
-  @override
-  String get swap_input_output_hash => '输入/输出哈希';
-
-  @override
-  String get swap_network_fee => '网络费用';
-
-  @override
-  String get swap_network_label => '网络：';
-
-  @override
-  String get swap_new_transaction => '新建交易';
-
-  @override
-  String get swap_open_history => '查看记录';
-
-  @override
-  String get swap_output_hash => '输出哈希';
-
-  @override
-  String get swap_privacy_policy => '隐私政策';
-
-  @override
-  String get swap_received_time => '接收时间';
-
-  @override
-  String get swap_send_funds_notice => '您有 3 小时发送资金，\n否则交易将自动取消。\n一旦收到资金，兑换将被发起。';
-
-  @override
-  String get swap_send_funds_to_address_below => '请将资金发送至以下地址';
-
-  @override
-  String get swap_service_fee => '服务费 0.25%';
-
-  @override
-  String get swap_start_over => '重新开始';
-
-  @override
-  String get swap_terms_of_use => '使用条款';
-
-  @override
-  String swap_time_left_to_send(Object amount, Object currency) {
-    return '发送 $amount $currency 的剩余时间';
-  }
-
-  @override
-  String swap_time_remaining(Object value) {
-    return '剩余时间：$value';
-  }
-
-  @override
-  String get swap_transaction_preview => '交易预览';
-
-  @override
-  String get swap_you_get => '您接收';
-
-  @override
-  String get swapNotAvailable => ' 兑换当前不可用';
-
-  @override
   String get sync_status_connecting => '连接中';
 
   @override
@@ -1104,9 +979,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get invalidDestinationAddress => '无效的目标地址';
 
   @override
-  String get exchangePair => '交易对';
-
-  @override
   String get payment => '支付';
 
   @override
@@ -1190,9 +1062,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get error_text_service_node => 'Master Node 密钥只能包含 64 个十六进制字符';
-
-  @override
-  String get exchangeAmount => '兑换金额';
 
   @override
   String get failedToGetOutputDistribution => '获取输出分配失败';
@@ -1286,131 +1155,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get success => '成功';
-
-  @override
-  String get swap_confirmations => '确认数';
-
-  @override
-  String get swap_confirmed => '已确认';
-
-  @override
-  String swap_confirmed_in_blockchain(Object currencyFrom, Object currencyTo) {
-    return '$currencyFrom 在区块链上确认后，我们将开始将其兑换为 $currencyTo';
-  }
-
-  @override
-  String get swap_confirming_in_progress => '正在确认';
-
-  @override
-  String swap_done_exchanging(Object currencyFrom, Object currencyTo) {
-    return '$currencyFrom 已兑换为 $currencyTo';
-  }
-
-  @override
-  String swap_enter_extra_id(Object extraIdName) {
-    return '输入 $extraIdName';
-  }
-
-  @override
-  String swap_enter_refund_address(Object currency) {
-    return '输入您的 $currency 退款地址';
-  }
-
-  @override
-  String get swap_estimated_time => '预计时间';
-
-  @override
-  String get swap_estimated_time_value => '5–30 分钟';
-
-  @override
-  String swap_exchange_address(Object currency, Object exchangeName) {
-    return '$exchangeName 地址（$currency';
-  }
-
-  @override
-  String get swap_exchanging => '兑换中';
-
-  @override
-  String swap_exchanging_currency(Object currencyFrom, Object currencyTo) {
-    return '正在将 $currencyFrom 兑换为 $currencyTo';
-  }
-
-  @override
-  String get swap_expired => '已过期';
-
-  @override
-  String swap_extra_id_info(Object currency, Object extraIdName) {
-    return '如果您的钱包提供 $extraIdName，请为您的 $currency 收款地址填写该信息。如果省略该信息，您的交易将无法完成。如果您的钱包不需要 $extraIdName，请取消勾选。';
-  }
-
-  @override
-  String get swap_funds_sent_to_wallet => '资金已发送到您的钱包';
-
-  @override
-  String get swap_history => '历史';
-
-  @override
-  String get swap_maximum_amount_changed => '最大金额已更改。新值为';
-
-  @override
-  String get swap_minimum_amount_changed => '最低金额已更改。新值为';
-
-  @override
-  String swap_my_wallet_requires_extra_id(Object extraIdName) {
-    return '我的钱包需要 $extraIdName';
-  }
-
-  @override
-  String get swap_overdue => '逾期';
-
-  @override
-  String swap_please_enter_extra_id(Object extraIdName) {
-    return '请输入 $extraIdName';
-  }
-
-  @override
-  String get swap_process_wait => '此过程需要几分钟。请稍候。';
-
-  @override
-  String swap_recipient_address_with_currency(Object currency) {
-    return '收款地址（$currency）';
-  }
-
-  @override
-  String get swap_refund_address => '退款地址';
-
-  @override
-  String get swap_refund_wallet_address => '退款钱包地址';
-
-  @override
-  String get swap_see_input_hash_in_explorer => '在区块浏览器中查看输入哈希';
-
-  @override
-  String get swap_sending_funds_to_wallet => '正在向您的钱包发送资金';
-
-  @override
-  String get swap_status_new => '新建';
-
-  @override
-  String get swap_status_waiting => '等待中';
-
-  @override
-  String get swap_status_confirming => '确认中';
-
-  @override
-  String get swap_status_refunded => '已退款';
-
-  @override
-  String get swap_you_can_initiate_new_transaction => '您可以发起新的交易。您可以随时在交易历史记录中查看此交易的状态 ';
-
-  @override
-  String get swap_you_dont_have_to_wait_here => '您无需在此等待';
-
-  @override
-  String get swap_you_sent => '您已发送';
-
-  @override
-  String get swapTransactionReport => 'Beldex_wallet_swap_transaction_report';
 
   @override
   String get sync_status_connected => '已连接';

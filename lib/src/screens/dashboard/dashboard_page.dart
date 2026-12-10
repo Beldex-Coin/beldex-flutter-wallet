@@ -2,7 +2,7 @@ import 'dart:async';
 import 'package:beldex_wallet/src/domain/common/qr_scanner.dart';
 import 'package:beldex_wallet/src/node/sync_status.dart';
 import 'package:beldex_wallet/src/screens/dashboard/dashboard_rescan_dialog.dart';
-import 'package:beldex_wallet/src/swap/util/utils.dart';
+import 'package:beldex_wallet/src/util/utils.dart';
 import 'package:beldex_wallet/src/util/screen_sizer.dart';
 import 'package:beldex_wallet/src/widgets/standard_switch.dart';
 import 'package:beldex_wallet/theme_changer.dart';
@@ -607,45 +607,6 @@ class DashboardPageBodyState extends State<DashboardPageBody> {
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              Expanded(
-                                child: ElevatedButton.icon(
-                                  iconAlignment: IconAlignment.end,
-                                  icon: SvgPicture.asset(
-                                    'assets/images/swap/ic_swap.svg',colorFilter:ColorFilter.mode(networkProvider.isConnected ? Color(0xff0BA70F) : settingsStore.isDarkTheme
-                                      ? Color(0xff6C6C78)
-                                      : Color(0xffB2B2B6), BlendMode.srcIn),),
-                                  onPressed: networkProvider.isConnected ? () {
-                                    Navigator.of(context, rootNavigator: true).pushNamed(Routes.swapExchange, arguments: walletStore.subaddress.address);
-                                  } : null,
-                                  label: Text(
-                                    tr(context).swap,
-                                    style: TextStyle(
-                                      fontSize: 14,
-                                      color: networkProvider.isConnected
-                                          ? settingsStore.isDarkTheme
-                                          ? Color(0xffFFFFFF)
-                                          : Color(0xff333333)
-                                          : settingsStore.isDarkTheme
-                                          ? Color(0xff6C6C78)
-                                          : Color(0xffB2B2B6),
-                                      fontWeight: FontWeight.w800,),
-                                  ),
-                                  style: ElevatedButton.styleFrom(
-                                    elevation: 0,
-                                    fixedSize: Size.fromHeight(ScreenSize.screenHeight025),
-                                    backgroundColor:  networkProvider.isConnected
-                                        ? settingsStore.isDarkTheme? Color(0xff272733) : Color(0xffEDEDED)
-                                        : settingsStore.isDarkTheme
-                                        ? Color(0xff333343)
-                                        : Color(0xffE8E8E8),
-                                    padding: EdgeInsetsDirectional.zero,
-                                    shape: RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.circular(16),
-                                    ),
-                                  ),
-                                ),
-                              ),
-                              SizedBox(width: 5,),
                               Expanded(
                                 child: Observer(builder: (_) {
                                   return ElevatedButton.icon(

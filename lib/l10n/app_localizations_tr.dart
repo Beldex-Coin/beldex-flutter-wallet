@@ -9,9 +9,6 @@ class AppLocalizationsTr extends AppLocalizations {
   AppLocalizationsTr([String locale = 'tr']) : super(locale);
 
   @override
-  String get unsupportedExchangePair => 'Desteklenmeyen takas çifti';
-
-  @override
   String get account => 'Hesap';
 
   @override
@@ -432,12 +429,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get error_text_node_port => 'Düğüm portu yalnızca 0 ile 65535 arasındaki sayıları içerebilir';
 
   @override
-  String get exchange => 'Değişim';
-
-  @override
-  String get exchangeRate => 'Döviz Kuru';
-
-  @override
   String get expandDetails => 'Detayları Genişlet';
 
   @override
@@ -459,12 +450,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get flashTransaction => 'Hızlı İşlem';
-
-  @override
-  String get floatingExchangeRate => 'Değişken Kur Oranı';
-
-  @override
-  String get floatingRateDescription => 'Değişken oran, piyasa koşullarına bağlı olarak herhangi bir anda değişebilir, bu nedenle beklediğinizden daha fazla veya daha az kripto alabilirsiniz.';
 
   @override
   String get fromDate => 'Başlangıç';
@@ -583,9 +568,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get note => 'Not:';
-
-  @override
-  String get noTransactionsMessage => 'Gösterilecek herhangi bir işlem veya değişim bulunmamaktadır.';
 
   @override
   String get noTransactionsYet => 'Henüz işlem yok!';
@@ -812,113 +794,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get subaddressAlreadyExist => 'Alt adres zaten mevcut';
 
   @override
-  String get swap => 'Takas';
-
-  @override
-  String get swap_amount_from => 'Gönderilen Tutar';
-
-  @override
-  String get swap_amount_sent => 'Döviz Kuru';
-
-  @override
-  String get swap_amount_to => 'Alınan Tutar';
-
-  @override
-  String get swap_and => 've';
-
-  @override
-  String get swap_checkout => 'Ödeme Sayfası';
-
-  @override
-  String get swap_completed => 'İşlem Kimliği';
-
-  @override
-  String get swap_confirm_and_make_payment => 'Onayla ve Ödeme Yap';
-
-  @override
-  String swap_correct_chain_address(Object blockchain) {
-    return 'Seçilen zincir - $blockchain için doğru adresi girdiğinizden emin olun. Aksi takdirde varlıklarınızı kaybedebilirsiniz.';
-  }
-
-  @override
-  String swap_enter_recipient_address(Object currency) {
-    return '$currency alıcı adresinizi girin';
-  }
-
-  @override
-  String get swap_exchange_rate => 'Döviz Kuru';
-
-  @override
-  String get swap_failed => 'Başarısız';
-
-  @override
-  String get swap_funds_not_received => 'Fonlar 3 saat içinde alınmadı. Lütfen oranları kontrol edin ve yeni bir işlem oluşturun.';
-
-  @override
-  String get swap_i_agree_with => 'Kabul ediyorum';
-
-  @override
-  String get swap_input_hash => 'Girdi Hash';
-
-  @override
-  String get swap_input_output_hash => 'Girdi/Çıktı Hash';
-
-  @override
-  String get swap_network_fee => 'Ağ Ücreti';
-
-  @override
-  String get swap_network_label => 'AĞ: ';
-
-  @override
-  String get swap_new_transaction => 'Yeni İşlem';
-
-  @override
-  String get swap_open_history => 'Geçmişi Aç';
-
-  @override
-  String get swap_output_hash => 'Çıktı Hash';
-
-  @override
-  String get swap_privacy_policy => 'Gizlilik Politikası';
-
-  @override
-  String get swap_received_time => 'Gönderilen Tutar';
-
-  @override
-  String get swap_send_funds_notice => 'Fon göndermek için 3 saatiniz var, aksi takdirde işlem otomatik olarak iptal edilecektir.\nFonlar alındıktan sonra işlem başlatılacaktır.';
-
-  @override
-  String get swap_send_funds_to_address_below => 'Aşağıdaki adrese fon gönderin';
-
-  @override
-  String get swap_service_fee => 'Hizmet Ücreti %0,25';
-
-  @override
-  String get swap_start_over => 'Yeniden Başlat';
-
-  @override
-  String get swap_terms_of_use => 'Kullanım Koşulları';
-
-  @override
-  String swap_time_left_to_send(Object amount, Object currency) {
-    return '$amount $currency göndermek için kalan süre';
-  }
-
-  @override
-  String swap_time_remaining(Object value) {
-    return 'Kalan Süre: $value';
-  }
-
-  @override
-  String get swap_transaction_preview => 'İşlem Önizlemesi';
-
-  @override
-  String get swap_you_get => 'Alacağınız';
-
-  @override
-  String get swapNotAvailable => ' Swap şu anda kullanılamıyor';
-
-  @override
   String get sync_status_connecting => 'Bağlanıyor';
 
   @override
@@ -1104,9 +979,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get invalidDestinationAddress => 'Geçersiz hedef adresi';
 
   @override
-  String get exchangePair => 'İşlem Çifti';
-
-  @override
   String get payment => 'Ödeme';
 
   @override
@@ -1190,9 +1062,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get error_text_service_node => 'Bir Master Node anahtarı yalnızca 64 onaltılık karakter içerebilir';
-
-  @override
-  String get exchangeAmount => 'Takas Tutarı';
 
   @override
   String get failedToGetOutputDistribution => 'Çıktı dağılımı alınamadı';
@@ -1286,131 +1155,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get success => 'Başarılı';
-
-  @override
-  String get swap_confirmations => 'Onaylar';
-
-  @override
-  String get swap_confirmed => 'Onaylandı';
-
-  @override
-  String swap_confirmed_in_blockchain(Object currencyFrom, Object currencyTo) {
-    return '$currencyFrom blokzincirde onaylandıktan sonra $currencyTo ile değiştirmeye başlayacağız';
-  }
-
-  @override
-  String get swap_confirming_in_progress => 'Onaylama devam ediyor';
-
-  @override
-  String swap_done_exchanging(Object currencyFrom, Object currencyTo) {
-    return '$currencyFrom → $currencyTo değişimi tamamlandı';
-  }
-
-  @override
-  String swap_enter_extra_id(Object extraIdName) {
-    return '$extraIdName girin';
-  }
-
-  @override
-  String swap_enter_refund_address(Object currency) {
-    return '$currency iade adresinizi girin';
-  }
-
-  @override
-  String get swap_estimated_time => 'Tahmini Süre';
-
-  @override
-  String get swap_estimated_time_value => '5-30 dakika';
-
-  @override
-  String swap_exchange_address(Object currency, Object exchangeName) {
-    return '$exchangeName adresi ($currency)';
-  }
-
-  @override
-  String get swap_exchanging => 'Takas ediliyor';
-
-  @override
-  String swap_exchanging_currency(Object currencyFrom, Object currencyTo) {
-    return '$currencyFrom, $currencyTo ile değiştiriliyor';
-  }
-
-  @override
-  String get swap_expired => 'Süresi doldu';
-
-  @override
-  String swap_extra_id_info(Object currency, Object extraIdName) {
-    return 'Cüzdanınız sağlıyorsa $currency alım adresiniz için $extraIdName bilgisini belirtin. Bunu girmezseniz işleminiz gerçekleşmez. Cüzdanınız $extraIdName gerektirmiyorsa işareti kaldırın.';
-  }
-
-  @override
-  String get swap_funds_sent_to_wallet => 'Fonlar cüzdanınıza gönderildi';
-
-  @override
-  String get swap_history => 'tarih';
-
-  @override
-  String get swap_maximum_amount_changed => 'Maksimum tutar değişti. Yeni değer';
-
-  @override
-  String get swap_minimum_amount_changed => 'Minimum tutar değişti. Yeni değer';
-
-  @override
-  String swap_my_wallet_requires_extra_id(Object extraIdName) {
-    return 'Cüzdanım $extraIdName gerektiriyor';
-  }
-
-  @override
-  String get swap_overdue => 'Zaman aşımına uğradı';
-
-  @override
-  String swap_please_enter_extra_id(Object extraIdName) {
-    return 'Lütfen $extraIdName girin';
-  }
-
-  @override
-  String get swap_process_wait => 'İşlem birkaç dakika sürecektir, lütfen bekleyin.';
-
-  @override
-  String swap_recipient_address_with_currency(Object currency) {
-    return 'Alıcı adresi ($currency)';
-  }
-
-  @override
-  String get swap_refund_address => 'İade Adresi';
-
-  @override
-  String get swap_refund_wallet_address => 'İade Cüzdanı Adresi';
-
-  @override
-  String get swap_see_input_hash_in_explorer => 'Giriş hash değerini blok gezgininde görüntüleyin';
-
-  @override
-  String get swap_sending_funds_to_wallet => 'Fonlar cüzdanınıza gönderiliyor';
-
-  @override
-  String get swap_status_new => 'Yeni';
-
-  @override
-  String get swap_status_waiting => 'Bekliyor';
-
-  @override
-  String get swap_status_confirming => 'Onaylanıyor';
-
-  @override
-  String get swap_status_refunded => 'İade edildi';
-
-  @override
-  String get swap_you_can_initiate_new_transaction => 'Yeni bir işlem başlatabilirsiniz. Bu işlemin durumunu istediğiniz zaman işlem geçmişinden kontrol edebilirsiniz ';
-
-  @override
-  String get swap_you_dont_have_to_wait_here => 'Burada beklemenize gerek yok';
-
-  @override
-  String get swap_you_sent => 'Gönderdiniz';
-
-  @override
-  String get swapTransactionReport => 'Beldex_wallet_swap_transaction_report';
 
   @override
   String get sync_status_connected => 'BAĞLI';

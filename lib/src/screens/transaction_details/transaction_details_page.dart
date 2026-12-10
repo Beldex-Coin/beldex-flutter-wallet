@@ -1,4 +1,4 @@
-import 'package:beldex_wallet/src/swap/util/utils.dart';
+import 'package:beldex_wallet/src/util/utils.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';

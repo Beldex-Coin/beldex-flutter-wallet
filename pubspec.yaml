@@ -127,7 +127,6 @@ flutter:
     - assets/changelog.yml
     - assets/text/
     - assets/faq/
-    - assets/images/swap/
 
   fonts:
     - family: Lato

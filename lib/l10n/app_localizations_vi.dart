@@ -9,9 +9,6 @@ class AppLocalizationsVi extends AppLocalizations {
   AppLocalizationsVi([String locale = 'vi']) : super(locale);
 
   @override
-  String get unsupportedExchangePair => 'Cặp trao đổi không được hỗ trợ';
-
-  @override
   String get account => 'Tài khoản';
 
   @override
@@ -432,12 +429,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get error_text_node_port => 'Cổng node chỉ có thể chứa các số từ 0 đến 65535';
 
   @override
-  String get exchange => 'Hoán đổi';
-
-  @override
-  String get exchangeRate => 'Tỷ giá';
-
-  @override
   String get expandDetails => 'Mở rộng chi tiết';
 
   @override
@@ -459,12 +450,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get flashTransaction => 'Giao dịch Flash';
-
-  @override
-  String get floatingExchangeRate => 'Tỷ giá thả nổi';
-
-  @override
-  String get floatingRateDescription => 'Tỷ giá có thể thay đổi bất cứ lúc nào do điều kiện thị trường, vì vậy bạn có thể nhận được nhiều hoặc ít crypto hơn dự kiến.';
 
   @override
   String get fromDate => 'Từ';
@@ -583,9 +568,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get note => 'Lưu ý:';
-
-  @override
-  String get noTransactionsMessage => 'Hiện chưa có giao dịch hoặc hoán đổi nào để hiển thị.';
 
   @override
   String get noTransactionsYet => 'Chưa có giao dịch!';
@@ -812,113 +794,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get subaddressAlreadyExist => 'Địa chỉ phụ đã tồn tại';
 
   @override
-  String get swap => 'Hoán đổi';
-
-  @override
-  String get swap_amount_from => 'Số tiền gửi';
-
-  @override
-  String get swap_amount_sent => 'Số tiền đã gửi';
-
-  @override
-  String get swap_amount_to => 'Số tiền nhận';
-
-  @override
-  String get swap_and => 'và';
-
-  @override
-  String get swap_checkout => 'Thanh toán';
-
-  @override
-  String get swap_completed => 'Hoàn tất';
-
-  @override
-  String get swap_confirm_and_make_payment => 'Xác nhận & Thanh toán';
-
-  @override
-  String swap_correct_chain_address(Object blockchain) {
-    return 'Vui lòng đảm bảo nhập đúng địa chỉ cho chuỗi đã chọn - $blockchain. Nếu không, bạn sẽ mất tiền.';
-  }
-
-  @override
-  String swap_enter_recipient_address(Object currency) {
-    return 'Nhập địa chỉ người nhận $currency của bạn';
-  }
-
-  @override
-  String get swap_exchange_rate => 'Tỷ giá';
-
-  @override
-  String get swap_failed => 'Giao dịch thất bại';
-
-  @override
-  String get swap_funds_not_received => 'Không nhận được tiền trong vòng 3 giờ.\n Vui lòng kiểm tra tỷ giá và tạo giao dịch mới.';
-
-  @override
-  String get swap_i_agree_with => 'Tôi đồng ý với';
-
-  @override
-  String get swap_input_hash => 'Hash đầu vào';
-
-  @override
-  String get swap_input_output_hash => 'Hash đầu vào/đầu ra';
-
-  @override
-  String get swap_network_fee => 'Phí mạng';
-
-  @override
-  String get swap_network_label => 'MẠNG: ';
-
-  @override
-  String get swap_new_transaction => 'Giao dịch mới';
-
-  @override
-  String get swap_open_history => 'Xem lịch sử';
-
-  @override
-  String get swap_output_hash => 'Hash đầu ra';
-
-  @override
-  String get swap_privacy_policy => 'Chính sách bảo mật';
-
-  @override
-  String get swap_received_time => 'Thời gian nhận';
-
-  @override
-  String get swap_send_funds_notice => 'Bạn có 3 giờ để gửi tiền, nếu không giao dịch sẽ tự động bị hủy.\n Giao dịch sẽ được thực hiện khi tiền được nhận.';
-
-  @override
-  String get swap_send_funds_to_address_below => 'Gửi tiền đến địa chỉ bên dưới';
-
-  @override
-  String get swap_service_fee => 'Phí dịch vụ 0.25%';
-
-  @override
-  String get swap_start_over => 'Bắt đầu lại';
-
-  @override
-  String get swap_terms_of_use => 'Điều khoản sử dụng';
-
-  @override
-  String swap_time_left_to_send(Object amount, Object currency) {
-    return 'Thời gian còn lại để gửi $amount $currency';
-  }
-
-  @override
-  String swap_time_remaining(Object value) {
-    return 'Thời gian còn lại: $value';
-  }
-
-  @override
-  String get swap_transaction_preview => 'Xem trước giao dịch';
-
-  @override
-  String get swap_you_get => 'Bạn nhận';
-
-  @override
-  String get swapNotAvailable => 'Chức năng hoán đổi hiện không khả dụng';
-
-  @override
   String get sync_status_connecting => 'Đang kết nối';
 
   @override
@@ -1104,9 +979,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get invalidDestinationAddress => 'Địa chỉ đích không hợp lệ';
 
   @override
-  String get exchangePair => 'Cặp giao dịch';
-
-  @override
   String get payment => 'Thanh toán';
 
   @override
@@ -1190,9 +1062,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get error_text_service_node => 'Khóa Master Node chỉ có thể chứa 64 ký tự thập lục phân';
-
-  @override
-  String get exchangeAmount => 'Số tiền trao đổi';
 
   @override
   String get failedToGetOutputDistribution => 'Không thể lấy phân bổ đầu ra';
@@ -1286,131 +1155,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get success => 'Thành công';
-
-  @override
-  String get swap_confirmations => 'Xác nhận';
-
-  @override
-  String get swap_confirmed => 'Đã xác nhận';
-
-  @override
-  String swap_confirmed_in_blockchain(Object currencyFrom, Object currencyTo) {
-    return 'Sau khi $currencyFrom được xác nhận trên blockchain, chúng tôi sẽ bắt đầu đổi sang $currencyTo';
-  }
-
-  @override
-  String get swap_confirming_in_progress => 'Đang chờ xác nhận';
-
-  @override
-  String swap_done_exchanging(Object currencyFrom, Object currencyTo) {
-    return 'Đã hoàn tất việc đổi $currencyFrom sang $currencyTo';
-  }
-
-  @override
-  String swap_enter_extra_id(Object extraIdName) {
-    return 'Nhập $extraIdName';
-  }
-
-  @override
-  String swap_enter_refund_address(Object currency) {
-    return 'Nhập địa chỉ hoàn tiền $currency của bạn';
-  }
-
-  @override
-  String get swap_estimated_time => 'Thời gian ước tính';
-
-  @override
-  String get swap_estimated_time_value => '5-30 phút';
-
-  @override
-  String swap_exchange_address(Object currency, Object exchangeName) {
-    return 'Địa chỉ $exchangeName ($currency)';
-  }
-
-  @override
-  String get swap_exchanging => 'Đang thực hiện trao đổi';
-
-  @override
-  String swap_exchanging_currency(Object currencyFrom, Object currencyTo) {
-    return 'Đang trao đổi $currencyFrom sang $currencyTo';
-  }
-
-  @override
-  String get swap_expired => 'Đã hết hạn';
-
-  @override
-  String swap_extra_id_info(Object currency, Object extraIdName) {
-    return 'Vui lòng nhập $extraIdName cho địa chỉ nhận $currency của bạn nếu ví cung cấp thông tin này. Giao dịch sẽ không được thực hiện nếu bạn bỏ qua. Nếu ví của bạn không yêu cầu $extraIdName, hãy bỏ chọn.';
-  }
-
-  @override
-  String get swap_funds_sent_to_wallet => 'Đã gửi tiền vào ví của bạn';
-
-  @override
-  String get swap_history => 'lịch sử';
-
-  @override
-  String get swap_maximum_amount_changed => 'Số tiền tối đa đã thay đổi. Giá trị mới là';
-
-  @override
-  String get swap_minimum_amount_changed => 'Số tiền tối thiểu đã thay đổi. Giá trị mới là';
-
-  @override
-  String swap_my_wallet_requires_extra_id(Object extraIdName) {
-    return 'Ví của tôi yêu cầu $extraIdName';
-  }
-
-  @override
-  String get swap_overdue => 'Quá hạn';
-
-  @override
-  String swap_please_enter_extra_id(Object extraIdName) {
-    return 'Vui lòng nhập $extraIdName';
-  }
-
-  @override
-  String get swap_process_wait => 'Quá trình sẽ mất vài phút. Vui lòng đợi.';
-
-  @override
-  String swap_recipient_address_with_currency(Object currency) {
-    return 'Địa chỉ người nhận ($currency)';
-  }
-
-  @override
-  String get swap_refund_address => 'Địa chỉ hoàn tiền';
-
-  @override
-  String get swap_refund_wallet_address => 'Địa chỉ ví hoàn tiền';
-
-  @override
-  String get swap_see_input_hash_in_explorer => 'Xem hash đầu vào trên trình khám phá';
-
-  @override
-  String get swap_sending_funds_to_wallet => 'Đang gửi tiền vào ví của bạn';
-
-  @override
-  String get swap_status_new => 'Mới';
-
-  @override
-  String get swap_status_waiting => 'Đang chờ';
-
-  @override
-  String get swap_status_confirming => 'Đang xác nhận';
-
-  @override
-  String get swap_status_refunded => 'Đã hoàn tiền';
-
-  @override
-  String get swap_you_can_initiate_new_transaction => 'Bạn có thể bắt đầu một giao dịch mới. Bạn luôn có thể kiểm tra trạng thái của giao dịch này trong lịch sử giao dịch ';
-
-  @override
-  String get swap_you_dont_have_to_wait_here => 'Bạn không cần phải chờ ở đây';
-
-  @override
-  String get swap_you_sent => 'Bạn đã gửi';
-
-  @override
-  String get swapTransactionReport => 'Beldex_wallet_swap_transaction_report';
 
   @override
   String get sync_status_connected => 'ĐÃ KẾT NỐI';

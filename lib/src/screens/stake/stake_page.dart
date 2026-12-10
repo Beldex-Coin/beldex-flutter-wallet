@@ -17,7 +17,7 @@ import 'package:beldex_wallet/src/widgets/nav/nav_list_header.dart';
 import 'package:beldex_wallet/src/widgets/nav/nav_list_trailing.dart';
 import 'package:beldex_wallet/src/widgets/beldex_dialog.dart';
 
-import '../../swap/util/utils.dart';
+import '../../util/utils.dart';
 
 extension StakeParsing on StakeRow {
   double get ownedPercentage {

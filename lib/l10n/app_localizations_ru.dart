@@ -9,9 +9,6 @@ class AppLocalizationsRu extends AppLocalizations {
   AppLocalizationsRu([String locale = 'ru']) : super(locale);
 
   @override
-  String get unsupportedExchangePair => 'Неподдерживаемая пара обмена';
-
-  @override
   String get account => 'Аккаунт';
 
   @override
@@ -432,12 +429,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get error_text_node_port => 'Порт узла может содержать только числа от 0 до 65535';
 
   @override
-  String get exchange => 'Обмен';
-
-  @override
-  String get exchangeRate => 'Курс обмена';
-
-  @override
   String get expandDetails => 'Развернуть детали';
 
   @override
@@ -459,12 +450,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get flashTransaction => 'Флеш-транзакция';
-
-  @override
-  String get floatingExchangeRate => 'Плавающий курс обмена';
-
-  @override
-  String get floatingRateDescription => 'Плавающий курс может измениться в любой момент в зависимости от рыночных условий, поэтому вы можете получить больше или меньше криптовалюты, чем ожидалось.';
 
   @override
   String get fromDate => 'От';
@@ -583,9 +568,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get note => 'Примечание:';
-
-  @override
-  String get noTransactionsMessage => 'Нет транзакций или обменов для отображения.';
 
   @override
   String get noTransactionsYet => 'Транзакций пока нет!';
@@ -812,113 +794,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get subaddressAlreadyExist => 'Субадрес уже существует';
 
   @override
-  String get swap => 'Обмен';
-
-  @override
-  String get swap_amount_from => 'Сумма отправки';
-
-  @override
-  String get swap_amount_sent => 'Отправленная сумма';
-
-  @override
-  String get swap_amount_to => 'Сумма получения';
-
-  @override
-  String get swap_and => 'и';
-
-  @override
-  String get swap_checkout => 'Оформление заказа';
-
-  @override
-  String get swap_completed => 'Завершено';
-
-  @override
-  String get swap_confirm_and_make_payment => 'Подтвердить и оплатить';
-
-  @override
-  String swap_correct_chain_address(Object blockchain) {
-    return 'Убедитесь, что вы ввели правильный адрес для выбранной сети — $blockchain. В противном случае вы потеряете свои средства.';
-  }
-
-  @override
-  String swap_enter_recipient_address(Object currency) {
-    return 'Введите адрес получателя $currency';
-  }
-
-  @override
-  String get swap_exchange_rate => 'Курс обмена';
-
-  @override
-  String get swap_failed => 'Ошибка';
-
-  @override
-  String get swap_funds_not_received => 'Средства не были получены в течение 3 часов.\nПожалуйста, проверьте курс и создайте\nновую транзакцию';
-
-  @override
-  String get swap_i_agree_with => 'Я согласен с';
-
-  @override
-  String get swap_input_hash => 'Хэш входа';
-
-  @override
-  String get swap_input_output_hash => 'Хэш входа/выхода';
-
-  @override
-  String get swap_network_fee => 'Сетевая комиссия';
-
-  @override
-  String get swap_network_label => 'СЕТЬ: ';
-
-  @override
-  String get swap_new_transaction => 'Новая транзакция';
-
-  @override
-  String get swap_open_history => 'Открыть историю';
-
-  @override
-  String get swap_output_hash => 'Хэш выхода';
-
-  @override
-  String get swap_privacy_policy => 'Политика конфиденциальности';
-
-  @override
-  String get swap_received_time => 'Время получения';
-
-  @override
-  String get swap_send_funds_notice => 'У вас есть 3 часа, чтобы отправить средства,\nв противном случае транзакция будет\nавтоматически отменена.\nОбмен будет инициирован после получения средств.';
-
-  @override
-  String get swap_send_funds_to_address_below => 'Отправьте средства на указанный ниже адрес';
-
-  @override
-  String get swap_service_fee => 'Комиссия сервиса 0.25%';
-
-  @override
-  String get swap_start_over => 'Начать заново';
-
-  @override
-  String get swap_terms_of_use => 'Условия использования';
-
-  @override
-  String swap_time_left_to_send(Object amount, Object currency) {
-    return 'Оставшееся время для отправки $amount $currency';
-  }
-
-  @override
-  String swap_time_remaining(Object value) {
-    return 'Оставшееся время: $value';
-  }
-
-  @override
-  String get swap_transaction_preview => 'Предварительный просмотр транзакции';
-
-  @override
-  String get swap_you_get => 'Вы получаете';
-
-  @override
-  String get swapNotAvailable => 'Обмен в данный момент недоступен.';
-
-  @override
   String get sync_status_connecting => 'Подключение';
 
   @override
@@ -1104,9 +979,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get invalidDestinationAddress => 'Неверный адрес получателя';
 
   @override
-  String get exchangePair => 'Торговая пара';
-
-  @override
   String get payment => 'Оплата';
 
   @override
@@ -1190,9 +1062,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get error_text_service_node => 'Ключ Master Node может содержать только 64 шестнадцатеричных символа';
-
-  @override
-  String get exchangeAmount => 'Сумма обмена';
 
   @override
   String get failedToGetOutputDistribution => 'Не удалось получить распределение выходных данных';
@@ -1286,131 +1155,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get success => 'Успешно';
-
-  @override
-  String get swap_confirmations => 'Подтверждения';
-
-  @override
-  String get swap_confirmed => 'Подтверждено';
-
-  @override
-  String swap_confirmed_in_blockchain(Object currencyFrom, Object currencyTo) {
-    return 'После подтверждения $currencyFrom в блокчейне мы начнём обмен на $currencyTo';
-  }
-
-  @override
-  String get swap_confirming_in_progress => 'Выполняется подтверждение';
-
-  @override
-  String swap_done_exchanging(Object currencyFrom, Object currencyTo) {
-    return 'Обмен $currencyFrom на $currencyTo завершён';
-  }
-
-  @override
-  String swap_enter_extra_id(Object extraIdName) {
-    return 'Введите $extraIdName';
-  }
-
-  @override
-  String swap_enter_refund_address(Object currency) {
-    return 'Введите адрес возврата $currency';
-  }
-
-  @override
-  String get swap_estimated_time => 'Расчётное время';
-
-  @override
-  String get swap_estimated_time_value => '5–30 минут';
-
-  @override
-  String swap_exchange_address(Object currency, Object exchangeName) {
-    return 'Адрес $exchangeName ($currency)';
-  }
-
-  @override
-  String get swap_exchanging => 'Обмен';
-
-  @override
-  String swap_exchanging_currency(Object currencyFrom, Object currencyTo) {
-    return 'Обмен $currencyFrom на $currencyTo';
-  }
-
-  @override
-  String get swap_expired => 'Истек срок действия';
-
-  @override
-  String swap_extra_id_info(Object currency, Object extraIdName) {
-    return 'Укажите $extraIdName для вашего адреса получения $currency, если ваш кошелёк его предоставляет. Транзакция не будет выполнена, если вы его не укажете. Если вашему кошельку не требуется $extraIdName, снимите отметку.';
-  }
-
-  @override
-  String get swap_funds_sent_to_wallet => 'Средства отправлены на ваш кошелёк';
-
-  @override
-  String get swap_history => 'История';
-
-  @override
-  String get swap_maximum_amount_changed => 'Максимальная сумма изменилась. Новое значение:';
-
-  @override
-  String get swap_minimum_amount_changed => 'Минимальная сумма изменилась. Новое значение:';
-
-  @override
-  String swap_my_wallet_requires_extra_id(Object extraIdName) {
-    return 'Моему кошельку требуется $extraIdName';
-  }
-
-  @override
-  String get swap_overdue => 'Просрочено';
-
-  @override
-  String swap_please_enter_extra_id(Object extraIdName) {
-    return 'Пожалуйста, введите $extraIdName';
-  }
-
-  @override
-  String get swap_process_wait => 'Процесс займёт несколько минут. Пожалуйста, подождите.';
-
-  @override
-  String swap_recipient_address_with_currency(Object currency) {
-    return 'Адрес получателя ($currency)';
-  }
-
-  @override
-  String get swap_refund_address => 'Адрес возврата';
-
-  @override
-  String get swap_refund_wallet_address => 'Адрес кошелька для возврата средств';
-
-  @override
-  String get swap_see_input_hash_in_explorer => 'Посмотреть хеш входящей транзакции в обозревател';
-
-  @override
-  String get swap_sending_funds_to_wallet => 'Отправка средств на ваш кошелёк';
-
-  @override
-  String get swap_status_new => 'Новый';
-
-  @override
-  String get swap_status_waiting => 'Ожидание';
-
-  @override
-  String get swap_status_confirming => 'Подтверждение';
-
-  @override
-  String get swap_status_refunded => 'Возвращено';
-
-  @override
-  String get swap_you_can_initiate_new_transaction => 'Вы можете начать новую транзакцию. Вы всегда можете проверить статус этой транзакции в истории транзакций ';
-
-  @override
-  String get swap_you_dont_have_to_wait_here => 'Вам не нужно ждать здесь';
-
-  @override
-  String get swap_you_sent => 'Вы отправили';
-
-  @override
-  String get swapTransactionReport => 'Beldex_wallet_swap_transaction_report';
 
   @override
   String get sync_status_connected => 'ПОДКЛЮЧЕНО';

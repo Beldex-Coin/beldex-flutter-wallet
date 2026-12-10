@@ -1,5 +1,5 @@
 import 'package:beldex_wallet/src/stores/settings/settings_store.dart';
-import 'package:beldex_wallet/src/swap/util/utils.dart';
+import 'package:beldex_wallet/src/util/utils.dart';
 import 'package:beldex_wallet/src/wallet/transaction/transaction_info.dart';
 import 'package:flutter/material.dart';
 import '../../../l10n.dart';

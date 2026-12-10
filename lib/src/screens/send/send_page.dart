@@ -34,7 +34,7 @@ import 'package:provider/provider.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
 import 'package:keyboard_detection/keyboard_detection.dart';
 
-import '../../swap/util/utils.dart';
+import '../../util/utils.dart';
 
 class SendPage extends BasePage {
   SendPage({required this.flashMap});

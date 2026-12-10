@@ -9,9 +9,6 @@ class AppLocalizationsKo extends AppLocalizations {
   AppLocalizationsKo([String locale = 'ko']) : super(locale);
 
   @override
-  String get unsupportedExchangePair => '지원되지 않는 교환 쌍';
-
-  @override
   String get account => '계정';
 
   @override
@@ -432,12 +429,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get error_text_node_port => '노드 포트에는 0에서 65535 사이의 숫자만 입력할 수 있습니다';
 
   @override
-  String get exchange => '환전';
-
-  @override
-  String get exchangeRate => '환율';
-
-  @override
   String get expandDetails => '세부 정보 펼치기';
 
   @override
@@ -459,12 +450,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get flashTransaction => '플래시 트랜잭션';
-
-  @override
-  String get floatingExchangeRate => '변동 환율';
-
-  @override
-  String get floatingRateDescription => '변동 환율은 시장 상황에 따라 언제든지 변경될 수 있으며,예상보다 더 많거나 적은 암호화폐를 받을 수 있습니다.';
 
   @override
   String get fromDate => '시작';
@@ -583,9 +568,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get note => '주의:';
-
-  @override
-  String get noTransactionsMessage => '표시할 거래 또는 환전 내역이 없습니다.';
 
   @override
   String get noTransactionsYet => '아직 거래가 없습니다!';
@@ -812,113 +794,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get subaddressAlreadyExist => '하위 주소가 이미 존재합니다';
 
   @override
-  String get swap => '스왑';
-
-  @override
-  String get swap_amount_from => '보낸 금액';
-
-  @override
-  String get swap_amount_sent => '전송된 금액';
-
-  @override
-  String get swap_amount_to => '받는 금액';
-
-  @override
-  String get swap_and => '및';
-
-  @override
-  String get swap_checkout => '체크아웃';
-
-  @override
-  String get swap_completed => '완료됨';
-
-  @override
-  String get swap_confirm_and_make_payment => '확인 및 결제 진행';
-
-  @override
-  String swap_correct_chain_address(Object blockchain) {
-    return '선택한 체인($blockchain)에 맞는 올바른 주소를 입력했는지 확인하세요. 그렇지 않으면 자금을 잃을 수 있습니다.';
-  }
-
-  @override
-  String swap_enter_recipient_address(Object currency) {
-    return '$currency 수신자 주소를 입력하세요';
-  }
-
-  @override
-  String get swap_exchange_rate => '환율';
-
-  @override
-  String get swap_failed => '실패';
-
-  @override
-  String get swap_funds_not_received => '자금이 3시간 이내에 수신되지 않았습니다.\n 환율을 확인하고 새 거래를 생성해 주세요.';
-
-  @override
-  String get swap_i_agree_with => '동의합니다';
-
-  @override
-  String get swap_input_hash => '입력 해시';
-
-  @override
-  String get swap_input_output_hash => '입력/출력 해시';
-
-  @override
-  String get swap_network_fee => '네트워크 수수료';
-
-  @override
-  String get swap_network_label => '네트워크: ';
-
-  @override
-  String get swap_new_transaction => '새 거래';
-
-  @override
-  String get swap_open_history => '내역 열기';
-
-  @override
-  String get swap_output_hash => '출력 해시';
-
-  @override
-  String get swap_privacy_policy => '개인정보 보호정책';
-
-  @override
-  String get swap_received_time => '수신 시간 ';
-
-  @override
-  String get swap_send_funds_notice => '자금을 전송할 수 있는 시간은 3시간이며, 이를 초과할 경우 거래는 자동으로 취소됩니다.\n 자금이 수신되면 교환이 시작됩니다.';
-
-  @override
-  String get swap_send_funds_to_address_below => '아래 주소로 자금을 보내세요';
-
-  @override
-  String get swap_service_fee => '서비스 수수료: 0.25%';
-
-  @override
-  String get swap_start_over => '다시 시작';
-
-  @override
-  String get swap_terms_of_use => '이용 약관';
-
-  @override
-  String swap_time_left_to_send(Object amount, Object currency) {
-    return '$amount $currency을(를) 보낼 수 있는 남은 시간';
-  }
-
-  @override
-  String swap_time_remaining(Object value) {
-    return '남은 시간: $value';
-  }
-
-  @override
-  String get swap_transaction_preview => '거래 미리보기';
-
-  @override
-  String get swap_you_get => '받는 자산';
-
-  @override
-  String get swapNotAvailable => '현재 스왑을 사용할 수 없습니다.';
-
-  @override
   String get sync_status_connecting => '연결 중';
 
   @override
@@ -1104,9 +979,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get invalidDestinationAddress => '유효하지 않은 대상 주소';
 
   @override
-  String get exchangePair => '환전 쌍';
-
-  @override
   String get payment => '결제';
 
   @override
@@ -1190,9 +1062,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get error_text_service_node => '마스터 노드 키는 64개의 16진수 문자만 포함할 수 있습니다';
-
-  @override
-  String get exchangeAmount => '교환 금액';
 
   @override
   String get failedToGetOutputDistribution => '출력 분배를 가져오지 못했습니다';
@@ -1286,131 +1155,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get success => '성공';
-
-  @override
-  String get swap_confirmations => '확인 수';
-
-  @override
-  String get swap_confirmed => '확인됨';
-
-  @override
-  String swap_confirmed_in_blockchain(Object currencyFrom, Object currencyTo) {
-    return '$currencyFrom이(가) 블록체인에서 확인되면 $currencyTo(으)로 교환을 시작합니다';
-  }
-
-  @override
-  String get swap_confirming_in_progress => '확인 진행 중';
-
-  @override
-  String swap_done_exchanging(Object currencyFrom, Object currencyTo) {
-    return '$currencyFrom에서 $currencyTo(으)로 교환이 완료되었습니다';
-  }
-
-  @override
-  String swap_enter_extra_id(Object extraIdName) {
-    return '$extraIdName 입력';
-  }
-
-  @override
-  String swap_enter_refund_address(Object currency) {
-    return '$currency 환불 주소를 입력하세요';
-  }
-
-  @override
-  String get swap_estimated_time => '예상 시간';
-
-  @override
-  String get swap_estimated_time_value => '5~30분';
-
-  @override
-  String swap_exchange_address(Object currency, Object exchangeName) {
-    return '$exchangeName 주소 ($currency)';
-  }
-
-  @override
-  String get swap_exchanging => '교환 중';
-
-  @override
-  String swap_exchanging_currency(Object currencyFrom, Object currencyTo) {
-    return '$currencyFrom을(를) $currencyTo(으)로 교환 중';
-  }
-
-  @override
-  String get swap_expired => '만료됨';
-
-  @override
-  String swap_extra_id_info(Object currency, Object extraIdName) {
-    return '지갑에서 제공하는 경우 $currency 수신 주소의 $extraIdName을(를) 입력하세요. 입력하지 않으면 거래가 진행되지 않습니다. 지갑에 $extraIdName이(가) 필요하지 않은 경우 체크 표시를 해제하세요.';
-  }
-
-  @override
-  String get swap_funds_sent_to_wallet => '지갑으로 자금이 전송되었습니다';
-
-  @override
-  String get swap_history => '내역';
-
-  @override
-  String get swap_maximum_amount_changed => '최대 금액이 변경되었습니다. 새로운 값은';
-
-  @override
-  String get swap_minimum_amount_changed => '최소 금액이 변경되었습니다. 새로운 값은';
-
-  @override
-  String swap_my_wallet_requires_extra_id(Object extraIdName) {
-    return '내 지갑에는 $extraIdName이(가) 필요합니다';
-  }
-
-  @override
-  String get swap_overdue => '기한 초과';
-
-  @override
-  String swap_please_enter_extra_id(Object extraIdName) {
-    return '$extraIdName을(를) 입력하세요';
-  }
-
-  @override
-  String get swap_process_wait => '처리하는 데 몇 분 정도 걸립니다. 잠시 기다려 주세요.';
-
-  @override
-  String swap_recipient_address_with_currency(Object currency) {
-    return '수신자 주소 ($currency)';
-  }
-
-  @override
-  String get swap_refund_address => '환불 주소';
-
-  @override
-  String get swap_refund_wallet_address => '환불 지갑 주소';
-
-  @override
-  String get swap_see_input_hash_in_explorer => '탐색기에서 입력 해시 보기';
-
-  @override
-  String get swap_sending_funds_to_wallet => '지갑으로 자금을 보내는 중';
-
-  @override
-  String get swap_status_new => '신규';
-
-  @override
-  String get swap_status_waiting => '대기 중';
-
-  @override
-  String get swap_status_confirming => '확인 중';
-
-  @override
-  String get swap_status_refunded => '환불됨';
-
-  @override
-  String get swap_you_can_initiate_new_transaction => '새 거래를 시작할 수 있습니다. 이 거래의 상태는 언제든지 거래 내역에서 확인할 수 있습니다 ';
-
-  @override
-  String get swap_you_dont_have_to_wait_here => '여기서 기다릴 필요가 없습니다';
-
-  @override
-  String get swap_you_sent => '보냈습니다';
-
-  @override
-  String get swapTransactionReport => 'Beldex_wallet_swap_transaction_report';
 
   @override
   String get sync_status_connected => '연결됨';

@@ -23,7 +23,7 @@ import 'package:beldex_wallet/src/widgets/nav/new_nav_list_header.dart';
 import 'package:local_auth/local_auth.dart';
 import 'package:provider/provider.dart';
 
-import '../../swap/util/utils.dart';
+import '../../util/utils.dart';
 
 class SettingsPage extends BasePage {
   @override

@@ -9,9 +9,6 @@ class AppLocalizationsDe extends AppLocalizations {
   AppLocalizationsDe([String locale = 'de']) : super(locale);
 
   @override
-  String get unsupportedExchangePair => 'Nicht unterstütztes Exchange-Paar';
-
-  @override
   String get account => 'Konto';
 
   @override
@@ -432,12 +429,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get error_text_node_port => 'Der Knotenport kann nur Nummern zwischen 0 und 65535 enthalten';
 
   @override
-  String get exchange => 'Tauschen';
-
-  @override
-  String get exchangeRate => 'Wechselkurs';
-
-  @override
   String get expandDetails => 'Details erweitern';
 
   @override
@@ -459,12 +450,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get flashTransaction => 'Blitz-Transaktion';
-
-  @override
-  String get floatingExchangeRate => 'Schwankender Wechselkurs';
-
-  @override
-  String get floatingRateDescription => 'Der schwankende Kurs kann sich jederzeit aufgrund der Marktbedingungen ändern, sodass Sie möglicherweise mehr oder weniger Krypto erhalten als erwartet.';
 
   @override
   String get fromDate => 'Von';
@@ -583,9 +568,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get note => 'Hinweis:';
-
-  @override
-  String get noTransactionsMessage => 'Es wurden keine Transaktionen oder Exchanges durchgeführt, die angezeigt werden können.';
 
   @override
   String get noTransactionsYet => 'Noch keine Transaktionen!';
@@ -812,113 +794,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get subaddressAlreadyExist => 'Unteradresse existiert bereits';
 
   @override
-  String get swap => 'Swap';
-
-  @override
-  String get swap_amount_from => 'Betrag von';
-
-  @override
-  String get swap_amount_sent => 'Gesendeter Betrag';
-
-  @override
-  String get swap_amount_to => 'Betrag zu';
-
-  @override
-  String get swap_and => ' und ';
-
-  @override
-  String get swap_checkout => 'Kasse';
-
-  @override
-  String get swap_completed => 'Abgeschlossen';
-
-  @override
-  String get swap_confirm_and_make_payment => 'Bestätigen & Zahlung durchführen';
-
-  @override
-  String swap_correct_chain_address(Object blockchain) {
-    return 'Bitte stellen Sie sicher, dass Sie die richtige Adresse für die ausgewählte Chain – $blockchain – eingeben. Andernfalls verlieren Sie Ihre Guthaben.';
-  }
-
-  @override
-  String swap_enter_recipient_address(Object currency) {
-    return 'Geben Sie Ihre $currency-Empfängeradresse ein';
-  }
-
-  @override
-  String get swap_exchange_rate => 'Wechselkurs';
-
-  @override
-  String get swap_failed => 'Fehlgeschlagen';
-
-  @override
-  String get swap_funds_not_received => 'Die Mittel wurden innerhalb von 3 Stunden nicht empfangen. Bitte überprüfen Sie die Kurse und erstellen Sie eine neue Transaktion';
-
-  @override
-  String get swap_i_agree_with => 'Ich stimme zu';
-
-  @override
-  String get swap_input_hash => 'Eingabe-Hash';
-
-  @override
-  String get swap_input_output_hash => 'Eingabe-/Ausgabe Code';
-
-  @override
-  String get swap_network_fee => 'Netzwerkgebühr';
-
-  @override
-  String get swap_network_label => 'NETZWERK: ';
-
-  @override
-  String get swap_new_transaction => 'Neue Transaktion';
-
-  @override
-  String get swap_open_history => 'Verlauf öffnen';
-
-  @override
-  String get swap_output_hash => 'Ausgabe-Hash';
-
-  @override
-  String get swap_privacy_policy => 'Datenschutzrichtlinie';
-
-  @override
-  String get swap_received_time => 'Erhaltene Zeit';
-
-  @override
-  String get swap_send_funds_notice => 'Sie haben 3 Stunden Zeit, um die Mittel zu senden, andernfalls wird die Transaktion automatisch abgebrochen.\nDer Austausch wird gestartet, sobald die Mittel eingegangen sind.';
-
-  @override
-  String get swap_send_funds_to_address_below => 'Senden Sie die Mittel an die untenstehende Adresse';
-
-  @override
-  String get swap_service_fee => 'Servicegebühr 0,25%';
-
-  @override
-  String get swap_start_over => 'Neu starten';
-
-  @override
-  String get swap_terms_of_use => 'Nutzungsbedingungen';
-
-  @override
-  String swap_time_left_to_send(Object amount, Object currency) {
-    return 'Verbleibende Zeit zum Senden von $amount $currency';
-  }
-
-  @override
-  String swap_time_remaining(Object value) {
-    return 'Verbleibende Zeit: $value';
-  }
-
-  @override
-  String get swap_transaction_preview => 'Transaktionsvorschau';
-
-  @override
-  String get swap_you_get => 'Sie erhalten';
-
-  @override
-  String get swapNotAvailable => ' Swap ist momentan nicht verfügbar';
-
-  @override
   String get sync_status_connecting => 'Verbinden';
 
   @override
@@ -1104,9 +979,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get invalidDestinationAddress => 'Ungültige Zieladresse';
 
   @override
-  String get exchangePair => 'Handelspaar';
-
-  @override
   String get payment => 'Zahlung';
 
   @override
@@ -1190,9 +1062,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get error_text_service_node => 'Master Node Schlüssel können nur 64 hexadezimale Zeichen enthalten';
-
-  @override
-  String get exchangeAmount => 'Exchange-Betrag';
 
   @override
   String get failedToGetOutputDistribution => 'Abruf der Output-Verteilung fehlgeschlagen';
@@ -1286,131 +1155,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get success => 'Erfolg';
-
-  @override
-  String get swap_confirmations => 'Bestätigungen';
-
-  @override
-  String get swap_confirmed => 'Bestätigt';
-
-  @override
-  String swap_confirmed_in_blockchain(Object currencyFrom, Object currencyTo) {
-    return 'Sobald $currencyFrom im Blockchain bestätigt ist, beginnen wir mit dem Austausch zu $currencyTo';
-  }
-
-  @override
-  String get swap_confirming_in_progress => 'Bestätigung läuft';
-
-  @override
-  String swap_done_exchanging(Object currencyFrom, Object currencyTo) {
-    return 'Austausch von $currencyFrom zu $currencyTo abgeschlossen';
-  }
-
-  @override
-  String swap_enter_extra_id(Object extraIdName) {
-    return 'Geben Sie $extraIdName ein';
-  }
-
-  @override
-  String swap_enter_refund_address(Object currency) {
-    return 'Geben Sie Ihre $currency-Rückerstattungsadresse ein';
-  }
-
-  @override
-  String get swap_estimated_time => 'Geschätzte Zeit';
-
-  @override
-  String get swap_estimated_time_value => '5-30 Min';
-
-  @override
-  String swap_exchange_address(Object currency, Object exchangeName) {
-    return '$exchangeName-Adresse ($currency)';
-  }
-
-  @override
-  String get swap_exchanging => 'Tausch läuft';
-
-  @override
-  String swap_exchanging_currency(Object currencyFrom, Object currencyTo) {
-    return 'Austausch von $currencyFrom zu $currencyTo';
-  }
-
-  @override
-  String get swap_expired => 'Abgelaufen';
-
-  @override
-  String swap_extra_id_info(Object currency, Object extraIdName) {
-    return 'Bitte geben Sie die $extraIdName für Ihre $currency-Empfängeradresse an, falls Ihr Wallet sie benötigt. Ihre Transaktion kann nicht ausgeführt werden, wenn Sie sie weglassen. Wenn Ihr Wallet keine $extraIdName benötigt, entfernen Sie das Häkchen.';
-  }
-
-  @override
-  String get swap_funds_sent_to_wallet => 'Gelder an Ihre Wallet gesendet';
-
-  @override
-  String get swap_history => 'Transaktionsverlauf';
-
-  @override
-  String get swap_maximum_amount_changed => 'Der Maximalbetrag wurde geändert, der neue Wert ist ';
-
-  @override
-  String get swap_minimum_amount_changed => 'Der Mindestbetrag wurde geändert, der neue Wert ist ';
-
-  @override
-  String swap_my_wallet_requires_extra_id(Object extraIdName) {
-    return 'Mein Wallet benötigt $extraIdName';
-  }
-
-  @override
-  String get swap_overdue => 'Überfällig';
-
-  @override
-  String swap_please_enter_extra_id(Object extraIdName) {
-    return 'Bitte geben Sie $extraIdName ein';
-  }
-
-  @override
-  String get swap_process_wait => 'Der Vorgang dauert einige Minuten. Bitte warten.';
-
-  @override
-  String swap_recipient_address_with_currency(Object currency) {
-    return 'Empfängeradresse ($currency)';
-  }
-
-  @override
-  String get swap_refund_address => 'Rückerstattungsadresse';
-
-  @override
-  String get swap_refund_wallet_address => 'Rückerstattungs-Wallet-Adresse';
-
-  @override
-  String get swap_see_input_hash_in_explorer => 'Eingabe-Hash im Explorer anzeigen';
-
-  @override
-  String get swap_sending_funds_to_wallet => 'Gelder werden an Ihre Wallet gesendet';
-
-  @override
-  String get swap_status_new => 'Neu';
-
-  @override
-  String get swap_status_waiting => 'Wartend';
-
-  @override
-  String get swap_status_confirming => 'Wird bestätigt';
-
-  @override
-  String get swap_status_refunded => 'Erstattet';
-
-  @override
-  String get swap_you_can_initiate_new_transaction => 'Sie können eine neue Transaktion starten. Sie können den Status dieser Transaktion jederzeit in der Transaktion anzeigen ';
-
-  @override
-  String get swap_you_dont_have_to_wait_here => 'Sie müssen hier nicht warten';
-
-  @override
-  String get swap_you_sent => 'Gesendet';
-
-  @override
-  String get swapTransactionReport => 'Beldex_wallet_swap_transaction_report';
 
   @override
   String get sync_status_connected => 'VERBUNDEN';
