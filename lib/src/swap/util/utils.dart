@@ -3,7 +3,9 @@ import 'dart:io';
 
 import 'package:beldex_wallet/l10n.dart';
 import 'package:beldex_wallet/src/node/sync_status.dart';
+import 'package:beldex_wallet/src/swap/database/swap_transaction_history_model.dart';
 import 'package:beldex_wallet/src/swap/exchange/models/order_info.dart';
+import 'package:beldex_wallet/src/swap/exchange/swapspace/swapspace_models.dart';
 import 'package:beldex_wallet/src/swap/model/create_transaction_model.dart';
 import 'package:beldex_wallet/src/stores/settings/settings_store.dart';
 import 'package:cached_network_image/cached_network_image.dart';
@@ -108,15 +110,19 @@ Future<void> openUrl({required MethodChannel methodChannelPlatform, required Str
 
 /// Terms of Use URL for the given exchange. Falls back to Changelly's when
 /// the exchange is not Quickex.
-String termsOfUseUrl(bool isQuickex) =>
-    isQuickex
+String termsOfUseUrl(bool isQuickex, {bool isSwapspace = false}) =>
+    isSwapspace
+        ? 'https://swapspace.co/terms'
+        : isQuickex
         ? 'https://quickex.io/docs/terms-of-use'
         : 'https://changelly.com/terms-of-use';
 
 /// Privacy Policy URL for the given exchange. Falls back to Changelly's when
 /// the exchange is not Quickex.
-String privacyPolicyUrl(bool isQuickex) =>
-    isQuickex
+String privacyPolicyUrl(bool isQuickex, {bool isSwapspace = false}) =>
+    isSwapspace
+        ? 'https://swapspace.co/privacy-policy'
+        : isQuickex
         ? 'https://quickex.io/docs/privacy-policy'
         : 'https://changelly.com/privacy-policy';
 
@@ -198,6 +204,13 @@ Future<List<String>> getTransactionIds(String fileName, String key) async {
 
 bool syncStatus(SyncStatus status) {
   return status is SyncedSyncStatus || status.blocksLeft == 0;
+}
+
+/// When the exchange stops waiting for the deposit, if it said so.
+DateTime? swapExpiry(SwapTransactionHistoryModel transaction) {
+  final timestamps = transaction.rawResponseMap?['timestamps'];
+  if (timestamps is! Map) return null;
+  return parseSwapspaceTime(timestamps['expiresAt']);
 }
 
 /// Formats the pay-in confirmation count of a swap with proper pluralization.

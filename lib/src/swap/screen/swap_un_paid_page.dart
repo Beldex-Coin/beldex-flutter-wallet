@@ -474,6 +474,8 @@ class _SwapUnPaidHomeState extends State<SwapUnPaidHome> {
   String validateStatus(String? status) {
     if(status == "failed") {
       return tr(context).swap_failed;
+    } else if(status == "refunded") {
+      return tr(context).swap_status_refunded;
     } else if(status == "expired") {
       return tr(context).swap_expired;
     } else {

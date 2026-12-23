@@ -31,6 +31,7 @@ class SwapTransactionHistoryModel {
     this.amountTo,
     this.networkFee,
     this.platformFee,
+    this.partner,
     this.rawResponse,
     required this.createdAt,
     this.updatedAt,
@@ -64,6 +65,7 @@ class SwapTransactionHistoryModel {
       amountTo: _asNumStr(row['amount_to']),
       networkFee: _asNumStr(row['network_fee']),
       platformFee: _asNumStr(row['platform_fee']),
+      partner: _asStr(row['partner']),
       rawResponse: row['raw_response'],
       createdAt: _asInt(row['created_at']) ?? 0,
       updatedAt: _asInt(row['updated_at']),
@@ -94,6 +96,7 @@ class SwapTransactionHistoryModel {
   final String? amountTo;
   final String? networkFee;
   final String? platformFee;
+  final String? partner;
   final dynamic rawResponse;
   final int createdAt;
   final int? updatedAt;

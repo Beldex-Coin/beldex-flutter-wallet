@@ -147,6 +147,7 @@ class SwapTxnHistory {
       'amount_to': details['amountExpectedTo'] ?? details['amountTo'],
       'network_fee': _extractFee(details['networkFee'] ?? details['apiExtraFee'], details),
       'platform_fee': _extractFee(details['platformFee'] ?? details['changellyFee'], details),
+      'partner': details['partner'],
       'raw_response': _extractRawResponse(details),
       'created_at': createdAt,
       'updated_at': now,

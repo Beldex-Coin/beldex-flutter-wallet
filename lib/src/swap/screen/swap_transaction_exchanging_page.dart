@@ -165,9 +165,6 @@ class _SwapTransactionExchangingHomeState extends State<SwapTransactionExchangin
           break;
         }
       case "refunded" :
-        {
-          break;
-        }
       case "failed" :
       case "overdue" :
       case "expired" :

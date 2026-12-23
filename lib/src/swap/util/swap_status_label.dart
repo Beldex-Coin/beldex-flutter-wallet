@@ -20,6 +20,8 @@ String swapStatusLabel(BuildContext context, String status) {
       return t.sending;
     case 'finished':
       return t.swap_completed;
+    case 'verifying':
+      return t.swap_status_verifying;
     case 'refunded':
       return t.swap_status_refunded;
     case 'overdue':

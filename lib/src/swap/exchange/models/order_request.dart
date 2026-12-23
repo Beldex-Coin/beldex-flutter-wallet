@@ -13,6 +13,11 @@ class OrderRequest {
     this.networkFee,
     this.rateMode = 'FLOATING',
     this.markup,
+    this.partner,
+    this.fixed,
+    this.direction,
+    this.rateId,
+    this.quick = false,
   });
 
   final String fromCurrency;
@@ -28,4 +33,9 @@ class OrderRequest {
   final String? networkFee;
   final String rateMode;
   final String? markup;
+  final String? partner;
+  final bool? fixed;
+  final String? direction;
+  final String? rateId;
+  final bool quick;
 }

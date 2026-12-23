@@ -524,6 +524,7 @@ class _SwapExchangeTransactionHistoryHomeState extends State<SwapExchangeTransac
                                             break;
                                           }
                                         case "confirming" :
+                                        case "verifying" :
                                         case "exchanging" :
                                         case "sending" :
                                           {
@@ -541,9 +542,6 @@ class _SwapExchangeTransactionHistoryHomeState extends State<SwapExchangeTransac
                                             break;
                                           }
                                         case "refunded" :
-                                          {
-                                            break;
-                                          }
                                         case "failed" :
                                         case "overdue" :
                                         case "expired" :

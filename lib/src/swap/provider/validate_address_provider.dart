@@ -41,6 +41,8 @@ class ValidateAddressProvider with ChangeNotifier {
       print('validate address api SocketException: Failed to connect: $e');
     } catch (e) {
       print('validate address api Unexpected error: $e');
+      data = null;
+      setSuccessState(false);
     } finally {
       loading = false;
       if(!_disposed) notifyListeners();
@@ -131,6 +133,8 @@ class RefundValidateAddressProvider with ChangeNotifier {
       print('refund validate address SocketException: $e');
     } catch (e) {
       print('refund validate address error: $e');
+      data = null;
+      setSuccessState(false);
     } finally {
       loading = false;
       if(!_disposed) notifyListeners();

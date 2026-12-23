@@ -8,6 +8,10 @@ import 'package:beldex_wallet/src/swap/provider/valdiate_extra_id_field_provider
 import 'package:beldex_wallet/src/swap/provider/validate_address_provider.dart';
 import 'package:beldex_wallet/src/swap/screen/swap_completed_page.dart';
 import 'package:beldex_wallet/src/swap/screen/swap_exchange_page.dart';
+import 'package:beldex_wallet/src/swap/screen/swapspace_exchange_page.dart';
+import 'package:beldex_wallet/src/swap/screen/swapspace_offers_page.dart';
+import 'package:beldex_wallet/src/swap/exchange/models/exchange_offer.dart';
+import 'package:beldex_wallet/src/swap/exchange/swap_exchange_config.dart';
 import 'package:beldex_wallet/src/swap/screen/swap_exchange_transaction_history_page.dart';
 import 'package:beldex_wallet/src/swap/screen/swap_exchanging_page.dart';
 import 'package:beldex_wallet/src/swap/screen/swap_payment_details_page.dart';
@@ -678,8 +682,18 @@ class Router {
               ChangeNotifierProvider<GetPairsParamsProvider>(create: (_) => GetPairsParamsProvider()),
               ChangeNotifierProvider<GetExchangeAmountProvider>(create: (_) => GetExchangeAmountProvider())
             ],
-            child: SwapExchangePage(walletAddress: settings.arguments as String),
+            child: SwapExchangeConfig.swapspaceEnabled &&
+                    !SwapExchangeConfig.changellyEnabled &&
+                    !SwapExchangeConfig.quickexEnabled
+                ? SwapSpaceExchangePage(walletAddress: settings.arguments as String)
+                : SwapExchangePage(walletAddress: settings.arguments as String),
           );
+        });
+      case Routes.swapOffers:
+        // Typed, because the page returns the chosen offer.
+        return MaterialPageRoute<ExchangeOffer>(builder: (context) {
+          return SwapSpaceOffersPage(
+              arguments: settings.arguments as SwapSpaceOffersArguments);
         });
       case Routes.swapWalletAddress:
         return MaterialPageRoute<void>(builder: (context) {

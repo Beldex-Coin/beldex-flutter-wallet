@@ -16,6 +16,7 @@ class CoinInfo {
     this.contractAddress,
     this.blockchain,
     this.transactionUrl,
+    this.popular = false,
   });
 
   final String name;
@@ -34,6 +35,7 @@ class CoinInfo {
   final String? contractAddress;
   final String? blockchain;
   final String? transactionUrl;
+  final bool popular;
 
   String get displayName => network.isNotEmpty ? '$fullName ($network)' : fullName;
   String? get image => logoUrl;

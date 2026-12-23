@@ -1,6 +1,8 @@
 import 'dart:io';
 
 import 'package:beldex_wallet/src/swap/database/swap_database_manager.dart';
+import 'package:beldex_wallet/src/swap/exchange/exchange_factory.dart';
+import 'package:beldex_wallet/src/swap/exchange/exchange_provider.dart';
 import 'package:beldex_wallet/src/swap/exchange/models/order_info.dart';
 import 'package:beldex_wallet/src/swap/model/get_transactions_model.dart';
 import 'package:flutter/cupertino.dart';
@@ -25,6 +27,21 @@ class GetTransactionsProvider with ChangeNotifier {
     _error = null;
     final exchange = exchangeName ?? 'changelly';
     try {
+      if (exchange == 'swapspace') {
+        final orderId = params['id'];
+        if (orderId != null) {
+          final order = await ExchangeFactory.getService(ExchangeProviderType.swapspace)
+              .getOrderInfo(orderId, null);
+          if (order is OrderInfoExtended) {
+            data = GetTransactionsModel(
+              result: [mapOrderToTransaction(order)],
+              payTill: order.payTill,
+              orderInfo: order
+            );
+          }
+        }
+        return;
+      }
       if (exchange == 'quickex') {
         final orderId = params['id'];
         if (orderId != null) {
@@ -80,7 +97,7 @@ class GetTransactionsProvider with ChangeNotifier {
     return GetTransactionResult(
       id: order.orderId,
       status: order.status,
-      type: 'float',
+      type: order.type,
       currencyFrom: order.currencyFrom,
       currencyTo: order.currencyTo,
       payinAddress: order.payinAddress,

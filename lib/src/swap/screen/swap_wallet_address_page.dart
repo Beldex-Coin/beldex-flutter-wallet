@@ -1,3 +1,4 @@
+import 'package:beldex_wallet/src/swap/exchange/swapspace/swapspace_exchange_service.dart';
 import 'dart:async';
 
 import 'package:beldex_wallet/l10n.dart';
@@ -114,7 +115,37 @@ class _SwapWalletAddressState extends State<SwapWalletAddressHome> {
 
   bool get _isQuickex => _exchangeName == 'quickex';
 
-  bool get _showRefundAddress => _isQuickex;
+  bool get _isSwapspace => _exchangeName == 'swapspace';
+
+  bool get _showRefundAddress => _isQuickex || _isSwapspace;
+
+  /// Some SwapSpace partners will not take an order without a refund address.
+  bool _refundRequired = false;
+
+  bool get _refundValid {
+    if (!_showRefundAddress) return true;
+    if (_refundWalletAddressController.text.isEmpty) return !_refundRequired;
+    return _refundValidateAddressProvider?.successState ?? true;
+  }
+
+  /// The partner behind the latest quote. With Quick exchange it can differ
+  /// from the one first picked.
+  String? _quotedPartner;
+
+  Future<void> _loadRefundRequirement() async {
+    final service = ExchangeManager.selectedService;
+    final partner = _quotedPartner ?? _exchangeData.partner;
+    if (service is! SwapspaceExchangeService || partner == null) return;
+    try {
+      final details = await service.getPartner(partner);
+      final required =
+          details?.requiresRefund(fixed: _exchangeData.fixed ?? false) ?? false;
+      if (mounted) setState(() => _refundRequired = required);
+    } catch (error) {
+      // The exchange still rejects the order if the address is missing.
+      print('refund requirement lookup failed: $error');
+    }
+  }
 
   final _focusWalletAddress = FocusNode();
   final _focusDestinationTag = FocusNode();
@@ -127,6 +158,7 @@ class _SwapWalletAddressState extends State<SwapWalletAddressHome> {
     from = _exchangeData.from ?? '';
     to = _exchangeData.to ?? '';
     getExchangeAmountApiClient = GetExchangeAmountApiClient();
+    _loadRefundRequirement();
     // Create a stream controller and exchange amount to the stream.
     _getExchangeAmountStreamController = StreamController<ExchangeRate>();
     Future.delayed(Duration(seconds: 2), () {
@@ -151,13 +183,28 @@ class _SwapWalletAddressState extends State<SwapWalletAddressHome> {
   void callGetExchangeAmountApi(
       GetExchangeAmountApiClient getExchangeAmountApiClient, String? amountFrom) {
     getExchangeAmountApiClient.getExchangeAmountData(context,
-        {'from': _exchangeData.from ?? '', 'fromNetwork': _exchangeData.fromProtocol ?? '', "to": _exchangeData.to ?? '', 'toNetwork': _exchangeData.toProtocol ?? '', "amountFrom": amountFrom ?? ''}).then((value) {
-      _getExchangeAmountStreamController.sink.add(value!);
+        {'from': _exchangeData.from ?? '', 'fromNetwork': _exchangeData.fromProtocol ?? '', "to": _exchangeData.to ?? '', 'toNetwork': _exchangeData.toProtocol ?? '', "amountFrom": amountFrom ?? '',
+          if (_exchangeData.partner != null) 'partner': _exchangeData.partner!,
+          if (_exchangeData.fixed != null) 'fixed': '${_exchangeData.fixed}',
+          'quick': '${_exchangeData.quick}'}).then((value) {
+      final quoted = value?.partner;
+      if (mounted && quoted != null && quoted != (_quotedPartner ?? _exchangeData.partner)) {
+        _quotedPartner = quoted;
+        _loadRefundRequirement();
+      }
+      if (value != null && !_getExchangeAmountStreamController.isClosed) {
+        _getExchangeAmountStreamController.sink.add(value);
+      }
+    }).catchError((Object error) {
+      print('get exchange amount api error: $error');
+      if (!_getExchangeAmountStreamController.isClosed) {
+        _getExchangeAmountStreamController.addError(error);
+      }
     });
   }
 
   bool isNextButtonEnabled(String minimumAmount, String maximumAmount, BuildContext context, NetworkProvider networkProvider){
-    final refundValid = !_showRefundAddress || _refundWalletAddressController.text.isEmpty || (_refundValidateAddressProvider?.successState ?? true);
+    final refundValid = _refundValid;
     if(validateExtraIdFieldProvider.showMemo){
       if(_destinationTagController.text.isEmpty){
         return false;
@@ -518,6 +565,16 @@ class _SwapWalletAddressState extends State<SwapWalletAddressHome> {
                   color: settingsStore.isDarkTheme
                       ? Color(0xffFFFFFF)
                       : Color(0xff060606)),
+            ),
+          ),
+        ),
+        Visibility(
+          visible: _showRefundAddress && _refundRequired,
+          child: Padding(
+            padding: const EdgeInsetsDirectional.only(start: 10, bottom: 8),
+            child: Text(
+              tr(context).swap_refund_required(_quotedPartner ?? _exchangeData.partner ?? ''),
+              style: TextStyle(fontSize: 12, color: Color(0xff77778B)),
             ),
           ),
         ),
@@ -1188,7 +1245,7 @@ class _SwapWalletAddressState extends State<SwapWalletAddressHome> {
                       TextSpan(
                         text: tr(context).swap_terms_of_use,
                         recognizer: TapGestureRecognizer()..onTap =() async {
-                          await openUrl(methodChannelPlatform: methodChannelPlatform, url: termsOfUseUrl(_isQuickex));
+                          await openUrl(methodChannelPlatform: methodChannelPlatform, url: termsOfUseUrl(_isQuickex, isSwapspace: _isSwapspace));
                         },
                         style: TextStyle(
                             decoration: TextDecoration.underline,
@@ -1210,7 +1267,7 @@ class _SwapWalletAddressState extends State<SwapWalletAddressHome> {
                       TextSpan(
                         text: tr(context).swap_privacy_policy,
                         recognizer: TapGestureRecognizer()..onTap =() async {
-                          await openUrl(methodChannelPlatform: methodChannelPlatform, url: privacyPolicyUrl(_isQuickex));
+                          await openUrl(methodChannelPlatform: methodChannelPlatform, url: privacyPolicyUrl(_isQuickex, isSwapspace: _isSwapspace));
                         },
                         style: TextStyle(
                             decoration: TextDecoration.underline,
@@ -1235,7 +1292,7 @@ class _SwapWalletAddressState extends State<SwapWalletAddressHome> {
                   alignment: Alignment.center,
                   child: ElevatedButton(
                     onPressed: () {
-                      final refundValid = !_showRefundAddress || _refundWalletAddressController.text.isEmpty || (_refundValidateAddressProvider?.successState ?? true);
+                      final refundValid = _refundValid;
                       if(validateExtraIdFieldProvider.showMemo){
                         if(_destinationTagController.text.isEmpty){
                           validateExtraIdFieldProvider.setShowErrorBorder(true);
@@ -1244,14 +1301,14 @@ class _SwapWalletAddressState extends State<SwapWalletAddressHome> {
                           if (acceptTermsAndConditions && !validateAddressProvider.loading && _recipientAddressController.text.isNotEmpty && validateAddressProvider.successState && refundValid && (minimumAmount.trim().isEmpty && maximumAmount.trim().isEmpty) && networkProvider.isConnected) {
                             //Navigate to Payment Screen
                             Navigator.of(context, rootNavigator: true).pushNamedAndRemoveUntil(
-                                Routes.swapPayment, (route) => route.isFirst, arguments: ExchangeDataWithRecipientAddress(_exchangeData.from, _exchangeData.to, _exchangeData.amountFrom, _destinationTagController.text, _recipientAddressController.text, _exchangeData.fromBlockChain, _exchangeData.toBlockChain, fromProtocol: _exchangeData.fromProtocol, toProtocol: _exchangeData.toProtocol, refundAddress: _showRefundAddress ? _refundWalletAddressController.text : '', exchangeName: _exchangeData.exchangeName));
+                                Routes.swapPayment, (route) => route.isFirst, arguments: ExchangeDataWithRecipientAddress(_exchangeData.from, _exchangeData.to, _exchangeData.amountFrom, _destinationTagController.text, _recipientAddressController.text, _exchangeData.fromBlockChain, _exchangeData.toBlockChain, fromProtocol: _exchangeData.fromProtocol, toProtocol: _exchangeData.toProtocol, refundAddress: _showRefundAddress ? _refundWalletAddressController.text : '', exchangeName: _exchangeData.exchangeName, partner: _exchangeData.partner, fixed: _exchangeData.fixed, direction: _exchangeData.direction, rateId: _exchangeData.rateId, quick: _exchangeData.quick));
                           }
                         }
                       }else{
                         if(acceptTermsAndConditions && !validateAddressProvider.loading && _recipientAddressController.text.isNotEmpty && validateAddressProvider.successState && refundValid && (minimumAmount.trim().isEmpty && maximumAmount.trim().isEmpty) && networkProvider.isConnected){
                           //Navigate to Payment Screen
                           Navigator.of(context, rootNavigator: true).pushNamedAndRemoveUntil(
-                            Routes.swapPayment, (route) => route.isFirst, arguments: ExchangeDataWithRecipientAddress(_exchangeData.from, _exchangeData.to, _exchangeData.amountFrom, "", _recipientAddressController.text, _exchangeData.fromBlockChain, _exchangeData.toBlockChain, fromProtocol: _exchangeData.fromProtocol, toProtocol: _exchangeData.toProtocol, refundAddress: _showRefundAddress ? _refundWalletAddressController.text : '', exchangeName: _exchangeData.exchangeName));
+                            Routes.swapPayment, (route) => route.isFirst, arguments: ExchangeDataWithRecipientAddress(_exchangeData.from, _exchangeData.to, _exchangeData.amountFrom, "", _recipientAddressController.text, _exchangeData.fromBlockChain, _exchangeData.toBlockChain, fromProtocol: _exchangeData.fromProtocol, toProtocol: _exchangeData.toProtocol, refundAddress: _showRefundAddress ? _refundWalletAddressController.text : '', exchangeName: _exchangeData.exchangeName, partner: _exchangeData.partner, fixed: _exchangeData.fixed, direction: _exchangeData.direction, rateId: _exchangeData.rateId, quick: _exchangeData.quick));
                         }
                       }
                     },

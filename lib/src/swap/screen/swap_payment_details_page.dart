@@ -107,7 +107,8 @@ class _SwapPaymentDetailsHomeState extends State<SwapPaymentDetailsHome> {
   void startAndStopPendingTransactionTimer(SwapTransactionHistoryModel createdTransactionDetails) {
     pendingTransactionTimer?.cancel();
     final start = DateTime.fromMillisecondsSinceEpoch(createdTransactionDetails.createdAt);
-    final newTime = start.add(Duration(hours: 3));
+    final newTime = swapExpiry(createdTransactionDetails) ??
+        start.add(Duration(hours: 3));
     final countDownDate = newTime.millisecondsSinceEpoch;
 
     pendingTransactionTimer = Timer.periodic(Duration(seconds: 1), (Timer t) {
@@ -233,6 +234,7 @@ class _SwapPaymentDetailsHomeState extends State<SwapPaymentDetailsHome> {
         break;
       }
       case "confirming" :
+      case "verifying" :
       case "exchanging" :
       case "sending" :{
         //Exchanging Screen
@@ -258,9 +260,7 @@ class _SwapPaymentDetailsHomeState extends State<SwapPaymentDetailsHome> {
         });
         break;
       }
-      case "refunded" : {
-        break;
-      }
+      case "refunded" :
       case "failed" :
       case "overdue" :
       case "expired" : {
