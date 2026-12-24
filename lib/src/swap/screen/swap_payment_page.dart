@@ -824,6 +824,14 @@ class _SwapPaymentHomeState extends State<SwapPaymentHome> {
         if(value?.orderInfo != null) {
           final exchangeName = _exchangeDataWithRecipientAddress.exchangeName ??
               ExchangeManager.selectedType?.name ?? 'changelly';
+          // Some exchanges answer without the refund address, so keep the one
+          // the user entered. Nothing is stored when both are empty.
+          final answered = value!.orderInfo!.refundAddress?.trim() ?? '';
+          final entered =
+              _exchangeDataWithRecipientAddress.refundAddress?.trim() ?? '';
+          final refundAddress = answered.isNotEmpty
+              ? answered
+              : (entered.isNotEmpty ? entered : null);
           final details = <String, dynamic>{
             ...value!.orderInfo!.toJson(),
             'blockchainFrom': _exchangeDataWithRecipientAddress.fromBlockChain,
@@ -831,6 +839,7 @@ class _SwapPaymentHomeState extends State<SwapPaymentHome> {
             'networkFrom': _exchangeDataWithRecipientAddress.fromProtocol,
             'networkTo': _exchangeDataWithRecipientAddress.toProtocol,
             'partner': _exchangeDataWithRecipientAddress.partner,
+            'refundAddress': refundAddress,
           };
           SwapTxnHistory.instance.updateTransactionDetails(
             value.orderInfo!.orderId,
@@ -857,7 +866,7 @@ class _SwapPaymentHomeState extends State<SwapPaymentHome> {
               payinAddressMemo: value.orderInfo!.payinExtraId,
               payoutAddress: value.orderInfo!.payoutAddress,
               payoutAddressMemo: value.orderInfo!.payoutExtraId,
-              refundAddress: value.orderInfo!.refundAddress,
+              refundAddress: refundAddress,
               refundStatus : 'not_returned',
               refundAddressMemo: value.orderInfo!.refundExtraId,
               amountFrom: value.orderInfo!.amountExpectedFrom,

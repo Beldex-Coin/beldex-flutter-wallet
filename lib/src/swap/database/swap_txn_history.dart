@@ -119,6 +119,10 @@ class SwapTxnHistory {
       return null;
     }
 
+    // An empty value must stay null, or a later status update would replace
+    // the stored refund address with nothing.
+    dynamic emptyAsNull(dynamic val) => val == '' ? null : val;
+
     return {
       'uuid': _randomUuid(),
       'wallet_address': address,
@@ -139,10 +143,10 @@ class SwapTxnHistory {
       'payout_address': extractAddr(details['payoutAddress'] ?? details['destinationAddress']),
       'payout_address_memo': extractMemo(
         details['payoutExtraId'] ?? details['destinationAddressMemo']),
-      'refund_address': extractAddr(details['refundAddress']),
+      'refund_address': emptyAsNull(extractAddr(details['refundAddress'])),
       'refund_status': details['refundStatus'] ?? 'not_returned',
-      'refund_address_memo': extractMemo(
-        details['refundExtraId'] ?? details['refundAddressMemo']),
+      'refund_address_memo': emptyAsNull(extractMemo(
+        details['refundExtraId'] ?? details['refundAddressMemo'])),
       'amount_from': details['amountExpectedFrom'] ?? details['amountFrom'],
       'amount_to': details['amountExpectedTo'] ?? details['amountTo'],
       'network_fee': _extractFee(details['networkFee'] ?? details['apiExtraFee'], details),
