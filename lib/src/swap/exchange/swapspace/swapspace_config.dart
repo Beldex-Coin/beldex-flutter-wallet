@@ -1,35 +1,33 @@
-/// Where SwapSpace requests go.
+/// Where SwapSpace requests go. Set `SWAPSPACE_BASE_URL` in `.env`, either to
+/// SwapSpace's API or to a proxy (`tool/swapspace-proxy`).
 ///
-/// Recommended: run the proxy in `tool/swapspace-proxy` and build with
-/// `--dart-define=SWAPSPACE_BASE_URL=https://your-host/api/v2`. The proxy adds
-/// the API key and the user's IP address, so the app needs neither.
-///
-/// Without a proxy the app calls SwapSpace directly with its API key. Creating
-/// an exchange then also needs `--dart-define=SWAPSPACE_USER_IP=<ip>`, which is
-/// only meant for testing.
+/// A proxy adds the API key and the user's IP address, so the app needs neither.
+/// Calling SwapSpace directly, the app sends its API key and looks up the
+/// user's public IP at [ipLookupUrl] when creating an exchange.
 class SwapspaceConfig {
   const SwapspaceConfig({
-    this.baseUrl = directBaseUrl,
+    this.baseUrl = '',
     this.apiKey = '',
-    this.userIp = '',
   });
 
   factory SwapspaceConfig.fromEnvironment({String apiKey = ''}) {
     const baseUrl = String.fromEnvironment('SWAPSPACE_BASE_URL');
-    const userIp = String.fromEnvironment('SWAPSPACE_USER_IP');
     return SwapspaceConfig(
-      baseUrl: baseUrl.isEmpty ? directBaseUrl : baseUrl,
+      baseUrl: baseUrl,
       apiKey: apiKey,
-      userIp: userIp,
     );
   }
 
-  static const directBaseUrl = 'https://api.swapspace.co/api/v2';
-  static const mediaBaseUrl = 'https://storage.swapspace.co';
+  static const ipLookupUrl = String.fromEnvironment('IP_LOOKUP_URL');
+  static const mediaBaseUrl = String.fromEnvironment('SWAPSPACE_MEDIA_URL');
 
   final String baseUrl;
   final String apiKey;
-  final String userIp;
 
-  bool get usesProxy => baseUrl != directBaseUrl;
+  /// Any address outside SwapSpace's own domain is treated as a proxy, which
+  /// never receives the API key.
+  bool get usesProxy {
+    final host = Uri.tryParse(baseUrl)?.host ?? '';
+    return host != 'swapspace.co' && !host.endsWith('.swapspace.co');
+  }
 }

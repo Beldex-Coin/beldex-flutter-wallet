@@ -26,6 +26,7 @@ class SwapspaceExchangeService extends BaseExchangeService {
   final SwapspaceConfig config;
 
   static const _timeout = Duration(seconds: 20);
+  static const _ipTimeout = Duration(seconds: 10);
   static const _listTtl = Duration(minutes: 10);
 
   /// Shorter than the two minutes a rate id stays valid.
@@ -52,10 +53,15 @@ class SwapspaceExchangeService extends BaseExchangeService {
       'Accept': 'application/json',
       'Content-Type': 'application/json',
     };
+    if (config.baseUrl.isEmpty) {
+      throw SwapspaceException(
+        'SwapSpace is not configured: set SWAPSPACE_BASE_URL.',
+      );
+    }
     if (config.usesProxy) return headers;
     if (config.apiKey.isEmpty) {
       throw SwapspaceException(
-        'SwapSpace is not configured: set SWAPSPACE_BASE_URL or an API key.',
+        'SwapSpace is not configured: set SWAPSPACE_API_KEY.',
       );
     }
     headers['Authorization'] = config.apiKey;
@@ -419,11 +425,8 @@ class SwapspaceExchangeService extends BaseExchangeService {
     if (partner == null || fixed == null) {
       throw SwapspaceException('Choose an offer first.');
     }
-    if (!config.usesProxy && config.userIp.isEmpty) {
-      throw SwapspaceException(
-        'SwapSpace needs the user IP address. Set up the SwapSpace proxy.',
-      );
-    }
+    // Looked up before quoting, so the rate id is as fresh as possible.
+    final userIp = config.usesProxy ? null : await _userIp();
     final offers = request.quick
         ? await getBestQuotes(
             fromCurrency: request.fromCurrency,
@@ -461,7 +464,7 @@ class SwapspaceExchangeService extends BaseExchangeService {
       'refund': request.refundAddress?.trim() ?? '',
       'refundExtraId': request.refundAddressMemo ?? '',
       // The proxy fills this in from the request it receives.
-      if (!config.usesProxy) 'userIp': config.userIp,
+      if (userIp != null) 'userIp': userIp,
       'userAgent': 'BeldexWallet (${Platform.operatingSystem})',
       'userTimezone': _timezone(),
       'userAcceptLanguage': _acceptLanguage(),
@@ -481,6 +484,27 @@ class SwapspaceExchangeService extends BaseExchangeService {
       throw SwapspaceException('SwapSpace returned an unexpected answer.');
     }
     return mapOrder(Map<String, dynamic>.from(response));
+  }
+
+  /// The user's public IP address, which SwapSpace requires for an exchange.
+  /// Asked for every time because it changes with the network. No SwapSpace
+  /// headers are sent to the lookup service.
+  Future<String> _userIp() async {
+    try {
+      final response = await _client
+          .get(Uri.parse(SwapspaceConfig.ipLookupUrl))
+          .timeout(_ipTimeout);
+      final ip = response.body.trim();
+      if (response.statusCode == 200 && InternetAddress.tryParse(ip) != null) {
+        return ip;
+      }
+      print('IP lookup failed (${response.statusCode})');
+    } catch (error) {
+      print('IP lookup failed: $error');
+    }
+    throw SwapspaceException(
+      'Could not find your IP address. Check your connection and try again.',
+    );
   }
 
   static String _timezone() {

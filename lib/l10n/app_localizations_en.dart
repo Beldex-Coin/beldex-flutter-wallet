@@ -737,7 +737,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sent => 'Sent';
 
   @override
-  String get service_fee => 'Service Fee 0.25%';
+  String get service_fee => 'Service Fee';
 
   @override
   String get settings_allow_biometric_authentication => 'Allow biometric authentication';
@@ -891,7 +891,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get swap_send_funds_to_address_below => 'Send funds to the address below';
 
   @override
-  String get swap_service_fee => 'Service fee 0.25%';
+  String get swap_service_fee => 'Service fee';
 
   @override
   String get swap_start_over => 'Start Over';
@@ -1542,7 +1542,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get swap_use_new_offer => 'Use new offer';
 
   @override
-  String get swap_no_offers => 'No offers are available for this pair right now.';
+  String get swap_no_offers => 'No offers for this pair and amount.';
 
   @override
   String get swap_fixed_rate => 'Fixed Exchange Rate';

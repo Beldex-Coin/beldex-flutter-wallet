@@ -1522,7 +1522,7 @@ abstract class AppLocalizations {
   /// No description provided for @service_fee.
   ///
   /// In en, this message translates to:
-  /// **'Service Fee 0.25%'**
+  /// **'Service Fee'**
   String get service_fee;
 
   /// No description provided for @settings_allow_biometric_authentication.
@@ -1822,7 +1822,7 @@ abstract class AppLocalizations {
   /// No description provided for @swap_service_fee.
   ///
   /// In en, this message translates to:
-  /// **'Service fee 0.25%'**
+  /// **'Service fee'**
   String get swap_service_fee;
 
   /// No description provided for @swap_start_over.
@@ -3016,7 +3016,7 @@ abstract class AppLocalizations {
   /// No description provided for @swap_no_offers.
   ///
   /// In en, this message translates to:
-  /// **'No offers are available for this pair right now.'**
+  /// **'No offers for this pair and amount.'**
   String get swap_no_offers;
 
   /// No description provided for @swap_fixed_rate.

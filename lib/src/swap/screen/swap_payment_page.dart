@@ -20,6 +20,7 @@ import 'package:fluttertoast/fluttertoast.dart';
 import '../../../routes.dart';
 import '../../util/network_provider.dart';
 import '../../widgets/no_internet.dart';
+import '../dialog/show_offer_changed_dialog.dart';
 import '../dialog/show_swap_initiating_transaction_dialog.dart';
 import '../util/circular_progress_bar.dart';
 import '../util/data_class.dart';
@@ -778,28 +779,15 @@ class _SwapPaymentHomeState extends State<SwapPaymentHome> {
 
     Navigator.of(context).pop(); // the "initiating" dialog
     final next = same ?? bestOffer(offers, fixed: fixed) ?? bestOffer(offers);
-    final accepted = await showDialog<bool>(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: Text(tr(context).swap_offer_changed),
-        content: Text(next == null
-            ? tr(context).swap_no_offers
-            : tr(context).swap_offer_changed_body(
-                next.partner,
-                '${toStringAsFixed('${next.toAmount}')} ${to.toUpperCase()}',
-              )),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(false),
-            child: Text(tr(context).cancel),
-          ),
-          if (next != null)
-            TextButton(
-              onPressed: () => Navigator.of(dialogContext).pop(true),
-              child: Text(tr(context).swap_use_new_offer),
+    final accepted = await showOfferChangedDialog(
+      context,
+      body: next == null
+          ? tr(context).swap_no_offers
+          : tr(context).swap_offer_changed_body(
+              next.partner,
+              '${toStringAsFixed('${next.toAmount}')} ${to.toUpperCase()}',
             ),
-        ],
-      ),
+      canAccept: next != null,
     );
     if (accepted == true && next != null && mounted) {
       // The new partner may insist on a refund address that was not entered.

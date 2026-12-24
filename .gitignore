@@ -106,3 +106,4 @@ android/app/.externalNativeBuild/
 **/ios/Flutter/ephemeral/
 # Widget Preview related
 .widget_preview/
+.env

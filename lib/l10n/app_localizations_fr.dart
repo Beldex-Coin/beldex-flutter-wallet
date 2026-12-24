@@ -737,7 +737,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get sent => 'expédié';
 
   @override
-  String get service_fee => 'Frais de service 0,25 %';
+  String get service_fee => 'Frais de service';
 
   @override
   String get settings_allow_biometric_authentication => 'Authentification biométrique';
@@ -891,7 +891,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get swap_send_funds_to_address_below => 'Envoyez les fonds à l\'adresse ci-dessous';
 
   @override
-  String get swap_service_fee => 'Frais de service 0,25 %';
+  String get swap_service_fee => 'Frais de service';
 
   @override
   String get swap_start_over => 'Recommencer';
@@ -1521,4 +1521,253 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get seed_language_spanish => 'Spanish';
+
+  @override
+  String get swap_status_verifying => 'Verifying';
+
+  @override
+  String swap_refund_required(String partner) {
+    return '$partner needs a refund address for this exchange.';
+  }
+
+  @override
+  String get swap_offer_changed => 'The offer has changed';
+
+  @override
+  String swap_offer_changed_body(String partner, String amount) {
+    return 'The best offer is now $partner: about $amount. Use it, then confirm again?';
+  }
+
+  @override
+  String get swap_use_new_offer => 'Use new offer';
+
+  @override
+  String get swap_no_offers => 'No offers for this pair and amount.';
+
+  @override
+  String get swap_fixed_rate => 'Fixed Exchange Rate';
+
+  @override
+  String get swap_fixed_rate_description => 'The fixed rate is locked for a short time, so you receive the amount shown.';
+
+  @override
+  String get swap_view_offers => 'View offers';
+
+  @override
+  String get swap_quick_exchange => 'Quick exchange';
+
+  @override
+  String get swap_view_offers_caption => 'View offers compares live rates from every partner exchange. Quick exchange picks the best offer for you.';
+
+  @override
+  String get swap_rates_by => 'Rates by SwapSpace';
+
+  @override
+  String get swap_about_rates => 'SwapSpace collects offers from partner exchanges. The exchange you choose carries out your swap under its own terms and may ask for identity checks.';
+
+  @override
+  String get swap_choose_offer => 'Choose an offer';
+
+  @override
+  String swap_refresh_in(String seconds) {
+    return 'Refresh in $seconds s';
+  }
+
+  @override
+  String swap_refresh_seconds(String seconds) {
+    return '$seconds s';
+  }
+
+  @override
+  String get swap_you_get_best => 'You get (best)';
+
+  @override
+  String get swap_all => 'All';
+
+  @override
+  String get swap_float => 'Float';
+
+  @override
+  String get swap_fixed => 'Fixed';
+
+  @override
+  String swap_offer_count(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count offers',
+      one: '1 offer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get swap_best_rate_first => 'Best rate first';
+
+  @override
+  String swap_float_offer_count(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count floating rate offers',
+      one: '1 floating rate offer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String swap_fixed_offer_count(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fixed rate offers',
+      one: '1 fixed rate offer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get swap_you_get_best_fixed => 'You get (best fixed)';
+
+  @override
+  String get swap_float_rate_note => 'Floating rate: the final amount can change with the market until the swap completes.';
+
+  @override
+  String get swap_fixed_rate_note => 'Fixed rate: you receive the exact amount shown once you continue.';
+
+  @override
+  String get swap_top_rate => 'Top rate';
+
+  @override
+  String get swap_fastest => 'Fastest';
+
+  @override
+  String swap_eta(String duration) {
+    return 'ETA $duration min';
+  }
+
+  @override
+  String swap_kyc(String level) {
+    return 'KYC $level';
+  }
+
+  @override
+  String swap_min_amount_offer(String amount) {
+    return 'Min $amount';
+  }
+
+  @override
+  String swap_max_amount_offer(String amount) {
+    return 'Max $amount';
+  }
+
+  @override
+  String get swap_amount_below_limit => 'Your amount is below this limit';
+
+  @override
+  String get swap_amount_above_limit => 'Your amount is above this limit';
+
+  @override
+  String get swap_quick_subtitle => 'We picked the best available offer for your pair.';
+
+  @override
+  String get swap_rate_type => 'Rate type';
+
+  @override
+  String get swap_estimated_time_label => 'Estimated time';
+
+  @override
+  String swap_minutes(String duration) {
+    return '$duration min';
+  }
+
+  @override
+  String get swap_fees => 'Fees';
+
+  @override
+  String get swap_fees_included => 'All fees included';
+
+  @override
+  String get swap_rate_refresh => 'Rate refresh';
+
+  @override
+  String get swap_continue => 'Continue';
+
+  @override
+  String get swap_see_all_offers => 'See all offers';
+
+  @override
+  String swap_next_add_address(String currency) {
+    return 'Next, add your $currency wallet address.';
+  }
+
+  @override
+  String get swap_select_coin_send => 'Select coin to send';
+
+  @override
+  String get swap_select_coin_get => 'Select coin to get';
+
+  @override
+  String get swap_search_coin => 'Search token name or address';
+
+  @override
+  String get swap_network => 'Network';
+
+  @override
+  String get swap_more => 'More';
+
+  @override
+  String get swap_category => 'Category';
+
+  @override
+  String get swap_rwa => 'RWA';
+
+  @override
+  String get swap_private => 'Private';
+
+  @override
+  String get swap_hot => 'Hot';
+
+  @override
+  String get swap_most_popular => 'Most popular';
+
+  @override
+  String get swap_all_coins => 'All coins';
+
+  @override
+  String get swap_search_results => 'Search results';
+
+  @override
+  String swap_found_count(int count) {
+    return '$count found';
+  }
+
+  @override
+  String swap_coins_on(String network) {
+    return 'Coins on $network';
+  }
+
+  @override
+  String get swap_select_network => 'Select network';
+
+  @override
+  String get swap_search_network => 'Search a network';
+
+  @override
+  String get swap_back_to_coins => 'Back to coins';
+
+  @override
+  String get swap_no_coins_found => 'No coins found';
+
+  @override
+  String get swap_no_coins_hint => 'Check the spelling, switch the network to All, or paste the token address.';
+
+  @override
+  String get swap_clear_search => 'Clear search';
+
+  @override
+  String get swap_no_networks_found => 'No networks found';
+
+  @override
+  String get swap_no_networks_hint => 'Check the spelling, or try the network\'s short code, such as BDX.';
 }
