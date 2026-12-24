@@ -852,7 +852,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get swap_failed => 'فشل';
 
   @override
-  String get swap_funds_not_received => 'لم يتم استلام الأموال خلال 3\nساعات. يرجى التحقق من الأسعار وإنشاء\nمعاملة جديدة';
+  String get swap_funds_not_received => 'لم يتم استلام الأموال في الوقت المحدد. يرجى التحقق من الأسعار وإنشاء معاملة جديدة';
 
   @override
   String get swap_i_agree_with => 'أوافق على';
@@ -885,7 +885,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get swap_received_time => 'وقت الاستلام';
 
   @override
-  String get swap_send_funds_notice => 'لديك 3 ساعات لإرسال الأموال\nوإلا سيتم إلغاء المعاملة تلقائيًا.\nسيتم بدء عملية التبادل بمجرد\nاستلام الأموال.';
+  String get swap_send_funds_notice => 'أرسل الأموال قبل انتهاء الوقت المتبقي، وإلا سيتم إلغاء المعاملة تلقائيًا.\nستبدأ عملية التبادل بمجرد استلام الأموال.';
 
   @override
   String get swap_send_funds_to_address_below => 'أرسل الأموال إلى العنوان أدناه';

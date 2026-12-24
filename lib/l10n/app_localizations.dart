@@ -1744,7 +1744,7 @@ abstract class AppLocalizations {
   /// No description provided for @swap_funds_not_received.
   ///
   /// In en, this message translates to:
-  /// **'The funds were not received within 3 hours. Please check the rates and create a new transaction'**
+  /// **'The funds were not received in time. Please check the rates and create a new transaction'**
   String get swap_funds_not_received;
 
   /// No description provided for @swap_i_agree_with.
@@ -1810,7 +1810,7 @@ abstract class AppLocalizations {
   /// No description provided for @swap_send_funds_notice.
   ///
   /// In en, this message translates to:
-  /// **'You Have 3 Hours to send funds otherwise the transaction will be cancelled automatically.\n\nThe exchange will be initiated once the funds are received.'**
+  /// **'Send the funds before the time remaining runs out, otherwise the transaction will be cancelled automatically.\n\nThe exchange will be initiated once the funds are received.'**
   String get swap_send_funds_notice;
 
   /// No description provided for @swap_send_funds_to_address_below.

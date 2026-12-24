@@ -852,7 +852,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get swap_failed => 'Giao dịch thất bại';
 
   @override
-  String get swap_funds_not_received => 'Không nhận được tiền trong vòng 3 giờ.\n Vui lòng kiểm tra tỷ giá và tạo giao dịch mới.';
+  String get swap_funds_not_received => 'Không nhận được tiền đúng hạn.\n Vui lòng kiểm tra tỷ giá và tạo giao dịch mới.';
 
   @override
   String get swap_i_agree_with => 'Tôi đồng ý với';
@@ -885,7 +885,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get swap_received_time => 'Thời gian nhận';
 
   @override
-  String get swap_send_funds_notice => 'Bạn có 3 giờ để gửi tiền, nếu không giao dịch sẽ tự động bị hủy.\n Giao dịch sẽ được thực hiện khi tiền được nhận.';
+  String get swap_send_funds_notice => 'Hãy gửi tiền trước khi hết thời gian còn lại, nếu không giao dịch sẽ tự động bị hủy.\nGiao dịch sẽ được thực hiện khi tiền được nhận.';
 
   @override
   String get swap_send_funds_to_address_below => 'Gửi tiền đến địa chỉ bên dưới';

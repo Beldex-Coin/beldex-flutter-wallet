@@ -852,7 +852,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get swap_failed => 'Başarısız';
 
   @override
-  String get swap_funds_not_received => 'Fonlar 3 saat içinde alınmadı. Lütfen oranları kontrol edin ve yeni bir işlem oluşturun.';
+  String get swap_funds_not_received => 'Fonlar zamanında alınmadı. Lütfen oranları kontrol edin ve yeni bir işlem oluşturun.';
 
   @override
   String get swap_i_agree_with => 'Kabul ediyorum';
@@ -885,7 +885,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get swap_received_time => 'Gönderilen Tutar';
 
   @override
-  String get swap_send_funds_notice => 'Fon göndermek için 3 saatiniz var, aksi takdirde işlem otomatik olarak iptal edilecektir.\nFonlar alındıktan sonra işlem başlatılacaktır.';
+  String get swap_send_funds_notice => 'Kalan süre dolmadan fonları gönderin, aksi takdirde işlem otomatik olarak iptal edilecektir.\nFonlar alındıktan sonra işlem başlatılacaktır.';
 
   @override
   String get swap_send_funds_to_address_below => 'Aşağıdaki adrese fon gönderin';

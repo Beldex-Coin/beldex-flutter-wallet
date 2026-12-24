@@ -852,7 +852,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get swap_failed => 'Ошибка';
 
   @override
-  String get swap_funds_not_received => 'Средства не были получены в течение 3 часов.\nПожалуйста, проверьте курс и создайте\nновую транзакцию';
+  String get swap_funds_not_received => 'Средства не были получены вовремя. Пожалуйста, проверьте курс и создайте новую транзакцию';
 
   @override
   String get swap_i_agree_with => 'Я согласен с';
@@ -885,7 +885,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get swap_received_time => 'Время получения';
 
   @override
-  String get swap_send_funds_notice => 'У вас есть 3 часа, чтобы отправить средства,\nв противном случае транзакция будет\nавтоматически отменена.\nОбмен будет инициирован после получения средств.';
+  String get swap_send_funds_notice => 'Отправьте средства до истечения оставшегося времени, иначе транзакция будет автоматически отменена.\nОбмен будет инициирован после получения средств.';
 
   @override
   String get swap_send_funds_to_address_below => 'Отправьте средства на указанный ниже адрес';

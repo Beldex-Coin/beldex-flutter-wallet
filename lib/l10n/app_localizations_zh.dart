@@ -852,7 +852,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get swap_failed => '失败';
 
   @override
-  String get swap_funds_not_received => '在 3 小时内未收到资金。请检查汇率并创建新交易';
+  String get swap_funds_not_received => '未在规定时间内收到资金。请检查汇率并创建新交易';
 
   @override
   String get swap_i_agree_with => '我同意';
@@ -885,7 +885,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get swap_received_time => '接收时间';
 
   @override
-  String get swap_send_funds_notice => '您有 3 小时发送资金，\n否则交易将自动取消。\n一旦收到资金，兑换将被发起。';
+  String get swap_send_funds_notice => '请在剩余时间结束前发送资金，否则交易将自动取消。\n一旦收到资金，兑换将被发起。';
 
   @override
   String get swap_send_funds_to_address_below => '请将资金发送至以下地址';

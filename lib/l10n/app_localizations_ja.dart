@@ -852,7 +852,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get swap_failed => '失敗';
 
   @override
-  String get swap_funds_not_received => '資金が3時間以内に受信されませんでした。レートを確認し、新しい取引を作成してください';
+  String get swap_funds_not_received => '時間内に資金が受信されませんでした。レートを確認し、新しい取引を作成してください';
 
   @override
   String get swap_i_agree_with => '同意します';
@@ -885,7 +885,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get swap_received_time => '受信時間';
 
   @override
-  String get swap_send_funds_notice => '資金を送金するまで3時間あります。\nそれ以降は取引が自動的にキャンセルされます。\n資金が受信されると交換が開始されます。';
+  String get swap_send_funds_notice => '残り時間内に資金を送金してください。時間を過ぎると取引は自動的にキャンセルされます。\n資金が受信されると交換が開始されます。';
 
   @override
   String get swap_send_funds_to_address_below => '以下のアドレスに資金を送金してください';

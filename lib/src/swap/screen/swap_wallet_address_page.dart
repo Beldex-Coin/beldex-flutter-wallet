@@ -452,7 +452,7 @@ class _SwapWalletAddressState extends State<SwapWalletAddressHome> {
                         color:
                             Theme.of(context).primaryTextTheme.bodySmall!.color),
                     inputFormatters: [
-                      FilteringTextInputFormatter.allow(RegExp(r'[a-zA-Z0-9]')),
+                      FilteringTextInputFormatter.deny(RegExp(r'\s')),
                     ],
                     textAlignVertical: TextAlignVertical(y: 0.0),
                     decoration: InputDecoration(
@@ -527,8 +527,7 @@ class _SwapWalletAddressState extends State<SwapWalletAddressHome> {
                         });
                       } else {
                         WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
-                          validateAddressProvider.setSuccessState(true);
-                          validateAddressProvider.setErrorMessage('');
+                          validateAddressProvider.clear();
                         });
                       }
                     },
@@ -618,7 +617,7 @@ class _SwapWalletAddressState extends State<SwapWalletAddressHome> {
                           fontWeight: FontWeight.normal,
                           color: Theme.of(context).primaryTextTheme.bodySmall!.color),
                       inputFormatters: [
-                        FilteringTextInputFormatter.allow(RegExp(r'[a-zA-Z0-9]')),
+                        FilteringTextInputFormatter.deny(RegExp(r'\s')),
                       ],
                       textAlignVertical: TextAlignVertical(y: 0.0),
                       decoration: InputDecoration(
@@ -690,8 +689,7 @@ class _SwapWalletAddressState extends State<SwapWalletAddressHome> {
                           });
                         } else {
                           WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
-                            refundValidator.setSuccessState(true);
-                            refundValidator.setErrorMessage('');
+                            refundValidator.clear();
                           });
                         }
                       },
@@ -1288,6 +1286,8 @@ class _SwapWalletAddressState extends State<SwapWalletAddressHome> {
             return Consumer<ValidateExtraIdFieldProvider>(
               builder: (context, validateExtraIdFieldProvider, child) {
                 this.validateExtraIdFieldProvider = validateExtraIdFieldProvider;
+                // Redraw when the refund address check finishes.
+                context.watch<RefundValidateAddressProvider>();
                 return Align(
                   alignment: Alignment.center,
                   child: ElevatedButton(
