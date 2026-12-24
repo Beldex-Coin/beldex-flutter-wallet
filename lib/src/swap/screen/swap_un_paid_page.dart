@@ -361,7 +361,7 @@ class _SwapUnPaidHomeState extends State<SwapUnPaidHome> {
                       height: 5,
                     ),
                     Text(
-                      transactionStatus.transactionModel.payinAddress!,
+                      transactionStatus.transactionModel.payoutAddress ?? '---',
                       style: TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w500,

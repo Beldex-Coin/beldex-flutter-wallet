@@ -405,9 +405,9 @@ class _SwapCompletedHomeState extends State<SwapCompletedHome> {
                           ),
                           Text(
                             getDateAndTime(
-                              transactionModel.result![0].moneyReceived!,
+                              transactionModel.result![0].createdAt!,
                               locale:
-                                  Localizations.localeOf(context).languageCode,
+                              Localizations.localeOf(context).languageCode,
                             ),
                             style: TextStyle(
                                 fontSize: 14,
@@ -439,9 +439,9 @@ class _SwapCompletedHomeState extends State<SwapCompletedHome> {
                           ),
                           Text(
                             getDateAndTime(
-                              transactionModel.result![0].moneySent!,
+                              transactionModel.result![0].createdAt!,
                               locale:
-                                  Localizations.localeOf(context).languageCode,
+                              Localizations.localeOf(context).languageCode,
                             ),
                             style: TextStyle(
                                 fontSize: 14,
@@ -540,7 +540,7 @@ class _SwapCompletedHomeState extends State<SwapCompletedHome> {
                       height: 5,
                     ),
                     Text(
-                      transactionModel.result![0].payinAddress!,
+                      transactionModel.result![0].payoutAddress ?? '---',
                       style: TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w500,
@@ -553,7 +553,7 @@ class _SwapCompletedHomeState extends State<SwapCompletedHome> {
               ),
               //Memo Details
               Visibility(
-                visible: transactionModel.result![0].payinExtraId != null,
+                visible: transactionModel.result![0].payoutExtraId != null,
                 child: Container(
                   width: MediaQuery.sizeOf(context).width,
                   margin: EdgeInsetsDirectional.only(top: 10),
@@ -561,7 +561,7 @@ class _SwapCompletedHomeState extends State<SwapCompletedHome> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        transactionModel.result![0].payinExtraIdName ?? "---",
+                        'Memo',
                         style: TextStyle(
                             fontSize: 13,
                             fontWeight: FontWeight.w400,
@@ -573,7 +573,7 @@ class _SwapCompletedHomeState extends State<SwapCompletedHome> {
                         height: 5,
                       ),
                       Text(
-                        transactionModel.result![0].payinExtraId ?? "---",
+                        transactionModel.result![0].payoutExtraId ?? "---",
                         style: TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.w500,
@@ -589,12 +589,15 @@ class _SwapCompletedHomeState extends State<SwapCompletedHome> {
           ),
         ),
         //Input Hash and Output Hash
+        // Hidden until the order has at least one hash.
+        if ((transactionModel.result![0].payinHash ?? '').isNotEmpty ||
+            (transactionModel.result![0].payoutHash ?? '').isNotEmpty)
         ElevatedButton(
           onPressed: () {
             showAlertDialog(
                 context,
-                transactionModel.result![0].payinHash!,
-                transactionModel.result![0].payoutHash!);
+                transactionModel.result![0].payinHash ?? '',
+                transactionModel.result![0].payoutHash ?? '');
           },
           style: ElevatedButton.styleFrom(
             backgroundColor: settingsStore.isDarkTheme
@@ -738,10 +741,12 @@ class _SwapCompletedHomeState extends State<SwapCompletedHome> {
                     height: 12,
                   ),
                   const SizedBox(width: 5),
-                  Expanded(
+                  // Flexible keeps the icon beside the text; Expanded pushed it
+                  // to the button's edge.
+                  Flexible(
                     child: Text(tr(context).swap_new_transaction,
                         maxLines: 2,
-                        softWrap: false,
+                        softWrap: true,
                         overflow: TextOverflow.visible,
                         textAlign: TextAlign.center,
                         style: TextStyle(

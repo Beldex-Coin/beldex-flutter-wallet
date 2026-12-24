@@ -104,6 +104,19 @@ String processUrl(String? url, String? hash) {
   return '$trimmed$hash';
 }
 
+/// The explorer page for the deposit, taken from a SwapSpace order, which
+/// lists it in `blockExplorerTransactionUrl.from`. Its coin list has no
+/// explorer address. Returns '' when the order has no link or no hash yet.
+String swapspaceInputHashUrl(dynamic order, String? hash) {
+  final links = order is Map ? order['blockExplorerTransactionUrl'] : null;
+  final url = links is Map ? '${links['from'] ?? ''}'.trim() : '';
+  if (url.isEmpty || hash == null || hash.isEmpty) return '';
+  if (url.contains(hash)) return url;
+  final placeholder = RegExp(r'\{[^}]*\}|\$\$');
+  if (placeholder.hasMatch(url)) return url.replaceAll(placeholder, hash);
+  return url.endsWith('/') || url.endsWith('=') ? '$url$hash' : '$url/$hash';
+}
+
 Future<void> openUrl({required MethodChannel methodChannelPlatform, required String? url}) async => await methodChannelPlatform.invokeMethod("action_view",<String, dynamic>{
   'url': url,
 });

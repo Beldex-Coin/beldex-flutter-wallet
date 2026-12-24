@@ -69,6 +69,8 @@ class InputOutputDialog extends StatelessWidget {
                                   padding: EdgeInsetsDirectional.only(top: 10, bottom: 15),
                                   child: Column(
                                     children: [
+                                      // Only a hash that exists is listed.
+                                      if (inputHash.isNotEmpty) ...[
                                       Container(
                                         margin: EdgeInsetsDirectional.only(start: 10, end: 15),
                                         child:  Row(
@@ -116,6 +118,9 @@ class InputOutputDialog extends StatelessWidget {
                                                 decoration: TextDecoration.none,
                                                 color: settingsStore.isDarkTheme ? Color(0xFFFFFFFF) : Color(0xFF222222))),
                                       ),
+                                      ],
+                                      // Only a hash that exists is listed.
+                                      if (outputHash.isNotEmpty) ...[
                                       Container(
                                         margin: EdgeInsetsDirectional.only(start: 10, end: 15),
                                         child:  Row(
@@ -163,6 +168,7 @@ class InputOutputDialog extends StatelessWidget {
                                                 decoration: TextDecoration.none,
                                                 color: settingsStore.isDarkTheme ? Color(0xFFFFFFFF) : Color(0xFF222222))),
                                       ),
+                                      ],
                                     ],
                                   )),
                             ],

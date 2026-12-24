@@ -399,6 +399,15 @@ class _SwapTransactionExchangingHomeState extends State<SwapTransactionExchangin
                                   final currencyDetails = getCurrenciesFullProvider.data;
                                   return InkWell(
                                     onTap: (){
+                                      if (transactionDetails.exchange == 'swapspace') {
+                                        final url = swapspaceInputHashUrl(
+                                            responseData.orderInfo?.rawResponse,
+                                            responseData.result?[0].payinHash);
+                                        if (url.isNotEmpty) {
+                                          openUrl(methodChannelPlatform: methodChannelPlatform, url: url);
+                                        }
+                                        return;
+                                      }
                                       for (var item in currencyDetails) {
                                         if(item.ticker == transactionDetails.currencyFrom) {
                                           final url = processUrl(item.transactionUrl, responseData.result?[0].payinHash);
