@@ -156,3 +156,8 @@
   version: 2.4.1
   changes:
     - Minor bug fixes
+-
+  version: 2.4.2
+  changes:
+    - Added swapspace swap
+    - Minor bug fixes
