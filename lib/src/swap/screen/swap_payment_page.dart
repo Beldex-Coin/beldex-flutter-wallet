@@ -1,3 +1,6 @@
+import 'package:beldex_wallet/src/swap/exchange/models/exchange_offer.dart';
+import 'package:beldex_wallet/src/swap/exchange/swapspace/swapspace_exchange_service.dart';
+import 'package:beldex_wallet/src/swap/exchange/swapspace/swapspace_models.dart';
 import 'dart:async';
 
 import 'package:beldex_wallet/l10n.dart';
@@ -17,7 +20,8 @@ import 'package:fluttertoast/fluttertoast.dart';
 import '../../../routes.dart';
 import '../../util/network_provider.dart';
 import '../../widgets/no_internet.dart';
-import '../dialog/showSwapInitiatingTransactionDialog.dart';
+import '../dialog/show_offer_changed_dialog.dart';
+import '../dialog/show_swap_initiating_transaction_dialog.dart';
 import '../util/circular_progress_bar.dart';
 import '../util/data_class.dart';
 import '../util/utils.dart';
@@ -93,21 +97,22 @@ class _SwapPaymentHomeState extends State<SwapPaymentHome> {
   late Timer timer;
   late ExchangeDataWithRecipientAddress _exchangeDataWithRecipientAddress;
   ExchangeRate? _latestExchangeRate;
-  var sendAmount;
-  var from;
-  var to;
+  String sendAmount = '';
+  String from = '';
+  String to = '';
   late FlutterSecureStorage secureStorage;
   late NetworkProvider networkProvider;
 
   @override
   void initState() {
     secureStorage = FlutterSecureStorage(aOptions: AndroidOptions(
-      encryptedSharedPreferences: true,
-    ));
+      migrateOnAlgorithmChange: true,
+      resetOnError: false,
+    ),);
     _exchangeDataWithRecipientAddress = widget.exchangeDataWithRecipientAddress;
-    sendAmount = _exchangeDataWithRecipientAddress.amountFrom;
-    from = _exchangeDataWithRecipientAddress.from;
-    to = _exchangeDataWithRecipientAddress.to;
+    sendAmount = _exchangeDataWithRecipientAddress.amountFrom ?? '';
+    from = _exchangeDataWithRecipientAddress.from ?? '';
+    to = _exchangeDataWithRecipientAddress.to ?? '';
     getExchangeAmountApiClient = GetExchangeAmountApiClient();
     // Create a stream controller and exchange amount to the stream.
     _getExchangeAmountStreamController =
@@ -125,8 +130,18 @@ class _SwapPaymentHomeState extends State<SwapPaymentHome> {
   void callGetExchangeAmountApi(
       GetExchangeAmountApiClient getExchangeAmountApiClient, String amountFrom) {
     getExchangeAmountApiClient.getExchangeAmountData(context,
-        {'from': _exchangeDataWithRecipientAddress.from ?? '', 'fromNetwork': _exchangeDataWithRecipientAddress.fromProtocol ?? '', "to": _exchangeDataWithRecipientAddress.to ?? '', 'toNetwork': _exchangeDataWithRecipientAddress.toProtocol ?? '', "amountFrom": amountFrom}).then((value) {
-      _getExchangeAmountStreamController.sink.add(value!);
+        {'from': _exchangeDataWithRecipientAddress.from ?? '', 'fromNetwork': _exchangeDataWithRecipientAddress.fromProtocol ?? '', "to": _exchangeDataWithRecipientAddress.to ?? '', 'toNetwork': _exchangeDataWithRecipientAddress.toProtocol ?? '', "amountFrom": amountFrom,
+          if (_exchangeDataWithRecipientAddress.partner != null) 'partner': _exchangeDataWithRecipientAddress.partner!,
+          if (_exchangeDataWithRecipientAddress.fixed != null) 'fixed': '${_exchangeDataWithRecipientAddress.fixed}',
+          'quick': '${_exchangeDataWithRecipientAddress.quick}'}).then((value) {
+      if (value != null && !_getExchangeAmountStreamController.isClosed) {
+        _getExchangeAmountStreamController.sink.add(value);
+      }
+    }).catchError((Object error) {
+      print('get exchange amount api error: $error');
+      if (!_getExchangeAmountStreamController.isClosed) {
+        _getExchangeAmountStreamController.addError(error);
+      }
     });
   }
 
@@ -136,10 +151,10 @@ class _SwapPaymentHomeState extends State<SwapPaymentHome> {
 
   @override
   Widget build(BuildContext context) {
-    final _screenWidth = MediaQuery.sizeOf(context).width;
-    final _screenHeight = MediaQuery.sizeOf(context).height;
+    final screenWidth = MediaQuery.sizeOf(context).width;
+    final screenHeight = MediaQuery.sizeOf(context).height;
     final settingsStore = Provider.of<SettingsStore>(context);
-    final _scrollController = ScrollController(keepScrollOffset: true);
+    final scrollController = ScrollController(keepScrollOffset: true);
     final walletStore = Provider.of<WalletStore>(context);
     return Consumer<NetworkProvider>(
         builder: (context, networkProvider, child) {
@@ -151,10 +166,10 @@ class _SwapPaymentHomeState extends State<SwapPaymentHome> {
               return Center(
                   child: circularProgressBar(Color(0xff0BA70F), 4.0)); // Display a loading indicator when waiting for data.
             } else if (snapshot.hasError || !snapshot.hasData || !networkProvider.isConnected) {
-              return noInternet(settingsStore, _screenWidth, tr(context)); // Display an error message if an error occurs. or Display a message when no data is available.
+              return noInternet(settingsStore, screenWidth, tr(context)); // Display an error message if an error occurs. or Display a message when no data is available.
             } else {
-              return body(_screenWidth, _screenHeight, settingsStore,
-                  _scrollController, snapshot.data!, networkProvider, walletStore.subaddress.address);
+              return body(screenWidth, screenHeight, settingsStore,
+                  scrollController, snapshot.data!, networkProvider, walletStore.subaddress.address);
             }
           },
         );
@@ -163,10 +178,10 @@ class _SwapPaymentHomeState extends State<SwapPaymentHome> {
   }
 
   Widget body(
-    double _screenWidth,
-    double _screenHeight,
+    double screenWidth,
+    double screenHeight,
     SettingsStore settingsStore,
-    ScrollController _scrollController,
+    ScrollController scrollController,
     ExchangeRate exchangeRateData, NetworkProvider networkProvider, String walletAddress,
   ) {
     //GetExchangeAmount
@@ -224,7 +239,7 @@ class _SwapPaymentHomeState extends State<SwapPaymentHome> {
                   ),
                   child: Container(
                     padding: const EdgeInsetsDirectional.all(15.0),
-                    width: _screenWidth,
+                    width: screenWidth,
                     height: double.infinity,
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -259,7 +274,7 @@ class _SwapPaymentHomeState extends State<SwapPaymentHome> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        PairsWidget(settingsStore: settingsStore, from: from, to: to),
+        pairsWidget(settingsStore: settingsStore, from: from, to: to),
         //Checkout Title
         Text(
           tr(context).swap_checkout,
@@ -351,7 +366,7 @@ class _SwapPaymentHomeState extends State<SwapPaymentHome> {
                           fontWeight: FontWeight.normal),
                       children: [
                         TextSpan(
-                            text: minimumAmount.trim().isNotEmpty ?'${minimumAmount} ${from}':maximumAmount.trim().isNotEmpty ?'${maximumAmount} ${from}':'',
+                            text: minimumAmount.trim().isNotEmpty ?'$minimumAmount $from':maximumAmount.trim().isNotEmpty ?'$maximumAmount $from':'',
                             style: TextStyle(
                                 backgroundColor: Colors.transparent,
                                 decoration: TextDecoration.underline,
@@ -399,7 +414,7 @@ class _SwapPaymentHomeState extends State<SwapPaymentHome> {
                                 : Color(0xff222222)),
                       ),
                       Text(
-                        '${getAmount == 0.0 ? "..." : getAmount} ${to.toUpperCase()}',
+                        '${double.tryParse(getAmount) == 0.0 ? "..." : getAmount} ${to.toUpperCase()}',
                         style: TextStyle(
                             fontSize: 15,
                             fontWeight: FontWeight.w600,
@@ -663,11 +678,11 @@ class _SwapPaymentHomeState extends State<SwapPaymentHome> {
                 final refundAddress = _exchangeDataWithRecipientAddress.refundAddress;
                 if (_exchangeDataWithRecipientAddress.extraIdName!.isNotEmpty) {
                   final params = <String, String>{
-                    "from": from ?? '',
-                    "to": to ?? '',
+                    "from": from,
+                    "to": to,
                     "address": _exchangeDataWithRecipientAddress.recipientAddress!,
                     "extraId": _exchangeDataWithRecipientAddress.extraIdName!,
-                    "amountFrom": sendAmount ?? ''
+                    "amountFrom": sendAmount
                   };
                   if (refundAddress != null && refundAddress.isNotEmpty) {
                     params["refundAddress"] = refundAddress;
@@ -675,10 +690,10 @@ class _SwapPaymentHomeState extends State<SwapPaymentHome> {
                   createTransaction(params, _exchangeDataWithRecipientAddress.toBlockChain!, walletAddress, false);
                 } else {
                   final params = <String, String>{
-                    "from": from ?? '',
-                    "to": to ?? '',
+                    "from": from,
+                    "to": to,
                     "address": _exchangeDataWithRecipientAddress.recipientAddress!,
-                    "amountFrom": sendAmount ?? ''
+                    "amountFrom": sendAmount
                   };
                   if (refundAddress != null && refundAddress.isNotEmpty) {
                     params["refundAddress"] = refundAddress;
@@ -714,19 +729,117 @@ class _SwapPaymentHomeState extends State<SwapPaymentHome> {
     );
   }
 
-  void createTransaction(Map<String, String> params, String? toBlockChain, String walletAddress, bool isPrivacySwap) {
+  /// Re-quotes the picked SwapSpace offer. Returns false, after telling the
+  /// user, when it is gone or pays clearly less than what is on screen.
+  Future<bool> _confirmSwapspaceQuote(Map<String, String> params) async {
+    final service = ExchangeManager.selectedService;
+    if (service is! SwapspaceExchangeService) return true;
+    final data = _exchangeDataWithRecipientAddress;
+    final fixed = data.fixed ?? false;
+    final List<ExchangeOffer> offers;
+    try {
+      final amount = params['amountFrom'] ?? data.amountFrom ?? '0';
+      offers = data.quick
+          ? await service.getBestQuotes(
+              fromCurrency: data.from ?? '',
+              fromNetwork: data.fromProtocol ?? '',
+              toCurrency: data.to ?? '',
+              toNetwork: data.toProtocol ?? '',
+              amount: amount,
+              fixed: fixed,
+              forceRefresh: true,
+            )
+          : await service.getOffers(
+              fromCurrency: data.from ?? '',
+              fromNetwork: data.fromProtocol ?? '',
+              toCurrency: data.to ?? '',
+              toNetwork: data.toProtocol ?? '',
+              amount: amount,
+              forceRefresh: true,
+            );
+    } catch (error) {
+      if (!mounted) return false;
+      Navigator.of(context).pop();
+      Fluttertoast.showToast(msg: '$error', toastLength: Toast.LENGTH_LONG);
+      return false;
+    }
+    if (!mounted) return false;
+
+    // Quick exchange follows the best offer; otherwise the picked partner.
+    final leader = data.quick ? bestOffer(offers, fixed: fixed) : null;
+    final same = data.partner == null
+        ? null
+        : data.quick
+        ? (leader?.partner == data.partner ? leader : null)
+        : findOffer(offers, partner: data.partner!, fixed: fixed);
+    final shown = double.tryParse(_latestExchangeRate?.amountTo ?? '') ?? 0;
+    if (same != null && !quoteNeedsConfirmation(shownAmount: shown, offer: same)) {
+      return true;
+    }
+
+    Navigator.of(context).pop(); // the "initiating" dialog
+    final next = same ?? bestOffer(offers, fixed: fixed) ?? bestOffer(offers);
+    final accepted = await showOfferChangedDialog(
+      context,
+      body: next == null
+          ? tr(context).swap_no_offers
+          : tr(context).swap_offer_changed_body(
+              next.partner,
+              '${toStringAsFixed('${next.toAmount}')} ${to.toUpperCase()}',
+            ),
+      canAccept: next != null,
+    );
+    if (accepted == true && next != null && mounted) {
+      // The new partner may insist on a refund address that was not entered.
+      try {
+        final partner = await service.getPartner(next.partner);
+        if (!mounted) return false;
+        if ((partner?.requiresRefund(fixed: next.fixed) ?? false) &&
+            (data.refundAddress ?? '').isEmpty) {
+          Fluttertoast.showToast(
+            msg: tr(context).swap_refund_required(next.partner),
+            toastLength: Toast.LENGTH_LONG,
+          );
+          return false;
+        }
+      } catch (error) {
+        print('refund requirement lookup failed: $error');
+      }
+      if (!mounted) return false;
+      setState(() {
+        data.partner = next.partner;
+        data.fixed = next.fixed;
+        data.direction = next.direction;
+      });
+      callGetExchangeAmountApi(getExchangeAmountApiClient, params['amountFrom'] ?? sendAmount);
+    }
+    return false;
+  }
+
+  void createTransaction(Map<String, String> params, String? toBlockChain, String walletAddress, bool isPrivacySwap) async {
+    if (!await _confirmSwapspaceQuote(params)) return;
     callCreateTransactionApi(params).then((value) {
       if (value?.result != null) {
         print('Status -> Success');
         if(value?.orderInfo != null) {
           final exchangeName = _exchangeDataWithRecipientAddress.exchangeName ??
               ExchangeManager.selectedType?.name ?? 'changelly';
+          // Some exchanges answer without the refund address, so keep the one
+          // the user entered. Nothing is stored when both are empty.
+          final answered = value!.orderInfo!.refundAddress?.trim() ?? '';
+          final entered =
+              _exchangeDataWithRecipientAddress.refundAddress?.trim() ?? '';
+          final refundAddress = answered.isNotEmpty
+              ? answered
+              : (entered.isNotEmpty ? entered : null);
           final details = <String, dynamic>{
             ...value!.orderInfo!.toJson(),
             'blockchainFrom': _exchangeDataWithRecipientAddress.fromBlockChain,
             'blockchainTo': _exchangeDataWithRecipientAddress.toBlockChain,
             'networkFrom': _exchangeDataWithRecipientAddress.fromProtocol,
             'networkTo': _exchangeDataWithRecipientAddress.toProtocol,
+            'partner': _exchangeDataWithRecipientAddress.partner,
+            'refundAddress': refundAddress,
           };
           SwapTxnHistory.instance.updateTransactionDetails(
             value.orderInfo!.orderId,
@@ -753,14 +866,18 @@ class _SwapPaymentHomeState extends State<SwapPaymentHome> {
               payinAddressMemo: value.orderInfo!.payinExtraId,
               payoutAddress: value.orderInfo!.payoutAddress,
               payoutAddressMemo: value.orderInfo!.payoutExtraId,
-              refundAddress: value.orderInfo!.refundAddress,
+              refundAddress: refundAddress,
               refundStatus : 'not_returned',
               refundAddressMemo: value.orderInfo!.refundExtraId,
               amountFrom: value.orderInfo!.amountExpectedFrom,
               amountTo: value.orderInfo!.amountExpectedTo ?? value.orderInfo!.amountTo,
               networkFee: value.orderInfo!.networkFee,
               platformFee: value.orderInfo!.platformFee,
-              rawResponse: value.result,
+              partner: _exchangeDataWithRecipientAddress.partner,
+              // SwapSpace keeps the API answer, which holds the expiry time.
+              rawResponse: exchangeName == 'swapspace'
+                  ? value.orderInfo!.rawResponse
+                  : value.result,
               createdAt: toMsEpoch(value.orderInfo!.createdAt),
               updatedAt: toMsEpoch(value.orderInfo!.createdAt),
           );
@@ -807,6 +924,11 @@ class _SwapPaymentHomeState extends State<SwapPaymentHome> {
         refundAddress: _exchangeDataWithRecipientAddress.refundAddress,
         rate: _latestExchangeRate?.rate,
         networkFee: _latestExchangeRate?.networkFee,
+        partner: _exchangeDataWithRecipientAddress.partner,
+        fixed: _exchangeDataWithRecipientAddress.fixed,
+        direction: _exchangeDataWithRecipientAddress.direction,
+        rateId: _exchangeDataWithRecipientAddress.rateId,
+        quick: _exchangeDataWithRecipientAddress.quick,
       );
       final order = await service.createOrder(request);
       return orderInfoToCreateTransactionModel(order);

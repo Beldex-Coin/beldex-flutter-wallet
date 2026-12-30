@@ -6,7 +6,6 @@ import 'package:beldex_wallet/src/swap/provider/get_transactions_provider.dart';
 import 'package:beldex_wallet/src/swap/util/circular_progress_bar.dart';
 import 'package:beldex_wallet/src/util/network_provider.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -97,7 +96,7 @@ class _SwapCompletedHomeState extends State<SwapCompletedHome> {
             .getTransactionsData(
                 context,
                 {
-                  "id": "${transactionStatus.transactionModel.txnId}",
+                  "id": transactionStatus.transactionModel.txnId,
                   "destinationAddress":
                       "${transactionStatus.transactionModel.payoutAddress}"
                 },
@@ -109,10 +108,10 @@ class _SwapCompletedHomeState extends State<SwapCompletedHome> {
 
   @override
   Widget build(BuildContext context) {
-    final _screenWidth = MediaQuery.sizeOf(context).width;
-    final _screenHeight = MediaQuery.sizeOf(context).height;
+    final screenWidth = MediaQuery.sizeOf(context).width;
+    final screenHeight = MediaQuery.sizeOf(context).height;
     final settingsStore = Provider.of<SettingsStore>(context);
-    final _scrollController = ScrollController(keepScrollOffset: true);
+    final scrollController = ScrollController(keepScrollOffset: true);
     return Consumer<NetworkProvider>(
         builder: (context, networkProvider, child) {
       return Consumer<GetTransactionsProvider>(
@@ -126,13 +125,13 @@ class _SwapCompletedHomeState extends State<SwapCompletedHome> {
 
         if (getTransactionsProvider.error != null ||
             !networkProvider.isConnected) {
-          return noInternet(settingsStore, _screenWidth, tr(context));
+          return noInternet(settingsStore, screenWidth, tr(context));
         }
 
         if (getTransactionsProvider.loading == false &&
             getTransactionsProvider.data!.result!.isNotEmpty) {
-          return body(_screenWidth, _screenHeight, settingsStore,
-              _scrollController, getTransactionsProvider.data, networkProvider);
+          return body(screenWidth, screenHeight, settingsStore,
+              scrollController, getTransactionsProvider.data, networkProvider);
         }
 
         return SizedBox();
@@ -141,10 +140,10 @@ class _SwapCompletedHomeState extends State<SwapCompletedHome> {
   }
 
   Widget body(
-    double _screenWidth,
-    double _screenHeight,
+    double screenWidth,
+    double screenHeight,
     SettingsStore settingsStore,
-    ScrollController _scrollController,
+    ScrollController scrollController,
     GetTransactionsModel? transactionModel,
     NetworkProvider networkProvider,
   ) {
@@ -182,7 +181,7 @@ class _SwapCompletedHomeState extends State<SwapCompletedHome> {
                   ),
                   child: Container(
                     padding: const EdgeInsetsDirectional.all(15.0),
-                    width: _screenWidth,
+                    width: screenWidth,
                     height: double.infinity,
                     child: exchangeCompletedScreen(
                         settingsStore, transactionModel, networkProvider),
@@ -201,7 +200,7 @@ class _SwapCompletedHomeState extends State<SwapCompletedHome> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        PairsWidget(
+        pairsWidget(
             settingsStore: settingsStore,
             from: transactionModel?.result![0].currencyFrom,
             to: transactionModel?.result![0].currencyTo),
@@ -406,9 +405,9 @@ class _SwapCompletedHomeState extends State<SwapCompletedHome> {
                           ),
                           Text(
                             getDateAndTime(
-                              transactionModel.result![0].moneyReceived!,
+                              transactionModel.result![0].createdAt!,
                               locale:
-                                  Localizations.localeOf(context).languageCode,
+                              Localizations.localeOf(context).languageCode,
                             ),
                             style: TextStyle(
                                 fontSize: 14,
@@ -440,9 +439,9 @@ class _SwapCompletedHomeState extends State<SwapCompletedHome> {
                           ),
                           Text(
                             getDateAndTime(
-                              transactionModel.result![0].moneySent!,
+                              transactionModel.result![0].createdAt!,
                               locale:
-                                  Localizations.localeOf(context).languageCode,
+                              Localizations.localeOf(context).languageCode,
                             ),
                             style: TextStyle(
                                 fontSize: 14,
@@ -541,7 +540,7 @@ class _SwapCompletedHomeState extends State<SwapCompletedHome> {
                       height: 5,
                     ),
                     Text(
-                      transactionModel.result![0].payinAddress!,
+                      transactionModel.result![0].payoutAddress ?? '---',
                       style: TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w500,
@@ -554,7 +553,7 @@ class _SwapCompletedHomeState extends State<SwapCompletedHome> {
               ),
               //Memo Details
               Visibility(
-                visible: transactionModel.result![0].payinExtraId != null,
+                visible: transactionModel.result![0].payoutExtraId != null,
                 child: Container(
                   width: MediaQuery.sizeOf(context).width,
                   margin: EdgeInsetsDirectional.only(top: 10),
@@ -562,7 +561,7 @@ class _SwapCompletedHomeState extends State<SwapCompletedHome> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        transactionModel.result![0].payinExtraIdName ?? "---",
+                        'Memo',
                         style: TextStyle(
                             fontSize: 13,
                             fontWeight: FontWeight.w400,
@@ -574,7 +573,7 @@ class _SwapCompletedHomeState extends State<SwapCompletedHome> {
                         height: 5,
                       ),
                       Text(
-                        transactionModel.result![0].payinExtraId ?? "---",
+                        transactionModel.result![0].payoutExtraId ?? "---",
                         style: TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.w500,
@@ -590,12 +589,15 @@ class _SwapCompletedHomeState extends State<SwapCompletedHome> {
           ),
         ),
         //Input Hash and Output Hash
+        // Hidden until the order has at least one hash.
+        if ((transactionModel.result![0].payinHash ?? '').isNotEmpty ||
+            (transactionModel.result![0].payoutHash ?? '').isNotEmpty)
         ElevatedButton(
           onPressed: () {
             showAlertDialog(
                 context,
-                transactionModel.result![0].payinHash!,
-                transactionModel.result![0].payoutHash!);
+                transactionModel.result![0].payinHash ?? '',
+                transactionModel.result![0].payoutHash ?? '');
           },
           style: ElevatedButton.styleFrom(
             backgroundColor: settingsStore.isDarkTheme
@@ -739,10 +741,12 @@ class _SwapCompletedHomeState extends State<SwapCompletedHome> {
                     height: 12,
                   ),
                   const SizedBox(width: 5),
-                  Expanded(
+                  // Flexible keeps the icon beside the text; Expanded pushed it
+                  // to the button's edge.
+                  Flexible(
                     child: Text(tr(context).swap_new_transaction,
                         maxLines: 2,
-                        softWrap: false,
+                        softWrap: true,
                         overflow: TextOverflow.visible,
                         textAlign: TextAlign.center,
                         style: TextStyle(

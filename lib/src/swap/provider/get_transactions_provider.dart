@@ -1,6 +1,8 @@
 import 'dart:io';
 
 import 'package:beldex_wallet/src/swap/database/swap_database_manager.dart';
+import 'package:beldex_wallet/src/swap/exchange/exchange_factory.dart';
+import 'package:beldex_wallet/src/swap/exchange/exchange_provider.dart';
 import 'package:beldex_wallet/src/swap/exchange/models/order_info.dart';
 import 'package:beldex_wallet/src/swap/model/get_transactions_model.dart';
 import 'package:flutter/cupertino.dart';
@@ -25,12 +27,27 @@ class GetTransactionsProvider with ChangeNotifier {
     _error = null;
     final exchange = exchangeName ?? 'changelly';
     try {
+      if (exchange == 'swapspace') {
+        final orderId = params['id'];
+        if (orderId != null) {
+          final order = await ExchangeFactory.getService(ExchangeProviderType.swapspace)
+              .getOrderInfo(orderId, null);
+          if (order is OrderInfoExtended) {
+            data = GetTransactionsModel(
+              result: [mapOrderToTransaction(order)],
+              payTill: order.payTill,
+              orderInfo: order
+            );
+          }
+        }
+        return;
+      }
       if (exchange == 'quickex') {
         final orderId = params['id'];
         if (orderId != null) {
           String? destAddress = params['destinationAddress'] ?? params['destination_address'];
           if (destAddress == null || destAddress.isEmpty) {
-            final record = await SwapDatabaseManager.instance.getTxnById('$orderId');
+            final record = await SwapDatabaseManager.instance.getTxnById(orderId);
             if (record != null) {
               destAddress = record['payout_address'] as String?;
             }
@@ -50,7 +67,7 @@ class GetTransactionsProvider with ChangeNotifier {
       if (orderId != null) {
         String? destAddress = params['destinationAddress'] ?? params['destination_address'];
         if (destAddress == null || destAddress.isEmpty) {
-          final record = await SwapDatabaseManager.instance.getTxnById('$orderId');
+          final record = await SwapDatabaseManager.instance.getTxnById(orderId);
           if (record != null) {
             destAddress = record['payout_address'] as String?;
           }
@@ -78,9 +95,9 @@ class GetTransactionsProvider with ChangeNotifier {
 
   GetTransactionResult mapOrderToTransaction(OrderInfoExtended order) {
     return GetTransactionResult(
-      id: '${order.orderId}',
+      id: order.orderId,
       status: order.status,
-      type: 'float',
+      type: order.type,
       currencyFrom: order.currencyFrom,
       currencyTo: order.currencyTo,
       payinAddress: order.payinAddress,
@@ -109,7 +126,7 @@ class GetTransactionsProvider with ChangeNotifier {
   @override
   void dispose() {
     try {
-      this._disposed = true;
+      _disposed = true;
       super.dispose();
     } catch(ex) {
       print("Exception-> $ex");

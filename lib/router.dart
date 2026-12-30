@@ -8,6 +8,10 @@ import 'package:beldex_wallet/src/swap/provider/valdiate_extra_id_field_provider
 import 'package:beldex_wallet/src/swap/provider/validate_address_provider.dart';
 import 'package:beldex_wallet/src/swap/screen/swap_completed_page.dart';
 import 'package:beldex_wallet/src/swap/screen/swap_exchange_page.dart';
+import 'package:beldex_wallet/src/swap/screen/swapspace_exchange_page.dart';
+import 'package:beldex_wallet/src/swap/screen/swapspace_offers_page.dart';
+import 'package:beldex_wallet/src/swap/exchange/models/exchange_offer.dart';
+import 'package:beldex_wallet/src/swap/exchange/swap_exchange_config.dart';
 import 'package:beldex_wallet/src/swap/screen/swap_exchange_transaction_history_page.dart';
 import 'package:beldex_wallet/src/swap/screen/swap_exchanging_page.dart';
 import 'package:beldex_wallet/src/swap/screen/swap_payment_details_page.dart';
@@ -26,7 +30,6 @@ import 'package:beldex_wallet/src/bns/bns_update.dart';
 import 'package:beldex_wallet/src/bns/bns_update_change_notifier.dart';
 import 'package:beldex_wallet/src/bns/buy_bns_change_notifier.dart';
 import 'package:beldex_wallet/src/wallet/wallet_info.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:hive/hive.dart';
@@ -99,7 +102,7 @@ import 'package:beldex_wallet/src/stores/wallet_list/wallet_list_store.dart';
 import 'package:beldex_wallet/src/stores/wallet_restoration/wallet_restoration_store.dart';
 import 'package:beldex_wallet/src/wallet/mnemotic_item.dart';
 import 'package:beldex_wallet/src/wallet/beldex/account.dart';
-import 'package:beldex_wallet/src/wallet/beldex/subAddress.dart';
+import 'package:beldex_wallet/src/wallet/beldex/sub_address.dart';
 import 'package:beldex_wallet/src/wallet/beldex/transaction/transaction_description.dart';
 import 'package:beldex_wallet/src/wallet/transaction/transaction_info.dart';
 import 'package:provider/provider.dart';
@@ -134,7 +137,8 @@ class Router {
               create: (_) => UserStore(
               accountService: UserService(
                   secureStorage: FlutterSecureStorage(aOptions: AndroidOptions(
-                    encryptedSharedPreferences: true,
+                    migrateOnAlgorithmChange: true,
+                    resetOnError: false,
                   ),),
                   sharedPreferences: sharedPreferences,
                   walletInfoSource: walletInfoSource)),),
@@ -182,7 +186,8 @@ class Router {
                 create: (_) => UserStore(
                     accountService: UserService(
                         secureStorage: FlutterSecureStorage(aOptions: AndroidOptions(
-                          encryptedSharedPreferences: true,
+                          migrateOnAlgorithmChange: true,
+                          resetOnError: false,
                         ),),
                         sharedPreferences: sharedPreferences,
                         walletInfoSource: walletInfoSource)),
@@ -215,7 +220,8 @@ class Router {
               create: (_) => UserStore(
               accountService: UserService(
                   secureStorage: FlutterSecureStorage(aOptions: AndroidOptions(
-                    encryptedSharedPreferences: true,
+                    migrateOnAlgorithmChange: true,
+                    resetOnError: false,
                   ),),
                   sharedPreferences: sharedPreferences,
                   walletInfoSource: walletInfoSource)),),
@@ -286,9 +292,11 @@ class Router {
                             walletService: walletService,
                             settingsStore: settingsStore,
                             priceStore: priceStore),
+                        dispose: (_, store) => store.dispose(),
                       ),
                       Provider(
                         create: (_) => SyncStore(walletService: walletService),
+                        dispose: (_, store) => store.dispose(),
                       ),
                       Provider(
                           create: (_) => SendStore(
@@ -306,7 +314,11 @@ class Router {
             fullscreenDialog: true,
             builder: (_) {
               return MultiProvider(providers: [
-                  Provider(create: (_) => SubaddressListStore(walletService: walletService)),
+                  Provider(
+                    create: (_) =>
+                        SubaddressListStore(walletService: walletService),
+                    dispose: (_, store) => store.dispose(),
+                  ),
                   ChangeNotifierProvider<ReceivePageChangeNotifier>(create: (_) => ReceivePageChangeNotifier())
                 ], child: ReceivePage());});
       case Routes.transactionDetails:
@@ -387,6 +399,7 @@ class Router {
         return MaterialPageRoute<void>(builder: (context) {
           return Provider(
               create: (_) => NodeListStore(nodesSource: nodes),
+              dispose: (_, store) => store.dispose(),
               child: NodeListPage());
         });
 
@@ -394,7 +407,10 @@ class Router {
         return MaterialPageRoute<void>(builder: (context) {
           return MultiProvider(
             providers: [
-              Provider(create: (_) =>NodeListStore(nodesSource: nodes)),
+              Provider(
+                create: (_) => NodeListStore(nodesSource: nodes),
+                dispose: (_, store) => store.dispose(),
+              ),
               ChangeNotifierProvider<NewNodePageChangeNotifier>(create: (_) => NewNodePageChangeNotifier())
             ],
             child: NewNodePage(),
@@ -503,7 +519,8 @@ class Router {
               return MultiProvider(providers: [
                   Provider(
                       create: (_) =>
-                          SubaddressListStore(walletService: walletService))
+                          SubaddressListStore(walletService: walletService),
+                      dispose: (_, store) => store.dispose())
                 ], child: SubaddressListPage());});
 
       case Routes.restoreWalletFromSeedDetails:
@@ -522,6 +539,7 @@ class Router {
             builder: (_) {
               return Provider(
                 create: (_) => NodeListStore(nodesSource: nodes),
+                dispose: (_, store) => store.dispose(),
                 child: SettingsPage());});
 
       case Routes.rescan:
@@ -556,9 +574,11 @@ class Router {
                         walletService: walletService,
                         settingsStore: settingsStore,
                         priceStore: priceStore),
+                    dispose: (_, store) => store.dispose(),
                   ),
                   Provider(
                     create: (_) => SyncStore(walletService: walletService),
+                    dispose: (_, store) => store.dispose(),
                   ),
                   Provider(
                       create: (_) => SendStore(
@@ -579,9 +599,11 @@ class Router {
                           walletService: walletService,
                           settingsStore: settingsStore,
                           priceStore: priceStore),
+                      dispose: (_, store) => store.dispose(),
                     ),
                     Provider(
                       create: (_) => SyncStore(walletService: walletService),
+                      dispose: (_, store) => store.dispose(),
                     ),
                     Provider(
                         create: (_) => SendStore(
@@ -605,9 +627,11 @@ class Router {
                           walletService: walletService,
                           settingsStore: settingsStore,
                           priceStore: priceStore),
+                      dispose: (_, store) => store.dispose(),
                     ),
                     Provider(
                       create: (_) => SyncStore(walletService: walletService),
+                      dispose: (_, store) => store.dispose(),
                     ),
                     Provider(
                         create: (_) => SendStore(
@@ -631,9 +655,11 @@ class Router {
                           walletService: walletService,
                           settingsStore: settingsStore,
                           priceStore: priceStore),
+                      dispose: (_, store) => store.dispose(),
                     ),
                     Provider(
                       create: (_) => SyncStore(walletService: walletService),
+                      dispose: (_, store) => store.dispose(),
                     ),
                     Provider(
                         create: (_) => SendStore(
@@ -656,8 +682,18 @@ class Router {
               ChangeNotifierProvider<GetPairsParamsProvider>(create: (_) => GetPairsParamsProvider()),
               ChangeNotifierProvider<GetExchangeAmountProvider>(create: (_) => GetExchangeAmountProvider())
             ],
-            child: SwapExchangePage(walletAddress: settings.arguments as String),
+            child: SwapExchangeConfig.swapspaceEnabled &&
+                    !SwapExchangeConfig.changellyEnabled &&
+                    !SwapExchangeConfig.quickexEnabled
+                ? SwapSpaceExchangePage(walletAddress: settings.arguments as String)
+                : SwapExchangePage(walletAddress: settings.arguments as String),
           );
+        });
+      case Routes.swapOffers:
+        // Typed, because the page returns the chosen offer.
+        return MaterialPageRoute<ExchangeOffer>(builder: (context) {
+          return SwapSpaceOffersPage(
+              arguments: settings.arguments as SwapSpaceOffersArguments);
         });
       case Routes.swapWalletAddress:
         return MaterialPageRoute<void>(builder: (context) {
@@ -678,7 +714,10 @@ class Router {
         return MaterialPageRoute<void>(builder: (context) {
           return MultiProvider(
             providers: [
-              Provider(create: (_) => SyncStore(walletService: walletService),),
+              Provider(
+                create: (_) => SyncStore(walletService: walletService),
+                dispose: (_, store) => store.dispose(),
+              ),
               ChangeNotifierProvider<GetTransactionsProvider>(create: (_) => GetTransactionsProvider())
             ],
             child: SwapPaymentDetailsPage(transactionDetails : settings.arguments as TransactionDetails),
@@ -740,7 +779,10 @@ class Router {
         return MaterialPageRoute<void>(builder: (context) {
           return MultiProvider(
             providers: [
-              Provider(create: (_) => SyncStore(walletService: walletService),),
+              Provider(
+                create: (_) => SyncStore(walletService: walletService),
+                dispose: (_, store) => store.dispose(),
+              ),
               ChangeNotifierProvider<GetTransactionsProvider>(create: (_) => GetTransactionsProvider())
             ],
             child: SwapTransactionPaymentDetailsPage(transactionDetails : settings.arguments as GetTransactionStatusWithWalletAddress),

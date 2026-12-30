@@ -25,14 +25,12 @@ class ActionListStore = ActionListBase with _$ActionListStore;
 abstract class ActionListBase with Store {
   ActionListBase(
       {required WalletService walletService,
-        required SettingsStore settingsStore,
-        required PriceStore priceStore,
+        required this._settingsStore,
+        required this._priceStore,
         required this.transactionFilterStore,
         required this.transactionDescriptions}):
         _transactions = <TransactionListItem>[],
-        _walletService = walletService,
-        _settingsStore = settingsStore,
-        _priceStore = priceStore
+        _walletService = walletService
   {
 
     if (walletService.currentWallet != null) {
@@ -85,12 +83,12 @@ abstract class ActionListBase with Store {
         fiat: _settingsStore.fiatCurrency);
     final price = _priceStore.prices[symbol];
 
-    _transactions.forEach((item) {
+    for(final item in _transactions) {
       final amount = calculateFiatAmountRaw(
           cryptoAmount: belDexAmountToDouble(item.transaction.amount),
           price: price);
       item.transaction.changeFiatAmount(amount);
-    });
+    }
 
     return _transactions;
   }
@@ -100,11 +98,11 @@ abstract class ActionListBase with Store {
 
   @computed
   List<ActionListItem> get items {
-    final _items = <ActionListItem>[];
+    final items = <ActionListItem>[];
 
-    _items.addAll(transactionFilterStore.filtered(transactions: transactions));
+    items.addAll(transactionFilterStore.filtered(transactions: transactions));
 
-    return formattedItemsList(_items);
+    return formattedItemsList(items);
   }
 
   @computed
@@ -123,30 +121,21 @@ abstract class ActionListBase with Store {
   StreamSubscription<Account>? _onAccountChangeSubscription;
   late StreamSubscription<BoxEvent> _onTransactionDescriptions;
 
-//  @override
-//  void dispose() {
-//    if (_onTransactionsChangeSubscription != null) {
-//      _onTransactionsChangeSubscription.cancel();
-//    }
-//
-//    if (_onAccountChangeSubscription != null) {
-//      _onAccountChangeSubscription.cancel();
-//    }
-//
-//    _onTransactionDescriptions?.cancel();
-//    _onWalletChangeSubscription.cancel();
-//    _onTradesChanged?.cancel();
-//    super.dispose();
-//  }
+  void dispose() {
+    unawaited(_onTransactionsChangeSubscription?.cancel());
+    unawaited(_onAccountChangeSubscription?.cancel());
+    unawaited(_onTransactionDescriptions.cancel());
+    unawaited(_onWalletChangeSubscription.cancel());
+  }
 
   Future _updateTransactionsList() async {
     if(_history == null) {
       return;
     }
     // await _history.refresh();
-    final _transactions = await _history?.getAll();
-    if(_transactions !=null) {
-      await _setTransactions(_transactions);
+    final transactions = await _history?.getAll();
+    if(transactions !=null) {
+      await _setTransactions(transactions);
     }
   }
 
@@ -184,7 +173,7 @@ abstract class ActionListBase with Store {
                   (desc) => desc.id == transaction.id);
         }on StateError catch(_) {}
 
-        if (description != null && description.recipientAddress != null) {
+        if (description != null) {
           transaction.recipientAddress = description.recipientAddress;
         }
       }

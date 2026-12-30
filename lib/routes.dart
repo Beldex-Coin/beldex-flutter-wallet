@@ -49,6 +49,7 @@ class Routes {
   static const bnsUpdate = '/bns_update';
   static const bnsRenewal = '/bns_renewal';
   static const swapExchange = '/swapExchange';
+  static const swapOffers = '/swapOffers';
   static const swapWalletAddress = '/swapWalletAddress';
   static const swapPayment = '/swapPayment';
   static const swapPaymentDetails = '/swapPaymentDetails';

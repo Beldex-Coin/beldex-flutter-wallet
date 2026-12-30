@@ -1522,7 +1522,7 @@ abstract class AppLocalizations {
   /// No description provided for @service_fee.
   ///
   /// In en, this message translates to:
-  /// **'Service Fee 0.25%'**
+  /// **'Service Fee'**
   String get service_fee;
 
   /// No description provided for @settings_allow_biometric_authentication.
@@ -1744,7 +1744,7 @@ abstract class AppLocalizations {
   /// No description provided for @swap_funds_not_received.
   ///
   /// In en, this message translates to:
-  /// **'The funds were not received within 3 hours. Please check the rates and create a new transaction'**
+  /// **'The funds were not received in time. Please check the rates and create a new transaction'**
   String get swap_funds_not_received;
 
   /// No description provided for @swap_i_agree_with.
@@ -1810,7 +1810,7 @@ abstract class AppLocalizations {
   /// No description provided for @swap_send_funds_notice.
   ///
   /// In en, this message translates to:
-  /// **'You Have 3 Hours to send funds otherwise the transaction will be cancelled automatically.\n\nThe exchange will be initiated once the funds are received.'**
+  /// **'Send the funds before the time remaining runs out, otherwise the transaction will be cancelled automatically.\n\nThe exchange will be initiated once the funds are received.'**
   String get swap_send_funds_notice;
 
   /// No description provided for @swap_send_funds_to_address_below.
@@ -1822,7 +1822,7 @@ abstract class AppLocalizations {
   /// No description provided for @swap_service_fee.
   ///
   /// In en, this message translates to:
-  /// **'Service fee 0.25%'**
+  /// **'Service fee'**
   String get swap_service_fee;
 
   /// No description provided for @swap_start_over.
@@ -2982,6 +2982,408 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Spanish'**
   String get seed_language_spanish;
+
+  /// No description provided for @swap_status_verifying.
+  ///
+  /// In en, this message translates to:
+  /// **'Verifying'**
+  String get swap_status_verifying;
+
+  /// No description provided for @swap_refund_required.
+  ///
+  /// In en, this message translates to:
+  /// **'{partner} needs a refund address for this exchange.'**
+  String swap_refund_required(String partner);
+
+  /// No description provided for @swap_offer_changed.
+  ///
+  /// In en, this message translates to:
+  /// **'The offer has changed'**
+  String get swap_offer_changed;
+
+  /// No description provided for @swap_offer_changed_body.
+  ///
+  /// In en, this message translates to:
+  /// **'The best offer is now {partner}: about {amount}. Use it, then confirm again?'**
+  String swap_offer_changed_body(String partner, String amount);
+
+  /// No description provided for @swap_use_new_offer.
+  ///
+  /// In en, this message translates to:
+  /// **'Use new offer'**
+  String get swap_use_new_offer;
+
+  /// No description provided for @swap_no_offers.
+  ///
+  /// In en, this message translates to:
+  /// **'No offers for this pair and amount.'**
+  String get swap_no_offers;
+
+  /// No description provided for @swap_fixed_rate.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed Exchange Rate'**
+  String get swap_fixed_rate;
+
+  /// No description provided for @swap_fixed_rate_description.
+  ///
+  /// In en, this message translates to:
+  /// **'The fixed rate is locked for a short time, so you receive the amount shown.'**
+  String get swap_fixed_rate_description;
+
+  /// No description provided for @swap_view_offers.
+  ///
+  /// In en, this message translates to:
+  /// **'View offers'**
+  String get swap_view_offers;
+
+  /// No description provided for @swap_quick_exchange.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick exchange'**
+  String get swap_quick_exchange;
+
+  /// No description provided for @swap_view_offers_caption.
+  ///
+  /// In en, this message translates to:
+  /// **'View offers compares live rates from every partner exchange. Quick exchange picks the best offer for you.'**
+  String get swap_view_offers_caption;
+
+  /// No description provided for @swap_rates_by.
+  ///
+  /// In en, this message translates to:
+  /// **'Rates by SwapSpace'**
+  String get swap_rates_by;
+
+  /// No description provided for @swap_about_rates.
+  ///
+  /// In en, this message translates to:
+  /// **'SwapSpace collects offers from partner exchanges. The exchange you choose carries out your swap under its own terms and may ask for identity checks.'**
+  String get swap_about_rates;
+
+  /// No description provided for @swap_choose_offer.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an offer'**
+  String get swap_choose_offer;
+
+  /// No description provided for @swap_refresh_in.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh in {seconds} s'**
+  String swap_refresh_in(String seconds);
+
+  /// No description provided for @swap_refresh_seconds.
+  ///
+  /// In en, this message translates to:
+  /// **'{seconds} s'**
+  String swap_refresh_seconds(String seconds);
+
+  /// No description provided for @swap_you_get_best.
+  ///
+  /// In en, this message translates to:
+  /// **'You get (best)'**
+  String get swap_you_get_best;
+
+  /// No description provided for @swap_all.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get swap_all;
+
+  /// No description provided for @swap_float.
+  ///
+  /// In en, this message translates to:
+  /// **'Float'**
+  String get swap_float;
+
+  /// No description provided for @swap_fixed.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed'**
+  String get swap_fixed;
+
+  /// No description provided for @swap_offer_count.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 offer} other{{count} offers}}'**
+  String swap_offer_count(int count);
+
+  /// No description provided for @swap_best_rate_first.
+  ///
+  /// In en, this message translates to:
+  /// **'Best rate first'**
+  String get swap_best_rate_first;
+
+  /// No description provided for @swap_float_offer_count.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 floating rate offer} other{{count} floating rate offers}}'**
+  String swap_float_offer_count(int count);
+
+  /// No description provided for @swap_fixed_offer_count.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 fixed rate offer} other{{count} fixed rate offers}}'**
+  String swap_fixed_offer_count(int count);
+
+  /// No description provided for @swap_you_get_best_fixed.
+  ///
+  /// In en, this message translates to:
+  /// **'You get (best fixed)'**
+  String get swap_you_get_best_fixed;
+
+  /// No description provided for @swap_float_rate_note.
+  ///
+  /// In en, this message translates to:
+  /// **'Floating rate: the final amount can change with the market until the swap completes.'**
+  String get swap_float_rate_note;
+
+  /// No description provided for @swap_fixed_rate_note.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed rate: you receive the exact amount shown once you continue.'**
+  String get swap_fixed_rate_note;
+
+  /// No description provided for @swap_top_rate.
+  ///
+  /// In en, this message translates to:
+  /// **'Top rate'**
+  String get swap_top_rate;
+
+  /// No description provided for @swap_fastest.
+  ///
+  /// In en, this message translates to:
+  /// **'Fastest'**
+  String get swap_fastest;
+
+  /// No description provided for @swap_eta.
+  ///
+  /// In en, this message translates to:
+  /// **'ETA {duration} min'**
+  String swap_eta(String duration);
+
+  /// No description provided for @swap_kyc.
+  ///
+  /// In en, this message translates to:
+  /// **'KYC {level}'**
+  String swap_kyc(String level);
+
+  /// No description provided for @swap_min_amount_offer.
+  ///
+  /// In en, this message translates to:
+  /// **'Min {amount}'**
+  String swap_min_amount_offer(String amount);
+
+  /// No description provided for @swap_max_amount_offer.
+  ///
+  /// In en, this message translates to:
+  /// **'Max {amount}'**
+  String swap_max_amount_offer(String amount);
+
+  /// No description provided for @swap_amount_below_limit.
+  ///
+  /// In en, this message translates to:
+  /// **'Your amount is below this limit'**
+  String get swap_amount_below_limit;
+
+  /// No description provided for @swap_amount_above_limit.
+  ///
+  /// In en, this message translates to:
+  /// **'Your amount is above this limit'**
+  String get swap_amount_above_limit;
+
+  /// No description provided for @swap_quick_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'We picked the best available offer for your pair.'**
+  String get swap_quick_subtitle;
+
+  /// No description provided for @swap_rate_type.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate type'**
+  String get swap_rate_type;
+
+  /// No description provided for @swap_estimated_time_label.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated time'**
+  String get swap_estimated_time_label;
+
+  /// No description provided for @swap_minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{duration} min'**
+  String swap_minutes(String duration);
+
+  /// No description provided for @swap_fees.
+  ///
+  /// In en, this message translates to:
+  /// **'Fees'**
+  String get swap_fees;
+
+  /// No description provided for @swap_fees_included.
+  ///
+  /// In en, this message translates to:
+  /// **'All fees included'**
+  String get swap_fees_included;
+
+  /// No description provided for @swap_rate_refresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate refresh'**
+  String get swap_rate_refresh;
+
+  /// No description provided for @swap_continue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get swap_continue;
+
+  /// No description provided for @swap_see_all_offers.
+  ///
+  /// In en, this message translates to:
+  /// **'See all offers'**
+  String get swap_see_all_offers;
+
+  /// No description provided for @swap_next_add_address.
+  ///
+  /// In en, this message translates to:
+  /// **'Next, add your {currency} wallet address.'**
+  String swap_next_add_address(String currency);
+
+  /// No description provided for @swap_select_coin_send.
+  ///
+  /// In en, this message translates to:
+  /// **'Select coin to send'**
+  String get swap_select_coin_send;
+
+  /// No description provided for @swap_select_coin_get.
+  ///
+  /// In en, this message translates to:
+  /// **'Select coin to get'**
+  String get swap_select_coin_get;
+
+  /// No description provided for @swap_search_coin.
+  ///
+  /// In en, this message translates to:
+  /// **'Search token name or address'**
+  String get swap_search_coin;
+
+  /// No description provided for @swap_network.
+  ///
+  /// In en, this message translates to:
+  /// **'Network'**
+  String get swap_network;
+
+  /// No description provided for @swap_more.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get swap_more;
+
+  /// No description provided for @swap_category.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get swap_category;
+
+  /// No description provided for @swap_rwa.
+  ///
+  /// In en, this message translates to:
+  /// **'RWA'**
+  String get swap_rwa;
+
+  /// No description provided for @swap_private.
+  ///
+  /// In en, this message translates to:
+  /// **'Private'**
+  String get swap_private;
+
+  /// No description provided for @swap_hot.
+  ///
+  /// In en, this message translates to:
+  /// **'Hot'**
+  String get swap_hot;
+
+  /// No description provided for @swap_most_popular.
+  ///
+  /// In en, this message translates to:
+  /// **'Most popular'**
+  String get swap_most_popular;
+
+  /// No description provided for @swap_all_coins.
+  ///
+  /// In en, this message translates to:
+  /// **'All coins'**
+  String get swap_all_coins;
+
+  /// No description provided for @swap_search_results.
+  ///
+  /// In en, this message translates to:
+  /// **'Search results'**
+  String get swap_search_results;
+
+  /// No description provided for @swap_found_count.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} found'**
+  String swap_found_count(int count);
+
+  /// No description provided for @swap_coins_on.
+  ///
+  /// In en, this message translates to:
+  /// **'Coins on {network}'**
+  String swap_coins_on(String network);
+
+  /// No description provided for @swap_select_network.
+  ///
+  /// In en, this message translates to:
+  /// **'Select network'**
+  String get swap_select_network;
+
+  /// No description provided for @swap_search_network.
+  ///
+  /// In en, this message translates to:
+  /// **'Search a network'**
+  String get swap_search_network;
+
+  /// No description provided for @swap_back_to_coins.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to coins'**
+  String get swap_back_to_coins;
+
+  /// No description provided for @swap_no_coins_found.
+  ///
+  /// In en, this message translates to:
+  /// **'No coins found'**
+  String get swap_no_coins_found;
+
+  /// No description provided for @swap_no_coins_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the spelling, switch the network to All, or paste the token address.'**
+  String get swap_no_coins_hint;
+
+  /// No description provided for @swap_clear_search.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get swap_clear_search;
+
+  /// No description provided for @swap_no_networks_found.
+  ///
+  /// In en, this message translates to:
+  /// **'No networks found'**
+  String get swap_no_networks_found;
+
+  /// No description provided for @swap_no_networks_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the spelling, or try the network\'s short code, such as BDX.'**
+  String get swap_no_networks_hint;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

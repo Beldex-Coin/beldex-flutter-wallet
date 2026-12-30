@@ -54,7 +54,8 @@ void main() async {
 
     final secureStorage = FlutterSecureStorage(
       aOptions: AndroidOptions(
-        encryptedSharedPreferences: true,
+        migrateOnAlgorithmChange: true,
+        resetOnError: false,
       ),
     );
     final transactionDescriptionsBoxKey = await getEncryptionKey(
@@ -235,9 +236,18 @@ void main() async {
       Provider(create: (_) => userService),
       Provider(create: (_) => settingsStore),
       Provider(create: (_) => priceStore),
-      Provider(create: (_) => walletStore),
-      Provider(create: (_) => syncStore),
-      Provider(create: (_) => balanceStore),
+      Provider(
+        create: (_) => walletStore,
+        dispose: (_, store) => store.dispose(),
+      ),
+      Provider(
+        create: (_) => syncStore,
+        dispose: (_, store) => store.dispose(),
+      ),
+      Provider(
+        create: (_) => balanceStore,
+        dispose: (_, store) => store.dispose(),
+      ),
       Provider(create: (_) => authenticationStore),
       Provider(create: (_) => contacts),
       Provider(create: (_) => nodes),
@@ -428,7 +438,7 @@ class BeldexWalletApp extends StatefulWidget {
   }
 
   @override
-  _BeldexWalletAppState createState() => _BeldexWalletAppState();
+  State<BeldexWalletApp> createState() => _BeldexWalletAppState();
 }
 
 class _BeldexWalletAppState extends State<BeldexWalletApp> {
@@ -545,8 +555,9 @@ class MaterialAppWithTheme extends StatelessWidget {
           for (var locale in supported) {
             if (locale.languageCode == userLocale.languageCode &&
                 (locale.countryCode == null ||
-                    locale.countryCode! == userLocale.countryCode))
+                    locale.countryCode! == userLocale.countryCode)) {
               return userLocale;
+            }
           }
         }
         return Locale('en');

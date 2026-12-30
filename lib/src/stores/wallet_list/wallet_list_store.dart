@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:mobx/mobx.dart';
 import 'package:beldex_wallet/src/wallet/wallet_description.dart';
 import 'package:beldex_wallet/src/domain/services/wallet_list_service.dart';
@@ -11,9 +10,8 @@ class WalletListStore = WalletListStoreBase with _$WalletListStore;
 abstract class WalletListStoreBase with Store {
   WalletListStoreBase(
   {required WalletListService walletListService,
-  required WalletService walletService}):
-_walletListService = walletListService,
-_walletService = walletService
+  required this._walletService}):
+_walletListService = walletListService
   {
     walletListService.getAll().then((walletList) => wallets = walletList);
   }
@@ -21,8 +19,8 @@ _walletService = walletService
   @observable
   List<WalletDescription> wallets = [];
 
-  WalletListService _walletListService;
-  WalletService _walletService;
+  final WalletListService _walletListService;
+  final WalletService _walletService;
 
   bool isCurrentWallet(WalletDescription wallet) =>
       _walletService.description?.name == wallet.name;

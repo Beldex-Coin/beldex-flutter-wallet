@@ -41,7 +41,7 @@ class SwapDatabaseManager {
   Future<Database> _open(String dbPath) {
     return openDatabase(
       dbPath,
-      version: 1,
+      version: 2,
       onConfigure: (db) async {
         try {
           await db.execute('PRAGMA journal_mode = WAL');
@@ -52,6 +52,17 @@ class SwapDatabaseManager {
       },
       onCreate: (db, version) async {
         await _createTables(db);
+      },
+      onUpgrade: (db, oldVersion, newVersion) async {
+        if (oldVersion < 2) {
+          final columns = await db.rawQuery('PRAGMA table_info(swap_transactions_history)');
+          final hasPartner =
+              columns.any((column) => column['name'] == 'partner');
+          if (!hasPartner) {
+            await db.execute(
+                'ALTER TABLE swap_transactions_history ADD COLUMN partner TEXT');
+          }
+        }
       },
     );
   }
@@ -83,6 +94,7 @@ class SwapDatabaseManager {
         amount_to REAL,
         network_fee REAL DEFAULT 0,
         platform_fee REAL DEFAULT 0,
+        partner TEXT,
         raw_response TEXT,
         created_at INTEGER NOT NULL,
         updated_at INTEGER NOT NULL,
@@ -146,6 +158,7 @@ class SwapDatabaseManager {
       'amount_to': tx['amount_to'] != null ? _toNum(tx['amount_to']) : null,
       'network_fee': tx['network_fee'] != null ? _toNum(tx['network_fee']) : 0,
       'platform_fee': tx['platform_fee'] != null ? _toNum(tx['platform_fee']) : 0,
+      'partner': tx['partner'] ?? '',
       'raw_response': _encryptField(_encodeRawResponse(tx['raw_response'])),
       'created_at': createdAt,
       'updated_at': tx['updated_at'] != null ? _toNum(tx['updated_at']).round() : now,
@@ -159,8 +172,8 @@ class SwapDatabaseManager {
       payload['payin_address'], payload['payin_address_memo'], payload['payout_address'],
       payload['payout_address_memo'], payload['refund_address'], payload['refund_status'],
       payload['refund_address_memo'], payload['amount_from'], payload['amount_to'],
-      payload['network_fee'], payload['platform_fee'], payload['raw_response'],
-      payload['created_at'], payload['updated_at'],
+      payload['network_fee'], payload['platform_fee'], payload['partner'],
+      payload['raw_response'], payload['created_at'], payload['updated_at'],
     ];
 
     await db.rawInsert('''
@@ -170,8 +183,8 @@ class SwapDatabaseManager {
         payin_address, payin_address_memo, payout_address, payout_address_memo,
         refund_address, refund_status, refund_address_memo,
         amount_from, amount_to, network_fee, platform_fee,
-        raw_response, created_at, updated_at
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        partner, raw_response, created_at, updated_at
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
       ON CONFLICT(exchange, txn_id) DO UPDATE SET
         wallet_address = COALESCE(NULLIF(excluded.wallet_address, ''), swap_transactions_history.wallet_address),
         txn_status = excluded.txn_status,
@@ -194,6 +207,7 @@ class SwapDatabaseManager {
         amount_to = COALESCE(excluded.amount_to, swap_transactions_history.amount_to),
         network_fee = COALESCE(excluded.network_fee, swap_transactions_history.network_fee),
         platform_fee = COALESCE(excluded.platform_fee, swap_transactions_history.platform_fee),
+        partner = COALESCE(NULLIF(excluded.partner, ''), swap_transactions_history.partner),
         raw_response = COALESCE(excluded.raw_response, swap_transactions_history.raw_response),
         created_at = swap_transactions_history.created_at,
         updated_at = excluded.updated_at

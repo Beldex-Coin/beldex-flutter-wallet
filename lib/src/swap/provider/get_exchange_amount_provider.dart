@@ -22,7 +22,7 @@ class GetExchangeAmountProvider with ChangeNotifier {
     loading = true;
     // Keep the last known pair state during the request so the build gate
     // doesn't fall through to a blank box while the rate call is in flight.
-    if(!_disposed) notifyListeners();
+    if (!_disposed) notifyListeners();
     try {
       _service = ExchangeManager.selectedService;
       if (_service == null) {
@@ -33,7 +33,7 @@ class GetExchangeAmountProvider with ChangeNotifier {
         fromNetwork: params['fromNetwork'] ?? '',
         toCurrency: params['to'] ?? '',
         toNetwork: params['toNetwork'] ?? '',
-        amount: params['amountFrom'] ?? params['amount'] ?? '0'
+        amount: params['amountFrom'] ?? params['amount'] ?? '0',
       );
       if (response != null) {
         data = response;
@@ -50,37 +50,24 @@ class GetExchangeAmountProvider with ChangeNotifier {
       print('get exchange amount api error: $msg');
       // Unsupported/troubled pairs (e.g. "Pair ... not active",
       // "not available on QuickEX") keep the screen visible instead of blank.
-      _pairUnsupported = RegExp(r'pair(?:.*?)\bnot (?:active|found)\b', caseSensitive: false)
-              .hasMatch(msg) ||
+      _pairUnsupported =
+          RegExp(
+            r'pair(?:.*?)\bnot (?:active|found)\b',
+            caseSensitive: false,
+          ).hasMatch(msg) ||
           msg.toLowerCase().contains('not available on quickex');
     } finally {
       loading = false;
-      if(!_disposed) notifyListeners();
+      if (!_disposed) notifyListeners();
     }
-  }
-
-  void updateLoadingStatus(value){
-    this.loading = value;
-    if(_disposed) return ;
-    notifyListeners();
-  }
-
-  void setTransactionStatus(status){
-    this.transactionStatus = status;
-    if(_disposed) return ;
-    notifyListeners();
-  }
-
-  bool getTransactionStatus(){
-    return this.transactionStatus;
   }
 
   @override
   void dispose() {
     try {
-      this._disposed = true;
+      _disposed = true;
       super.dispose();
-    } catch(ex) {
+    } catch (ex) {
       print("Exception-> $ex");
     }
   }

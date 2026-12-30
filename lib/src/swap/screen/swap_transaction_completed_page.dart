@@ -4,7 +4,6 @@ import 'package:beldex_wallet/l10n.dart';
 import 'package:beldex_wallet/src/screens/base_page.dart';
 import 'package:beldex_wallet/src/stores/settings/settings_store.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -101,7 +100,7 @@ class _SwapTransactionCompletedHomeState
             .getTransactionsData(
                 context,
                 {
-                  "id": "${transactionStatus.transactionModel.txnId}",
+                  "id": transactionStatus.transactionModel.txnId,
                   "destinationAddress":
                       "${transactionStatus.transactionModel.payoutAddress}"
                 },
@@ -113,10 +112,10 @@ class _SwapTransactionCompletedHomeState
 
   @override
   Widget build(BuildContext context) {
-    final _screenWidth = MediaQuery.sizeOf(context).width;
-    final _screenHeight = MediaQuery.sizeOf(context).height;
+    final screenWidth = MediaQuery.sizeOf(context).width;
+    final screenHeight = MediaQuery.sizeOf(context).height;
     final settingsStore = Provider.of<SettingsStore>(context);
-    final _scrollController = ScrollController(keepScrollOffset: true);
+    final scrollController = ScrollController(keepScrollOffset: true);
     return Consumer<NetworkProvider>(
         builder: (context, networkProvider, child) {
       return Consumer<GetTransactionsProvider>(
@@ -130,13 +129,13 @@ class _SwapTransactionCompletedHomeState
 
         if (getTransactionsProvider.error != null ||
             !networkProvider.isConnected) {
-          return noInternet(settingsStore, _screenWidth, tr(context));
+          return noInternet(settingsStore, screenWidth, tr(context));
         }
 
         if (getTransactionsProvider.loading == false &&
             getTransactionsProvider.data!.result!.isNotEmpty) {
-          return body(_screenWidth, _screenHeight, settingsStore,
-              _scrollController, getTransactionsProvider.data, networkProvider);
+          return body(screenWidth, screenHeight, settingsStore,
+              scrollController, getTransactionsProvider.data, networkProvider);
         }
 
         return SizedBox();
@@ -145,10 +144,10 @@ class _SwapTransactionCompletedHomeState
   }
 
   Widget body(
-    double _screenWidth,
-    double _screenHeight,
+    double screenWidth,
+    double screenHeight,
     SettingsStore settingsStore,
-    ScrollController _scrollController,
+    ScrollController scrollController,
     GetTransactionsModel? transactionModel,
     NetworkProvider networkProvider,
   ) {
@@ -186,7 +185,7 @@ class _SwapTransactionCompletedHomeState
                   ),
                   child: Container(
                     padding: const EdgeInsetsDirectional.all(15.0),
-                    width: _screenWidth,
+                    width: screenWidth,
                     height: double.infinity,
                     child: exchangeCompletedScreen(
                         settingsStore, transactionModel, networkProvider),
@@ -205,7 +204,7 @@ class _SwapTransactionCompletedHomeState
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        PairsWidget(
+        pairsWidget(
             settingsStore: settingsStore,
             from: transactionModel?.result![0].currencyFrom,
             to: transactionModel?.result![0].currencyTo),
@@ -411,9 +410,9 @@ class _SwapTransactionCompletedHomeState
                           ),
                           Text(
                             getDateAndTime(
-                              transactionModel.result![0].moneyReceived!,
+                              transactionModel.result![0].createdAt!,
                               locale:
-                                  Localizations.localeOf(context).languageCode,
+                              Localizations.localeOf(context).languageCode,
                             ),
                             style: TextStyle(
                                 fontSize: 14,
@@ -445,9 +444,9 @@ class _SwapTransactionCompletedHomeState
                           ),
                           Text(
                             getDateAndTime(
-                              transactionModel.result![0].moneySent!,
+                              transactionModel.result![0].createdAt!,
                               locale:
-                                  Localizations.localeOf(context).languageCode,
+                              Localizations.localeOf(context).languageCode,
                             ),
                             style: TextStyle(
                                 fontSize: 14,
@@ -546,7 +545,7 @@ class _SwapTransactionCompletedHomeState
                       height: 5,
                     ),
                     Text(
-                      transactionModel.result![0].payinAddress!,
+                      transactionModel.result![0].payoutAddress ?? '---',
                       style: TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w500,
@@ -559,7 +558,7 @@ class _SwapTransactionCompletedHomeState
               ),
               //Memo Details
               Visibility(
-                visible: transactionModel.result![0].payinExtraId != null,
+                visible: transactionModel.result![0].payoutExtraId != null,
                 child: Container(
                   width: MediaQuery.sizeOf(context).width,
                   margin: EdgeInsetsDirectional.only(top: 10),
@@ -567,7 +566,7 @@ class _SwapTransactionCompletedHomeState
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        transactionModel.result![0].payinExtraIdName ?? "---",
+                        'Memo',
                         style: TextStyle(
                             fontSize: 13,
                             fontWeight: FontWeight.w400,
@@ -579,7 +578,7 @@ class _SwapTransactionCompletedHomeState
                         height: 5,
                       ),
                       Text(
-                        transactionModel.result![0].payinExtraId ?? "---",
+                        transactionModel.result![0].payoutExtraId ?? "---",
                         style: TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.w500,
@@ -595,12 +594,15 @@ class _SwapTransactionCompletedHomeState
           ),
         ),
         //Input Hash and Output Hash
+        // Hidden until the order has at least one hash.
+        if ((transactionModel.result![0].payinHash ?? '').isNotEmpty ||
+            (transactionModel.result![0].payoutHash ?? '').isNotEmpty)
         ElevatedButton(
           onPressed: () {
             showAlertDialog(
               context,
-              transactionModel.result![0].payinHash!,
-              transactionModel.result![0].payoutHash!,
+              transactionModel.result![0].payinHash ?? '',
+              transactionModel.result![0].payoutHash ?? '',
             );
           },
           style: ElevatedButton.styleFrom(
@@ -751,11 +753,13 @@ class _SwapTransactionCompletedHomeState
                     height: 12,
                   ),
                   const SizedBox(width: 5),
-                  Expanded(
+                  // Flexible keeps the icon beside the text; Expanded pushed it
+                  // to the button's edge.
+                  Flexible(
                     child: Text(
                       tr(context).swap_new_transaction,
                       maxLines: 2,
-                      softWrap: false,
+                      softWrap: true,
                       overflow: TextOverflow.visible,
                       textAlign: TextAlign.center,
                       style: const TextStyle(

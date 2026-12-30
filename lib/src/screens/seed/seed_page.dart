@@ -4,8 +4,6 @@ import 'package:flutter_windowmanager_plus/flutter_windowmanager_plus.dart';
 import 'package:provider/provider.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:beldex_wallet/l10n.dart';
 import 'package:beldex_wallet/src/stores/wallet_seed/wallet_seed_store.dart';
@@ -50,10 +48,10 @@ class SeedPage extends BasePage {
 }
 
 class SeedDisplayWidget extends StatefulWidget {
-  SeedDisplayWidget({Key? key, this.onCloseCallback,required this.showSeed}) : super(key: key);
+  SeedDisplayWidget({super.key, this.onCloseCallback,required this.showSeed});
 
-  VoidCallback? onCloseCallback;
-  bool showSeed;
+  final VoidCallback? onCloseCallback;
+  final bool showSeed;
 
   @override
   State<SeedDisplayWidget> createState() => _SeedDisplayWidgetState();
@@ -85,21 +83,21 @@ class _SeedDisplayWidgetState extends State<SeedDisplayWidget> {
   Widget build(BuildContext context) {
     final settingsStore = Provider.of<SettingsStore>(context);
     final walletSeedStore = Provider.of<WalletSeedStore>(context);
-    String? _seed;
-    final _height = MediaQuery.sizeOf(context).height;
+    String? seed;
+    final height = MediaQuery.sizeOf(context).height;
     return ScrollableWithBottomSection(
       contentPadding: EdgeInsets.all(0),
       content: Container(
         padding: EdgeInsetsDirectional.only(start: 30.0, end: 30.0, bottom: 30.0),
         child: Observer(
           builder: (_) {
-            _seed = walletSeedStore.seed;
+            seed = walletSeedStore.seed;
             final isLoading = walletSeedStore.isLoading;
 
             if (isLoading) {
               return Center(
                 child: Padding(
-                  padding: EdgeInsetsDirectional.only(top: _height * 1 / 3),
+                  padding: EdgeInsetsDirectional.only(top: height * 1 / 3),
                   child: SizedBox(
                     width: 42,
                     height: 42,
@@ -114,367 +112,371 @@ class _SeedDisplayWidgetState extends State<SeedDisplayWidget> {
             }
 
             return Center(
-              child: _seed == '' || _seed == null
+              child: seed == '' || seed == null
                   ? Padding(
-                      padding: EdgeInsetsDirectional.only(top: _height * 1 / 3),
-                      child: RichText(
-                        textAlign: TextAlign.center,
-                        text: TextSpan(
-                            text: tr(context).note,
+                padding: EdgeInsetsDirectional.only(top: height * 1 / 3),
+                child: RichText(
+                  textAlign: TextAlign.center,
+                  text: TextSpan(
+                      text: tr(context).note,
+                      style: TextStyle(
+                          backgroundColor: Colors.transparent,
+                          color: Color(0xffFF3131),
+                          fontSize: 15,
+                          fontWeight: FontWeight.w400),
+                      children: [
+                        TextSpan(
+                            text: tr(context)
+                                .youCantViewTheSeedBecauseYouveRestoredUsingKeys,
                             style: TextStyle(
                                 backgroundColor: Colors.transparent,
-                                color: Color(0xffFF3131),
                                 fontSize: 15,
-                                fontWeight: FontWeight.w400),
+                                fontWeight: FontWeight.w400,
+                                color: settingsStore.isDarkTheme
+                                    ? Color(0xffD9D9D9)
+                                    : Color(0xff909090)))
+                      ]),
+                ),
+              )
+                  : Column(
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  SizedBox(height: height * 0.20 / 3),
+                  Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: <Widget>[
+                      Padding(
+                        padding: const EdgeInsetsDirectional.only(
+                            start: 10.0, end: 10.0),
+                        child: RichText(
+                          textAlign: TextAlign.center,
+                          text: TextSpan(
+                              text: tr(context).note,
+                              style: TextStyle(
+                                  backgroundColor: Colors.transparent,
+                                  color: Color(0xffFF3131),
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.w400),
+                              children: [
+                                TextSpan(
+                                    text: ' ${tr(context).neverShareYourSeedToAnyoneCheckYourSurroundingsTo}',
+                                    style: TextStyle(
+                                        backgroundColor: Colors.transparent,
+                                        fontSize: 15,
+                                        fontWeight: FontWeight.w400,
+                                        color: settingsStore
+                                            .isDarkTheme
+                                            ? Color(0xffD9D9D9)
+                                            : Color(0xff909090)))
+                              ]),
+                        ),
+                      ),
+                      SizedBox(
+                        height: height * 0.10 / 3,
+                      ),
+                      Text(
+                        walletSeedStore.name,
+                        style: TextStyle(
+                          backgroundColor: Colors.transparent,
+                          fontWeight: FontWeight.w800,
+                          fontSize: 20,
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      SizedBox(
+                        height: 15,
+                      ),
+                      Container(
+                        // height:
+                        //     MediaQuery.sizeOf(context).height *
+                        //         0.50 /
+                        //         3,
+                          padding: EdgeInsetsDirectional.all(15),
+                          decoration: BoxDecoration(
+                              color: settingsStore.isDarkTheme
+                                  ? Color(0xff272733)
+                                  : Color(0xffEDEDED),
+                              borderRadius:
+                              BorderRadius.circular(10.0)),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
                             children: [
-                              TextSpan(
-                                  text: tr(context)
-                                      .youCantViewTheSeedBecauseYouveRestoredUsingKeys,
+                              Text(walletSeedStore.seed,
+                                  textAlign: TextAlign.center,
                                   style: TextStyle(
                                       backgroundColor: Colors.transparent,
                                       fontSize: 15,
-                                      fontWeight: FontWeight.w400,
-                                      color: settingsStore.isDarkTheme
-                                          ? Color(0xffD9D9D9)
-                                          : Color(0xff909090)))
-                            ]),
+                                      color:
+                                      settingsStore.isDarkTheme
+                                          ? Color(0xffE2E2E2)
+                                          : Color(0xff373737))),
+                            ],
+                          )),
+                      SizedBox(
+                        height: height * 0.10 / 3,
                       ),
-                    )
-                  : Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: <Widget>[
-                        SizedBox(height: _height * 0.20 / 3),
-                        Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: <Widget>[
-                            Padding(
-                              padding: const EdgeInsetsDirectional.only(
-                                  start: 10.0, end: 10.0),
-                              child: RichText(
-                                textAlign: TextAlign.center,
-                                text: TextSpan(
-                                    text: tr(context).note,
-                                    style: TextStyle(
-                                        backgroundColor: Colors.transparent,
-                                        color: Color(0xffFF3131),
-                                        fontSize: 15,
-                                        fontWeight: FontWeight.w400),
+                      Padding(
+                        padding: const EdgeInsetsDirectional.only(start:8.0, top: 15.0, end:8.0, bottom: 10.0),
+                        child: !widget.showSeed
+                            ? Row(
+                          children: [
+                            Expanded(
+                              flex: 2,
+                              child: ElevatedButton(
+                                  onPressed: !isCopied
+                                      ? () async {
+                                    setState(() {
+                                      isCopied = true;
+                                    });
+                                    await ClipboardHelper.copyWithAutoClear(seed!);
+                                    await Fluttertoast.showToast(
+                                      msg: tr(context)
+                                          .copied,
+                                      toastLength: Toast.LENGTH_SHORT,
+                                      gravity: ToastGravity.BOTTOM,
+                                      // Toast gravity (top, center, or bottom)
+                                      textColor: settingsStore.isDarkTheme ? Colors.black : Colors.white, // Text color
+                                      backgroundColor: settingsStore.isDarkTheme ? Colors.grey.shade50 :Colors.grey.shade900, // Background color
+                                    );
+                                  }
+                                      : null,
+                                  style: ElevatedButton
+                                      .styleFrom(
+                                    backgroundColor: isCopied
+                                        ? settingsStore
+                                        .isDarkTheme
+                                        ? Color(
+                                        0xff272733)
+                                        : Color(
+                                        0xffE8E8E8)
+                                        : Color(0xff0BA70F),
+                                    minimumSize: const Size.fromHeight(58),
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 4,
+                                      vertical: 9,
+                                    ),
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(10),
+                                    ),
+                                  ),
+                                  child: Row(
+                                    mainAxisAlignment:
+                                    MainAxisAlignment
+                                        .center,
                                     children: [
-                                      TextSpan(
-                                          text: ' ${tr(context).neverShareYourSeedToAnyoneCheckYourSurroundingsTo}',
-                                          style: TextStyle(
+                                      Flexible(
+                                        child: Text(
+                                            tr(context)
+                                                .copySeed,
+                                            softWrap: true,
+                                            overflow:
+                                            TextOverflow
+                                                .visible,
+                                            maxLines: 2,
+                                            textAlign:
+                                            TextAlign
+                                                .center,
+                                            style: TextStyle(
                                               backgroundColor: Colors.transparent,
-                                              fontSize: 15,
-                                              fontWeight: FontWeight.w400,
-                                              color: settingsStore
+                                              fontSize: 14,
+                                              fontWeight:
+                                              FontWeight
+                                                  .bold,
+                                              color: isCopied
+                                                  ? settingsStore
                                                   .isDarkTheme
-                                                  ? Color(0xffD9D9D9)
-                                                  : Color(0xff909090)))
+                                                  ? Color(
+                                                  0xff6C6C78)
+                                                  : Color(
+                                                  0xffB2B2B6)
+                                                  : Colors
+                                                  .white,
+                                            )),
+                                      ),
+                                      Padding(
+                                        padding:
+                                        const EdgeInsetsDirectional.symmetric(horizontal: 8.0),
+                                        child: Icon(
+                                          Icons.copy,
+                                          color: isCopied
+                                              ? settingsStore
+                                              .isDarkTheme
+                                              ? Color(
+                                              0xff6C6C78)
+                                              : Color(
+                                              0xffB2B2B6)
+                                              : Colors.white,
+                                        ),
+                                      )
+                                    ],
+                                  )),
+                            ),
+                            SizedBox(
+                              width: 8,
+                            ),
+                            Expanded(
+                              flex: 1,
+                              child: ElevatedButton(
+                                onPressed: () {
+                                  SharePlus.instance.share(
+                                    ShareParams(
+                                      text: seed!,
+                                      subject: tr(context).seed_share,
+                                    ),
+                                  );
+                                },
+                                style: ElevatedButton.styleFrom(
+                                  backgroundColor: const Color(0xff2979FB),
+                                  minimumSize: const Size.fromHeight(58),
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 4,
+                                    vertical: 9,
+                                  ),
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(10),
+                                  ),
+                                ),
+                                child: Text(
+                                  tr(context).save,
+                                  maxLines: 2,
+                                  softWrap: false,
+                                  overflow: TextOverflow.visible,
+                                  textAlign: TextAlign.center,
+                                  style: const TextStyle(
+                                    backgroundColor: Colors.transparent,
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.bold,
+                                    color: Colors.white,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        )
+                            : Row(
+                          children: [
+                            Expanded(
+                              flex: 2,
+                              child: ElevatedButton(
+                                onPressed: () async {
+                                  setState(() {
+                                    isCopied = true;
+                                  });
+                                  await ClipboardHelper.copyWithAutoClear(seed!);
+                                  await Fluttertoast.showToast(
+                                    msg: tr(context).copied,
+                                    toastLength: Toast.LENGTH_SHORT,
+                                    gravity: ToastGravity.BOTTOM,
+                                    // Toast gravity (top, center, or bottom)
+                                    textColor: settingsStore.isDarkTheme ? Colors.black : Colors.white, // Text color
+                                    backgroundColor: settingsStore.isDarkTheme ? Colors.grey.shade50 :Colors.grey.shade900,
+                                  );
+                                },
+                                style:
+                                ElevatedButton.styleFrom(
+                                  backgroundColor: Color(0xff0BA70F),
+                                  minimumSize: const Size.fromHeight(58),
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 4,
+                                    vertical: 9,
+                                  ),
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(10),
+                                  ),
+                                ),
+                                child: Row(
+                                    mainAxisAlignment:
+                                    MainAxisAlignment
+                                        .center,
+                                    children: [
+                                      Flexible(
+                                        child: Text(
+                                            tr(context)
+                                                .copySeed,
+                                            softWrap: true,
+                                            overflow:
+                                            TextOverflow
+                                                .visible,
+                                            maxLines: 2,
+                                            textAlign:
+                                            TextAlign
+                                                .center,
+                                            style: TextStyle(
+                                              backgroundColor: Colors.transparent,
+                                              fontSize: 14,
+                                              fontWeight:
+                                              FontWeight
+                                                  .bold,
+                                              color:
+                                              Colors.white,
+                                            )),
+                                      ),
+                                      Padding(
+                                        padding:
+                                        const EdgeInsetsDirectional.symmetric(horizontal: 8.0),
+                                        child: Icon(
+                                          Icons.copy,
+                                          color: Colors.white,
+                                        ),
+                                      )
                                     ]),
                               ),
                             ),
                             SizedBox(
-                              height: _height * 0.10 / 3,
+                              width: 8,
                             ),
-                            Text(
-                              walletSeedStore.name,
-                              style: TextStyle(
-                                backgroundColor: Colors.transparent,
-                                fontWeight: FontWeight.w800,
-                                fontSize: 20,
+                            Expanded(
+                              flex: 1,
+                              child: ElevatedButton(
+                                onPressed: () {
+                                  SharePlus.instance.share(
+                                    ShareParams(
+                                      text: seed!,
+                                      subject: tr(context).seed_share,
+                                    ),
+                                  );
+                                },
+                                style: ElevatedButton.styleFrom(
+                                  backgroundColor: const Color(0xff2979FB),
+                                  minimumSize: const Size.fromHeight(58),
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 4,
+                                    vertical: 9,
+                                  ),
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(10),
+                                  ),
+                                ),
+                                child: Text(
+                                  tr(context).save,
+                                  maxLines: 2,
+                                  softWrap: false,
+                                  overflow: TextOverflow.visible,
+                                  textAlign: TextAlign.center,
+                                  style: const TextStyle(
+                                    backgroundColor: Colors.transparent,
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.bold,
+                                    color: Colors.white,
+                                  ),
+                                ),
                               ),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                            SizedBox(
-                              height: 15,
-                            ),
-                            Container(
-                              // height:
-                              //     MediaQuery.sizeOf(context).height *
-                              //         0.50 /
-                              //         3,
-                                padding: EdgeInsetsDirectional.all(15),
-                                decoration: BoxDecoration(
-                                    color: settingsStore.isDarkTheme
-                                        ? Color(0xff272733)
-                                        : Color(0xffEDEDED),
-                                    borderRadius:
-                                    BorderRadius.circular(10.0)),
-                                child: Column(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    Text(walletSeedStore.seed,
-                                        textAlign: TextAlign.center,
-                                        style: TextStyle(
-                                            backgroundColor: Colors.transparent,
-                                            fontSize: 15,
-                                            color:
-                                            settingsStore.isDarkTheme
-                                                ? Color(0xffE2E2E2)
-                                                : Color(0xff373737))),
-                                  ],
-                                )),
-                            SizedBox(
-                              height: _height * 0.10 / 3,
-                            ),
-                            Padding(
-                              padding: const EdgeInsetsDirectional.only(start:8.0, top: 15.0, end:8.0, bottom: 10.0),
-                              child: !widget.showSeed
-                                  ? Row(
-                                children: [
-                                  Expanded(
-                                    flex: 2,
-                                    child: ElevatedButton(
-                                        onPressed: !isCopied
-                                            ? () async {
-                                          setState(() {
-                                            isCopied = true;
-                                          });
-                                          await ClipboardHelper.copyWithAutoClear(_seed!);
-                                          await Fluttertoast.showToast(
-                                            msg: tr(context)
-                                                .copied,
-                                            toastLength: Toast.LENGTH_SHORT,
-                                            gravity: ToastGravity.BOTTOM,
-                                            // Toast gravity (top, center, or bottom)
-                                            textColor: settingsStore.isDarkTheme ? Colors.black : Colors.white, // Text color
-                                            backgroundColor: settingsStore.isDarkTheme ? Colors.grey.shade50 :Colors.grey.shade900, // Background color
-                                          );
-                                        }
-                                            : null,
-                                        style: ElevatedButton
-                                            .styleFrom(
-                                          backgroundColor: isCopied
-                                              ? settingsStore
-                                              .isDarkTheme
-                                              ? Color(
-                                              0xff272733)
-                                              : Color(
-                                              0xffE8E8E8)
-                                              : Color(0xff0BA70F),
-                                          minimumSize: const Size.fromHeight(58),
-                                          padding: const EdgeInsets.symmetric(
-                                            horizontal: 4,
-                                            vertical: 9,
-                                          ),
-                                          shape: RoundedRectangleBorder(
-                                            borderRadius: BorderRadius.circular(10),
-                                          ),
-                                        ),
-                                        child: Row(
-                                          mainAxisAlignment:
-                                          MainAxisAlignment
-                                              .center,
-                                          children: [
-                                            Flexible(
-                                              child: Text(
-                                                  tr(context)
-                                                      .copySeed,
-                                                  softWrap: true,
-                                                  overflow:
-                                                  TextOverflow
-                                                      .visible,
-                                                  maxLines: 2,
-                                                  textAlign:
-                                                  TextAlign
-                                                      .center,
-                                                  style: TextStyle(
-                                                    backgroundColor: Colors.transparent,
-                                                    fontSize: 14,
-                                                    fontWeight:
-                                                    FontWeight
-                                                        .bold,
-                                                    color: isCopied
-                                                        ? settingsStore
-                                                        .isDarkTheme
-                                                        ? Color(
-                                                        0xff6C6C78)
-                                                        : Color(
-                                                        0xffB2B2B6)
-                                                        : Colors
-                                                        .white,
-                                                  )),
-                                            ),
-                                            Padding(
-                                              padding:
-                                              const EdgeInsetsDirectional.symmetric(horizontal: 8.0),
-                                              child: Icon(
-                                                Icons.copy,
-                                                color: isCopied
-                                                    ? settingsStore
-                                                    .isDarkTheme
-                                                    ? Color(
-                                                    0xff6C6C78)
-                                                    : Color(
-                                                    0xffB2B2B6)
-                                                    : Colors.white,
-                                              ),
-                                            )
-                                          ],
-                                        )),
-                                  ),
-                                  SizedBox(
-                                    width: 8,
-                                  ),
-                                  Expanded(
-                                    flex: 1,
-                                    child: ElevatedButton(
-                                      onPressed: () {
-                                        Share.share(
-                                          _seed!,
-                                          subject: tr(context).seed_share,
-                                        );
-                                      },
-                                      style: ElevatedButton.styleFrom(
-                                        backgroundColor: const Color(0xff2979FB),
-                                        minimumSize: const Size.fromHeight(58),
-                                        padding: const EdgeInsets.symmetric(
-                                          horizontal: 4,
-                                          vertical: 9,
-                                        ),
-                                        shape: RoundedRectangleBorder(
-                                          borderRadius: BorderRadius.circular(10),
-                                        ),
-                                      ),
-                                      child: Text(
-                                        tr(context).save,
-                                        maxLines: 2,
-                                        softWrap: false,
-                                        overflow: TextOverflow.visible,
-                                        textAlign: TextAlign.center,
-                                        style: const TextStyle(
-                                          backgroundColor: Colors.transparent,
-                                          fontSize: 14,
-                                          fontWeight: FontWeight.bold,
-                                          color: Colors.white,
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              )
-                                  : Row(
-                                children: [
-                                  Expanded(
-                                    flex: 2,
-                                    child: ElevatedButton(
-                                      onPressed: () async {
-                                        setState(() {
-                                          isCopied = true;
-                                        });
-                                        await ClipboardHelper.copyWithAutoClear(_seed!);
-                                        await Fluttertoast.showToast(
-                                          msg: tr(context).copied,
-                                          toastLength: Toast.LENGTH_SHORT,
-                                          gravity: ToastGravity.BOTTOM,
-                                          // Toast gravity (top, center, or bottom)
-                                          textColor: settingsStore.isDarkTheme ? Colors.black : Colors.white, // Text color
-                                          backgroundColor: settingsStore.isDarkTheme ? Colors.grey.shade50 :Colors.grey.shade900,
-                                        );
-                                      },
-                                      style:
-                                      ElevatedButton.styleFrom(
-                                        backgroundColor: Color(0xff0BA70F),
-                                        minimumSize: const Size.fromHeight(58),
-                                        padding: const EdgeInsets.symmetric(
-                                          horizontal: 4,
-                                          vertical: 9,
-                                        ),
-                                        shape: RoundedRectangleBorder(
-                                          borderRadius: BorderRadius.circular(10),
-                                        ),
-                                      ),
-                                      child: Row(
-                                          mainAxisAlignment:
-                                          MainAxisAlignment
-                                              .center,
-                                          children: [
-                                            Flexible(
-                                              child: Text(
-                                                  tr(context)
-                                                      .copySeed,
-                                                  softWrap: true,
-                                                  overflow:
-                                                  TextOverflow
-                                                      .visible,
-                                                  maxLines: 2,
-                                                  textAlign:
-                                                  TextAlign
-                                                      .center,
-                                                  style: TextStyle(
-                                                    backgroundColor: Colors.transparent,
-                                                    fontSize: 14,
-                                                    fontWeight:
-                                                    FontWeight
-                                                        .bold,
-                                                    color:
-                                                    Colors.white,
-                                                  )),
-                                            ),
-                                            Padding(
-                                              padding:
-                                              const EdgeInsetsDirectional.symmetric(horizontal: 8.0),
-                                              child: Icon(
-                                                Icons.copy,
-                                                color: Colors.white,
-                                              ),
-                                            )
-                                          ]),
-                                    ),
-                                  ),
-                                  SizedBox(
-                                    width: 8,
-                                  ),
-                                  Expanded(
-                                    flex: 1,
-                                    child: ElevatedButton(
-                                      onPressed: () {
-                                        Share.share(
-                                          _seed!,
-                                          subject: tr(context).seed_share,
-                                        );
-                                      },
-                                      style: ElevatedButton.styleFrom(
-                                        backgroundColor: const Color(0xff2979FB),
-                                        minimumSize: const Size.fromHeight(58),
-                                        padding: const EdgeInsets.symmetric(
-                                          horizontal: 4,
-                                          vertical: 9,
-                                        ),
-                                        shape: RoundedRectangleBorder(
-                                          borderRadius: BorderRadius.circular(10),
-                                        ),
-                                      ),
-                                      child: Text(
-                                        tr(context).save,
-                                        maxLines: 2,
-                                        softWrap: false,
-                                        overflow: TextOverflow.visible,
-                                        textAlign: TextAlign.center,
-                                        style: const TextStyle(
-                                          backgroundColor: Colors.transparent,
-                                          fontSize: 14,
-                                          fontWeight: FontWeight.bold,
-                                          color: Colors.white,
-                                        ),
-                                      ),
-                                    ),
-                                  )
-                                ],
-                              ),
-                            ),
+                            )
                           ],
                         ),
-                      ],
-                    ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
             );
           },
         ),
       ),
       bottomSection:  Column(children: [
-        !widget.showSeed && !isCopied || _seed != null
+        !widget.showSeed && !isCopied || seed != null
             ? Padding(
           padding: const EdgeInsetsDirectional.all(8.0),
           child: Text(
@@ -485,7 +487,7 @@ class _SeedDisplayWidgetState extends State<SeedDisplayWidget> {
             : Container(),
         Row(children: [
           Expanded(
-            child: !widget.showSeed || _seed != null
+            child: !widget.showSeed || seed != null
                 ? Container(
               margin: EdgeInsetsDirectional.all(10),
               child: ElevatedButton(

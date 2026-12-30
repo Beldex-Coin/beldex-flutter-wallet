@@ -117,15 +117,15 @@ class _SwapExchangeTransactionHistoryHomeState extends State<SwapExchangeTransac
 
   @override
   Widget build(BuildContext context) {
-    final _screenWidth = MediaQuery.sizeOf(context).width;
-    final _screenHeight = MediaQuery.sizeOf(context).height;
+    final screenWidth = MediaQuery.sizeOf(context).width;
+    final screenHeight = MediaQuery.sizeOf(context).height;
     final settingsStore = Provider.of<SettingsStore>(context);
-    final _scrollController = ScrollController(keepScrollOffset: true);
+    final scrollController = ScrollController(keepScrollOffset: true);
     final walletStore = Provider.of<WalletStore>(context);
     if (_isLoading) {
       return Center(child: circularProgressBar(Color(0xff0BA70F), 4.0));
     }
-    return body(_screenWidth, _screenHeight, settingsStore, _scrollController, walletStore);
+    return body(screenWidth, screenHeight, settingsStore, scrollController, walletStore);
   }
 
   @override
@@ -133,7 +133,7 @@ class _SwapExchangeTransactionHistoryHomeState extends State<SwapExchangeTransac
     super.dispose();
   }
 
-  Widget body(double _screenWidth, double _screenHeight, SettingsStore settingsStore, ScrollController _scrollController, WalletStore walletStore){
+  Widget body(double screenWidth, double screenHeight, SettingsStore settingsStore, ScrollController scrollController, WalletStore walletStore){
     return _transactions.isNotEmpty ? LayoutBuilder(builder:
         (BuildContext context, BoxConstraints constraints) {
       return ConstrainedBox(
@@ -150,16 +150,16 @@ class _SwapExchangeTransactionHistoryHomeState extends State<SwapExchangeTransac
           ),
           child: Container(
             padding: const EdgeInsetsDirectional.all(15.0),
-            width: _screenWidth,
+            width: screenWidth,
             child: transactionHistoryScreen(
-                _screenWidth,
-                _screenHeight,
+                screenWidth,
+                screenHeight,
                 settingsStore,
                 _transactions, walletStore),
           ),
         ),
       );
-    }) : noTransactionsYet(settingsStore, _screenWidth, tr(context));
+    }) : noTransactionsYet(settingsStore, screenWidth, tr(context));
   }
 
   List<List<dynamic>> rows = [];
@@ -211,10 +211,13 @@ class _SwapExchangeTransactionHistoryHomeState extends State<SwapExchangeTransac
       final path = '${directory?.first.path}/${tr(context).swapTransactionReport}.csv';
       // Convert your CSV string to a Uint8List for downloading.
       final file = File(path);
-      await file.writeAsBytes(bytes).whenComplete(() {
-        final file = File(path);
-        Share.shareXFiles([XFile(file.path)]);
-      });
+      await file.writeAsBytes(bytes);
+
+      await SharePlus.instance.share(
+        ShareParams(
+          files: [XFile(file.path)],
+        ),
+      );
     }
     if(Platform.isIOS) {
       // Use application documents directory for cross-platform compatibility
@@ -225,7 +228,12 @@ class _SwapExchangeTransactionHistoryHomeState extends State<SwapExchangeTransac
       await file.writeAsBytes(bytes);
 
       // Share the file
-      await Share.shareXFiles([XFile(file.path)], text: tr(context).transactionReport);
+      await SharePlus.instance.share(
+        ShareParams(
+          files: [XFile(file.path)],
+          text: tr(context).transactionReport,
+        ),
+      );
     }
   }
 
@@ -292,7 +300,7 @@ class _SwapExchangeTransactionHistoryHomeState extends State<SwapExchangeTransac
                             Expanded(
                                 child: Padding(
                                   padding: const EdgeInsetsDirectional.only(start: 10),
-                                  child: false
+                                  child: /*false
                                       ? Row(
                                     crossAxisAlignment: CrossAxisAlignment.start,
                                     mainAxisAlignment:
@@ -322,31 +330,31 @@ class _SwapExchangeTransactionHistoryHomeState extends State<SwapExchangeTransac
                                       ),
                                     ],
                                   )
-                                      : Row(
-                                          mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
-                                          children: <Widget>[
-                                            Text(tr(context).exchangeAmount,
-                                                style: TextStyle(
-                                                    backgroundColor: Colors.transparent,
-                                                    fontSize: 12,
-                                                    fontWeight: FontWeight.w400,
-                                                    color: settingsStore.isDarkTheme
-                                                        ? Color(0xffAFAFBE)
-                                                        : Color(0xff737373))),
-                                            Text('${toStringAsFixed(result.amountFrom)} ${result.currencyFrom.toUpperCase()}',
-                                                style: TextStyle(
-                                                    backgroundColor:
-                                                    Colors.transparent,
-                                                    fontWeight: FontWeight.w800,
-                                                    fontSize: 14,
-                                                    color: settingsStore.isDarkTheme
-                                                        ? Color(0xffFFFFFF)
-                                                        : Color(0xff222222))),
-                                          ]),
+                                      : */Row(
+                                      mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                      children: <Widget>[
+                                        Text(tr(context).exchangeAmount,
+                                            style: TextStyle(
+                                                backgroundColor: Colors.transparent,
+                                                fontSize: 12,
+                                                fontWeight: FontWeight.w400,
+                                                color: settingsStore.isDarkTheme
+                                                    ? Color(0xffAFAFBE)
+                                                    : Color(0xff737373))),
+                                        Text('${toStringAsFixed(result.amountFrom)} ${result.currencyFrom.toUpperCase()}',
+                                            style: TextStyle(
+                                                backgroundColor:
+                                                Colors.transparent,
+                                                fontWeight: FontWeight.w800,
+                                                fontSize: 14,
+                                                color: settingsStore.isDarkTheme
+                                                    ? Color(0xffFFFFFF)
+                                                    : Color(0xff222222))),
+                                      ]),
                                 )),
                           ]) :
-                       expansionTile(result, settingsStore) : expansionTile(result, settingsStore),
+                      expansionTile(result, settingsStore) : expansionTile(result, settingsStore),
                       children: <Widget>[
                         Container(
                           margin: EdgeInsetsDirectional.only(top: 8.0),
@@ -516,6 +524,7 @@ class _SwapExchangeTransactionHistoryHomeState extends State<SwapExchangeTransac
                                             break;
                                           }
                                         case "confirming" :
+                                        case "verifying" :
                                         case "exchanging" :
                                         case "sending" :
                                           {
@@ -528,21 +537,18 @@ class _SwapExchangeTransactionHistoryHomeState extends State<SwapExchangeTransac
                                           {
                                             //Completed Screen
                                             Navigator.of(context).pushNamedAndRemoveUntil(
-                                                    Routes.swapTransactionCompleted, (route) => route.isFirst,
-                                                    arguments: GetTransactionStatus(result, result.txnStatus, walletStore.subaddress.address, exchangeName: result.exchange));
+                                                Routes.swapTransactionCompleted, (route) => route.isFirst,
+                                                arguments: GetTransactionStatus(result, result.txnStatus, walletStore.subaddress.address, exchangeName: result.exchange));
                                             break;
                                           }
                                         case "refunded" :
-                                          {
-                                            break;
-                                          }
                                         case "failed" :
                                         case "overdue" :
                                         case "expired" :
                                           {
                                             Navigator.of(context).pushNamedAndRemoveUntil(
-                                                    Routes.swapTransactionUnPaid, (route) => route.isFirst,
-                                                    arguments: GetTransactionStatus(result, result.txnStatus, walletStore.subaddress.address, exchangeName: result.exchange));
+                                                Routes.swapTransactionUnPaid, (route) => route.isFirst,
+                                                arguments: GetTransactionStatus(result, result.txnStatus, walletStore.subaddress.address, exchangeName: result.exchange));
                                             break;
                                           }
                                         default: {
@@ -591,8 +597,8 @@ class _SwapExchangeTransactionHistoryHomeState extends State<SwapExchangeTransac
   }
 
   Widget transactionHistoryScreen(
-      double _screenWidth,
-      double _screenHeight,
+      double screenWidth,
+      double screenHeight,
       SettingsStore settingsStore,
       List<SwapTransactionHistoryModel> transactions, WalletStore walletStore) {
     rows.clear();
@@ -652,7 +658,7 @@ class _SwapExchangeTransactionHistoryHomeState extends State<SwapExchangeTransac
                     toStringAsFixed(result.amountTo),
                     result.swapType.isNotEmpty
                         ? result.swapType[0].toUpperCase() +
-                            result.swapType.substring(1)
+                        result.swapType.substring(1)
                         : result.swapType,
                     result.payoutAddress,
                   ]);
@@ -705,7 +711,7 @@ class _SwapExchangeTransactionHistoryHomeState extends State<SwapExchangeTransac
           Expanded(
               child: Padding(
                 padding: const EdgeInsetsDirectional.only(start: 10),
-                child: false
+                child: /*false
                     ? Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisAlignment:
@@ -735,7 +741,7 @@ class _SwapExchangeTransactionHistoryHomeState extends State<SwapExchangeTransac
                     ),
                   ],
                 )
-                    : Column(
+                    : */Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: <Widget>[
                     Row(
@@ -771,7 +777,7 @@ class _SwapExchangeTransactionHistoryHomeState extends State<SwapExchangeTransac
                           RichText(
                             textAlign: TextAlign.start,
                             text: TextSpan(
-                                text: tr(context).received + ' ',
+                                text: '${tr(context).received} ',
                                 style: TextStyle(
                                     backgroundColor:
                                     Colors.transparent,
@@ -824,11 +830,10 @@ class _SwapExchangeTransactionHistoryHomeState extends State<SwapExchangeTransac
     return Transform.rotate(
       angle: degree * pi / 180,
       child: Icon(
-          Icons.arrow_back_ios_new,color:settingsStore.isDarkTheme ? Color(0xffFFFFFF) : Color(0xff222222),
+        Icons.arrow_back_ios_new,color:settingsStore.isDarkTheme ? Color(0xffFFFFFF) : Color(0xff222222),
         size: 15,
       ),
     );
   }
 
 }
-

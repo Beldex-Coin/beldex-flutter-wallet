@@ -62,9 +62,9 @@ class WalletService extends Wallet {
         (name) => description = WalletDescription(name: name, type: type));
   }
 
-  BehaviorSubject<Wallet> _onWalletChanged;
-  BehaviorSubject<Balance> _onBalanceChange;
-  BehaviorSubject<SyncStatus> _syncStatus;
+  final BehaviorSubject<Wallet> _onWalletChanged;
+  final BehaviorSubject<Balance> _onBalanceChange;
+  final BehaviorSubject<SyncStatus> _syncStatus;
   Wallet? _currentWallet;
 
   WalletDescription? description;
@@ -106,10 +106,25 @@ class WalletService extends Wallet {
   Future<int> getNodeHeight() => _currentWallet!.getNodeHeight();
 
   @override
-  Future<bool> isConnected() => _currentWallet!.isConnected();
+  Future<bool> isConnected() {
+    final wallet = _currentWallet;
+    if (wallet == null) {
+      return Future.value(false);
+    }
+
+    return wallet.isConnected();
+  }
 
   @override
-  Future close() => _currentWallet!.close();
+  Future close() async {
+    final wallet = _currentWallet;
+    if (wallet == null) {
+      return;
+    }
+
+    _currentWallet = null;
+    await wallet.close();
+  }
 
   @override
   Future<void> connectToNode(
@@ -123,7 +138,13 @@ class WalletService extends Wallet {
   }
 
   @override
-  Future startSync() => _currentWallet!.startSync();
+  Future startSync() async {
+    if (_currentWallet == null) {
+      return;
+    }
+
+    return _currentWallet!.startSync();
+  }
 
   @override
   TransactionHistory getHistory() => _currentWallet!.getHistory();

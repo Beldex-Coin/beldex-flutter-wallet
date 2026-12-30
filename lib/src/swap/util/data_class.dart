@@ -12,7 +12,7 @@ class Coins {
 }
 
 class ExchangeData {
-  ExchangeData(this.from, this.to, this.amountFrom, this.extraIdName, this.fromBlockChain, this.toBlockChain, this.fromProtocol, this.toProtocol, {this.exchangeName});
+  ExchangeData(this.from, this.to, this.amountFrom, this.extraIdName, this.fromBlockChain, this.toBlockChain, this.fromProtocol, this.toProtocol, {this.exchangeName, this.partner, this.fixed, this.direction, this.rateId, this.quick = false});
 
   String? from;
   String? to;
@@ -23,6 +23,12 @@ class ExchangeData {
   String? fromProtocol;
   String? toProtocol;
   String? exchangeName;
+  String? partner;
+  bool? fixed;
+  String? direction;
+  String? rateId;
+  /// Picked with Quick exchange, so quotes come from `/amounts/best`.
+  bool quick;
 }
 
 class SwapTransactionHistory {
@@ -33,7 +39,7 @@ class SwapTransactionHistory {
 }
 
 class ExchangeDataWithRecipientAddress {
-  ExchangeDataWithRecipientAddress(this.from, this.to, this.amountFrom, this.extraIdName, this.recipientAddress, this.fromBlockChain, this.toBlockChain, {this.fromProtocol, this.toProtocol, this.refundAddress, this.exchangeName});
+  ExchangeDataWithRecipientAddress(this.from, this.to, this.amountFrom, this.extraIdName, this.recipientAddress, this.fromBlockChain, this.toBlockChain, {this.fromProtocol, this.toProtocol, this.refundAddress, this.exchangeName, this.partner, this.fixed, this.direction, this.rateId, this.quick = false});
 
   String? from;
   String? to;
@@ -46,6 +52,12 @@ class ExchangeDataWithRecipientAddress {
   String? toProtocol;
   String? refundAddress;
   String? exchangeName;
+  String? partner;
+  bool? fixed;
+  String? direction;
+  String? rateId;
+  /// Picked with Quick exchange, so quotes come from `/amounts/best`.
+  bool quick;
 }
 
 class TransactionStatus {

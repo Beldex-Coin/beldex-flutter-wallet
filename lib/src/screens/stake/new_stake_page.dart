@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:beldex_wallet/src/wallet/beldex/calculate_estimated_fee.dart';
 import 'package:beldex_wallet/src/wallet/beldex/transaction/transaction_priority.dart';
 import 'package:beldex_wallet/src/widgets/new_slide_to_act.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
@@ -61,7 +60,8 @@ class NewStakeFormState extends State<NewStakeForm>
   String _estimatedFeeText = '--';
   int _feeEstimateGeneration = 0;
 
-  var controller = StreamController<double>.broadcast();
+  final StreamController<double> controller =
+      StreamController<double>.broadcast();
   double? position;
 
   //
@@ -98,6 +98,7 @@ class NewStakeFormState extends State<NewStakeForm>
 
   @override
   void dispose() {
+    unawaited(controller.close());
     animationController?.dispose();
     super.dispose();
   }
@@ -148,9 +149,7 @@ class NewStakeFormState extends State<NewStakeForm>
                               height: 10,
                             ),
                             Text(
-                              walletStore.account != null
-                                  ? '${walletStore.account.label}'
-                                  : '',
+                              walletStore.account.label,
                               style: TextStyle(
                                   fontWeight: FontWeight.w400,
                                   fontSize: 16,

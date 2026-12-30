@@ -3,12 +3,14 @@ import 'dart:io';
 
 import 'package:beldex_wallet/l10n.dart';
 import 'package:beldex_wallet/src/node/sync_status.dart';
+import 'package:beldex_wallet/src/swap/database/swap_transaction_history_model.dart';
 import 'package:beldex_wallet/src/swap/exchange/models/order_info.dart';
+import 'package:beldex_wallet/src/swap/exchange/swapspace/swapspace_models.dart';
 import 'package:beldex_wallet/src/swap/model/create_transaction_model.dart';
 import 'package:beldex_wallet/src/stores/settings/settings_store.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/src/services/platform_channel.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:intl/intl.dart';
 import 'package:path_provider/path_provider.dart';
@@ -102,21 +104,38 @@ String processUrl(String? url, String? hash) {
   return '$trimmed$hash';
 }
 
+/// The explorer page for the deposit, taken from a SwapSpace order, which
+/// lists it in `blockExplorerTransactionUrl.from`. Its coin list has no
+/// explorer address. Returns '' when the order has no link or no hash yet.
+String swapspaceInputHashUrl(dynamic order, String? hash) {
+  final links = order is Map ? order['blockExplorerTransactionUrl'] : null;
+  final url = links is Map ? '${links['from'] ?? ''}'.trim() : '';
+  if (url.isEmpty || hash == null || hash.isEmpty) return '';
+  if (url.contains(hash)) return url;
+  final placeholder = RegExp(r'\{[^}]*\}|\$\$');
+  if (placeholder.hasMatch(url)) return url.replaceAll(placeholder, hash);
+  return url.endsWith('/') || url.endsWith('=') ? '$url$hash' : '$url/$hash';
+}
+
 Future<void> openUrl({required MethodChannel methodChannelPlatform, required String? url}) async => await methodChannelPlatform.invokeMethod("action_view",<String, dynamic>{
   'url': url,
 });
 
 /// Terms of Use URL for the given exchange. Falls back to Changelly's when
 /// the exchange is not Quickex.
-String termsOfUseUrl(bool isQuickex) =>
-    isQuickex
+String termsOfUseUrl(bool isQuickex, {bool isSwapspace = false}) =>
+    isSwapspace
+        ? 'https://swapspace.co/terms'
+        : isQuickex
         ? 'https://quickex.io/docs/terms-of-use'
         : 'https://changelly.com/terms-of-use';
 
 /// Privacy Policy URL for the given exchange. Falls back to Changelly's when
 /// the exchange is not Quickex.
-String privacyPolicyUrl(bool isQuickex) =>
-    isQuickex
+String privacyPolicyUrl(bool isQuickex, {bool isSwapspace = false}) =>
+    isSwapspace
+        ? 'https://swapspace.co/privacy-policy'
+        : isQuickex
         ? 'https://quickex.io/docs/privacy-policy'
         : 'https://changelly.com/privacy-policy';
 
@@ -200,6 +219,13 @@ bool syncStatus(SyncStatus status) {
   return status is SyncedSyncStatus || status.blocksLeft == 0;
 }
 
+/// When the exchange stops waiting for the deposit, if it said so.
+DateTime? swapExpiry(SwapTransactionHistoryModel transaction) {
+  final timestamps = transaction.rawResponseMap?['timestamps'];
+  if (timestamps is! Map) return null;
+  return parseSwapspaceTime(timestamps['expiresAt']);
+}
+
 /// Formats the pay-in confirmation count of a swap with proper pluralization.
 /// Accepts an int, num, or a numeric String (as returned by the exchange APIs);
 /// non-numeric/null values default to 0.
@@ -213,7 +239,7 @@ String formatBlockConfirmations(AppLocalizations t, dynamic confirmations) {
 Coins btcCoin = Coins('BTC', 'Bitcoin', "", 'bitcoin', 'BTC');
 Coins bdxCoin = Coins('BDX', 'Beldex', "", 'beldex', 'BDX');
 
-Widget PairsWidget({required SettingsStore settingsStore, required String? from, required String? to}) {
+Widget pairsWidget({required SettingsStore settingsStore, required String? from, required String? to}) {
   return Center(
     child: Container(
       margin: EdgeInsetsDirectional.only(bottom: 10, top: 5),
@@ -382,7 +408,7 @@ CreateTransactionModel orderInfoToCreateTransactionModel(OrderInfo? order) {
   }
 
   final result = Result(
-    id: '${order.orderId}',
+    id: order.orderId,
     type: order.type,
     networkFee: order.networkFee,
     apiExtraFee: order.apiExtraFee,

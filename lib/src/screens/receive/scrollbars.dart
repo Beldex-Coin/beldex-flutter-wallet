@@ -4,18 +4,17 @@ import 'package:flutter/material.dart';
 const double _kScrollbarThickness = 12.0;
 
 class MyScrollbar extends StatefulWidget {
+
+  const MyScrollbar({
+    super.key,
+    required this.scrollController,
+    required this.builder,
+  });
   final ScrollableWidgetBuilder builder;
   final ScrollController scrollController;
 
-  const MyScrollbar({
-    Key? key,
-    required this.scrollController,
-    required this.builder,
-  })  : assert(builder != null),
-        super(key: key);
-
   @override
-  _MyScrollbarState createState() => _MyScrollbarState();
+  State<MyScrollbar> createState() => _MyScrollbarState();
 }
 
 class _MyScrollbarState extends State<MyScrollbar> {
@@ -83,7 +82,7 @@ class _MyScrollbarState extends State<MyScrollbar> {
               _updateScrollPainter(notification.metrics),
           child: CustomPaint(
             painter: _scrollbarPainter,
-            child: widget.builder(context, _scrollController!),
+            child: widget.builder(context, _scrollController),
           ),
         );
       },

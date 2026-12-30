@@ -3,12 +3,14 @@ import 'package:beldex_wallet/src/swap/exchange/changelly/changelly_exchange_ser
 import 'package:beldex_wallet/src/swap/exchange/exchange_provider.dart';
 import 'package:beldex_wallet/src/swap/exchange/models/coin_info.dart';
 import 'package:beldex_wallet/src/swap/exchange/quickex/quickex_exchange_service.dart';
+import 'package:beldex_wallet/src/swap/exchange/swapspace/swapspace_exchange_service.dart';
 import 'package:beldex_wallet/src/swap/exchange/swap_exchange_config.dart';
 
 class ExchangeManager {
   ExchangeManager._();
 
   static final List<ExchangeProviderType> _enabledExchanges = [
+    if (SwapExchangeConfig.swapspaceEnabled) ExchangeProviderType.swapspace,
     if (SwapExchangeConfig.quickexEnabled) ExchangeProviderType.quickex,
     if (SwapExchangeConfig.changellyEnabled) ExchangeProviderType.changelly,
   ];
@@ -37,6 +39,8 @@ class ExchangeManager {
 
   static BaseExchangeService _createService(ExchangeProviderType type) {
     switch (type) {
+      case ExchangeProviderType.swapspace:
+        return SwapspaceExchangeService();
       case ExchangeProviderType.changelly:
         return ChangellyExchangeService();
       case ExchangeProviderType.quickex:

@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:mobx/mobx.dart';
 import 'package:beldex_wallet/src/domain/services/wallet_service.dart';
 
@@ -9,14 +8,13 @@ class RescanWalletStore = RescanWalletStoreBase with _$RescanWalletStore;
 enum RescanWalletState { rescaning, none }
 
 abstract class RescanWalletStoreBase with Store {
-  RescanWalletStoreBase({required WalletService walletService}):
-    _walletService = walletService,
+  RescanWalletStoreBase({required this._walletService}):
     state = RescanWalletState.none;
 
   @observable
   RescanWalletState state;
 
-  WalletService _walletService;
+  final WalletService _walletService;
 
   @action
   Future rescanCurrentWallet({required int restoreHeight}) async {

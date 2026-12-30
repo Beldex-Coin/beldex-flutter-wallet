@@ -17,12 +17,9 @@ class BalanceStore = BalanceStoreBase with _$BalanceStore;
 abstract class BalanceStoreBase with Store {
   BalanceStoreBase(
       {
-        required WalletService walletService,
-        required SettingsStore settingsStore,
-        required PriceStore priceStore}):
-        _walletService = walletService,
-        _settingsStore = settingsStore,
-        _priceStore = priceStore {
+        required this._walletService,
+        required this._settingsStore,
+        required this._priceStore}) {
 
     if (_walletService.currentWallet != null) {
       _onWalletChanged(_walletService.currentWallet!);
@@ -73,26 +70,20 @@ abstract class BalanceStoreBase with Store {
   final SettingsStore _settingsStore;
   final PriceStore _priceStore;
 
-//  @override
-//  void dispose() {
-//    _onWalletChangeSubscription.cancel();
-//
-//    if (_onBalanceChangeSubscription != null) {
-//      _onBalanceChangeSubscription.cancel();
-//    }
-//
-//    super.dispose();
-//  }
+  void dispose() {
+    unawaited(_onWalletChangeSubscription.cancel());
+    unawaited(_onBalanceChangeSubscription?.cancel());
+  }
 
   Future _onBalanceChange(Balance balance) async {
-    final _balance = balance as BelDexBalance;
+    final balance0 = balance as BelDexBalance;
 
-    if (fullBalance != _balance.fullBalance) {
-      fullBalance = _balance.fullBalance;
+    if (fullBalance != balance0.fullBalance) {
+      fullBalance = balance0.fullBalance;
     }
 
-    if (unlockedBalance != _balance.unlockedBalance) {
-      unlockedBalance = _balance.unlockedBalance;
+    if (unlockedBalance != balance0.unlockedBalance) {
+      unlockedBalance = balance0.unlockedBalance;
     }
   }
 
@@ -112,8 +103,8 @@ abstract class BalanceStoreBase with Store {
       return;
     }
 
-    fullBalance = await _walletService.getFullBalance() ?? 0;
-    unlockedBalance = await _walletService.getUnlockedBalance() ?? 0;
+    fullBalance = await _walletService.getFullBalance();
+    unlockedBalance = await _walletService.getUnlockedBalance();
     await updateFiatBalance();
   }
 

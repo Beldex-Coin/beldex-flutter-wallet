@@ -1,15 +1,14 @@
 import 'dart:async';
+import 'dart:ui' show Brightness, PlatformDispatcher;
 
-import 'package:flutter/material.dart';
-import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:hive/hive.dart';
-import 'package:intl/intl.dart';
 import 'package:mobx/mobx.dart';
 import 'package:beldex_wallet/src/domain/common/balance_display_mode.dart';
 import 'package:beldex_wallet/src/domain/common/default_settings_migration.dart';
 import 'package:beldex_wallet/src/domain/common/fiat_currency.dart';
 import 'package:beldex_wallet/src/node/node.dart';
+import 'package:beldex_wallet/src/node/node_list.dart';
 import 'package:beldex_wallet/src/wallet/crypto_amount_format.dart';
 import 'package:beldex_wallet/src/wallet/beldex/transaction/transaction_priority.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -21,8 +20,8 @@ class SettingsStore = SettingsStoreBase with _$SettingsStore;
 
 abstract class SettingsStoreBase with Store {
   SettingsStoreBase(
-      {required SharedPreferences sharedPreferences,
-        required Box<Node> nodes,
+      {required this._sharedPreferences,
+        required this._nodes,
         required FiatCurrency initialFiatCurrency,
         required BeldexTransactionPriority initialTransactionPriority,
         required BalanceDisplayMode initialBalanceDisplayMode,
@@ -38,8 +37,6 @@ abstract class SettingsStoreBase with Store {
         balanceDisplayMode = initialBalanceDisplayMode,
         balanceDetail = initialBalanceDetail,
         shouldSaveRecipientAddress = initialSaveRecipientAddress,
-        _sharedPreferences = sharedPreferences,
-        _nodes = nodes,
         allowBiometricAuthentication = allowBiometricAuthenticationKey,
         enableFiatCurrency = enableFiatCurrencyKey,
         isDarkTheme = initialDarkTheme,
@@ -76,8 +73,7 @@ abstract class SettingsStoreBase with Store {
     final currentBalanceDisplayMode = BalanceDisplayMode.deserialize(
         raw: sharedPreferences.getInt(currentBalanceDisplayModeKey));
     final currentBalanceDetail = AmountDetail.deserialize(
-            sharedPreferences.getInt(currentBalanceDetailKey) ?? 0) ??
-        AmountDetail.ultra;
+            sharedPreferences.getInt(currentBalanceDetailKey) ?? 0);
     final shouldSaveRecipientAddress =
         sharedPreferences.getBool(shouldSaveRecipientAddressKey) ?? false;
     final allowBiometricAuthentication =
@@ -86,7 +82,7 @@ abstract class SettingsStoreBase with Store {
         sharedPreferences.getBool(enableFiatCurrencyKey) ?? false;
 
     final initialCurrentDarkMode =
-        SchedulerBinding.instance.window.platformBrightness == Brightness.dark;
+        PlatformDispatcher.instance.platformBrightness == Brightness.dark;
     final savedDarkTheme =
         sharedPreferences.getBool(currentDarkTheme) ?? initialCurrentDarkMode;
 
@@ -180,7 +176,7 @@ abstract class SettingsStoreBase with Store {
 
   @action
   Future saveLanguageOverride(String? language) async {
-    this.languageOverride = language;
+    languageOverride = language;
     if (language == null) {
       await _sharedPreferences.remove(currentLanguageOverride);
     } else {
@@ -242,7 +238,27 @@ abstract class SettingsStoreBase with Store {
 
   Future<Node> _fetchCurrentNode() async {
     final id = _sharedPreferences.getInt(currentNodeIdKey);
-    return _nodes.get(id)!;
+    final savedNode = id == null ? null : _nodes.get(id);
+    if (savedNode != null) {
+      return savedNode;
+    }
+
+    if (_nodes.isEmpty) {
+      await resetToDefault(_nodes, false);
+    }
+
+    if (_nodes.isEmpty) {
+      throw StateError('No nodes are available to select.');
+    }
+
+    final fallbackNode = _nodes.values.first;
+    final fallbackNodeKey = fallbackNode.key;
+    if (fallbackNodeKey is! int) {
+      throw StateError('The selected node does not have a valid Hive key.');
+    }
+
+    await _sharedPreferences.setInt(currentNodeIdKey, fallbackNodeKey);
+    return fallbackNode;
   }
 
   Future setCurrentNodeToDefault() async {

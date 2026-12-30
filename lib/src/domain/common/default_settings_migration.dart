@@ -66,7 +66,7 @@ Future defaultSettingsMigration(
 Future<void> replaceNodesMigration({required Box<Node> nodes}) async {
   final replaceNodes = <String, Node>{};
 
-  nodes.values.forEach((Node node) async {
+  for (final node in nodes.values) {
     final nodeToReplace = replaceNodes[node.uri];
 
     if (nodeToReplace != null) {
@@ -75,7 +75,7 @@ Future<void> replaceNodesMigration({required Box<Node> nodes}) async {
       node.password = nodeToReplace.password;
       await node.save();
     }
-  });
+  }
 }
 
 Future<void> changeCurrentNodeToDefault(
@@ -85,8 +85,8 @@ Future<void> changeCurrentNodeToDefault(
   late String nodeUri;
 
   if (timeZone >= 1) { // Eurasia
-    final _random = Random();
-    final element = nodes.values.elementAt(_random.nextInt(nodes.length));
+    final random = Random();
+    final element = nodes.values.elementAt(random.nextInt(nodes.length));
     print('nodeId 0 -> ${element.uri.toString()}');
     nodeUri = element.uri;
   } else { // America
